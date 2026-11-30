@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.111] - 2026-12-01
+
+### Added
+- **`images/mjb-plan-icon.jpg`**: the MJB icon on a light square (600×600), used as the product image for the Pro and Business plans in WooCommerce.
+
 ## [0.9.0-beta.110] - 2026-12-01
 
 ### Changed
