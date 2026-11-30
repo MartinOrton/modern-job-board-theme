@@ -5,7 +5,7 @@
  * @package ModernJobBoardTheme
  */
 
-define( 'MJB_THEME_VERSION', '0.9.0-beta.109' );
+define( 'MJB_THEME_VERSION', '0.9.0-beta.110' );
 
 if ( ! function_exists( 'mjb_theme_setup' ) ) {
 	/**
@@ -677,3 +677,8 @@ require get_template_directory() . '/inc/conversion.php';
  * Footer columns, contact form, legal pages and knowledge base.
  */
 require get_template_directory() . '/inc/site.php';
+
+/**
+ * Pricing buttons straight to checkout (/checkout/?plan=pro).
+ */
+require get_template_directory() . '/inc/buy.php';

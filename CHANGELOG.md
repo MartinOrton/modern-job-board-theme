@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.110] - 2026-12-01
+
+### Changed
+- **Get Pro and Get Business go straight to checkout.** `/checkout/?plan=pro` (or `business`) puts that plan in the cart (replacing any other plan) and opens WooCommerce checkout. The product is found by SKU (`mjb-pro`, `mjb-business`), so the links work on staging, production and local copies. Without WooCommerce or the product, the link falls back to the pricing section. The pricing buttons no longer open an email.
+
 ## [0.9.0-beta.109] - 2026-11-30
 
 ### Changed
