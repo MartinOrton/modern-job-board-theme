@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.108] - 2026-11-30
+
+### Fixed
+- **Docs pages have space at the bottom of the grey content area.** The same gap as at the top (2rem, 3rem on desktop), so the article, Previous/Next links and "Still need help?" no longer run into the site footer.
+
 ## [0.9.0-beta.107] - 2026-11-26
 
 ### Changed
