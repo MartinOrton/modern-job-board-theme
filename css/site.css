@@ -1177,12 +1177,14 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
     line-height: 1.55;
 }
 
-/* Layout: topic navigation | article | On this page. */
+/* Layout: topic navigation | article | On this page. The same space above
+   and below, so the docs area doesn't run into the site footer. */
 .mjb-kb {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     padding-top: 2rem;
+    padding-bottom: 2rem;
 }
 
 .mjb-kb__main.site-main--content {
@@ -1198,6 +1200,7 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
         grid-template-columns: 15rem minmax(0, 1fr);
         gap: 3rem;
         padding-top: 3rem;
+        padding-bottom: 3rem;
     }
 
     .mjb-kb__nav {
