@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.112] - 2026-12-02
+
+### Added
+- **`images/mjb-logo-email-2x.png`**: the Modern Job Board logo at twice its email size (1184×192, from `MJB logo.svg`), for Emails › Design › Logo so the email header logo is sharp on phones and high-resolution screens.
+
 ## [0.9.0-beta.111] - 2026-12-01
 
 ### Added
