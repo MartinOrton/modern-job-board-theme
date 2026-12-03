@@ -17,7 +17,7 @@
    "slug": "candidates-and-recruiters",
    "name": "Candidates and recruiters",
    "icon": "users",
-   "description": "Signup, dashboards, applications and how [mjb_doc plural lower] are kept private."
+   "description": "Signup, dashboards, applications, screening questions, AI review and how [mjb_doc plural lower] are kept private."
   },
   {
    "slug": "monetization",
@@ -178,11 +178,27 @@
    "legacy": {}
   },
   {
+   "slug": "screening-questions",
+   "title": "Screening questions",
+   "topic": "candidates-and-recruiters",
+   "order": 25,
+   "excerpt": "Ask candidates up to 10 questions when they apply, flag must-have answers, and read the answers with each application.",
+   "legacy": {}
+  },
+  {
    "slug": "cv-privacy",
    "title": "[mjb_doc] privacy and talent access",
    "topic": "candidates-and-recruiters",
    "order": 30,
    "excerpt": "Where [mjb_doc plural lower] are stored, who can open them, the talent pool access levels and the candidate anonymizer.",
+   "legacy": {}
+  },
+  {
+   "slug": "ai-tools",
+   "title": "AI tools",
+   "topic": "candidates-and-recruiters",
+   "order": 40,
+   "excerpt": "Set up AI review of [mjb_doc plural lower] and the job description writer (Pro) with Claude, OpenAI, OpenRouter or your own model, and choose how candidates give consent.",
    "legacy": {}
   },
   {

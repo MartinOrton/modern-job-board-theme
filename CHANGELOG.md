@@ -2,6 +2,19 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.113] - 2026-12-03
+
+### Added
+- **AI Tools (Pro) feature page copy** (`inc/feature-content.json`, hero copy in `inc/blocks.php`): what the AI review and Write with AI do, how a review works, the services you can use (Anthropic, OpenAI, OpenRouter, any OpenAI-compatible service), how candidates and costs are protected, the plan, and questions. The page is created from this copy when an "AI Tools (Pro)" card is added to the home page features grid.
+- **AI review illustration** (`ai-review` in `inc/feature-art.php`): a [mjb_doc lower] with skill chips beside a match score card.
+- **Docs: AI tools and Screening questions** (`inc/kb/ai-tools.html`, `inc/kb/screening-questions.html`), in Candidates and recruiters. Existing sites get them once through `mjb_theme_kb_v2`, which only adds articles that are missing and never changes existing ones.
+
+### Changed
+- **Private CVs page copy**: searching inside [mjb_doc plural lower], and answering export and erase requests through the WordPress privacy tools; the plan and GDPR/POPIA answers mention both.
+- **Employer & Candidate Accounts page copy**: screening questions (answer types, must-have answers, Meets all / N missed).
+- **Features overview plan table**: Free lists screening questions and search inside [mjb_doc plural lower]; Pro lists the AI tools.
+- **Docs starter content**: [mjb_doc] privacy (search, export and erase), Settings reference (Integrations → AI Tools), Plans and license keys and Introduction (AI tools on Pro, screening and search on Free), Recruiter accounts (search, screening answers, AI match). These are starter files: live pages are not overwritten.
+
 ## [0.9.0-beta.112] - 2026-12-02
 
 ### Added
