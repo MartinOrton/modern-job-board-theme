@@ -9,6 +9,9 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
 - **AI review illustration** (`ai-review` in `inc/feature-art.php`): a [mjb_doc lower] with skill chips beside a match score card.
 - **Docs: AI tools and Screening questions** (`inc/kb/ai-tools.html`, `inc/kb/screening-questions.html`), in Candidates and recruiters. Existing sites get them once through `mjb_theme_kb_v2`, which only adds articles that are missing and never changes existing ones.
 
+### Fixed
+- **Section anchors on feature pages no longer contain the shortcode.** A question heading with `[mjb_doc]` gets an anchor such as `#can-recruiters-search-inside-cvs`, as the existing pages have, instead of `#…-mjb_doc-plural-lower`.
+
 ### Changed
 - **Private CVs page copy**: searching inside [mjb_doc plural lower], and answering export and erase requests through the WordPress privacy tools; the plan and GDPR/POPIA answers mention both.
 - **Employer & Candidate Accounts page copy**: screening questions (answer types, must-have answers, Meets all / N missed).
