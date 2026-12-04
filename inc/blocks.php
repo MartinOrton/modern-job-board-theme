@@ -504,6 +504,11 @@ function mjb_theme_feature_hero_copy( $slug, $title = '', $description = '' ) {
 			__( 'Recruiters can ask an AI assistant such as ChatGPT, Claude or Gemini to list and edit their jobs, review applications and check remaining credits, in plain English. MCP is the open standard that connects the assistant to the board, and it only ever reaches that employer\'s own records.', 'modern-job-board-theme' ),
 			'assistant',
 		),
+		'ai-tools-pro'                     => array(
+			__( 'Know which [mjb_doc plural lower] to read first', 'modern-job-board-theme' ),
+			__( 'Each application arrives with a short AI summary, the skills found and a match score against the job, and recruiters can draft a job description in seconds. It runs on your own AI account, with personal details left out and a person making every decision.', 'modern-job-board-theme' ),
+			'ai-review',
+		),
 	);
 
 	if ( isset( $copy[ $slug ] ) ) {

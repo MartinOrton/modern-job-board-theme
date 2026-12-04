@@ -44,6 +44,18 @@
 <p>Candidates only appear in the talent pool if they switch on recruiter visibility in their profile. It is off by default.</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:heading {"anchor":"searching-inside-cvs"} -->
+<h2 id="searching-inside-cvs" class="wp-block-heading">Searching inside [mjb_doc plural lower]</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When a [mjb_doc lower] arrives with an application, Modern Job Board keeps a plain-text copy of its words. Recruiters can then search their Applications tab by skill or keyword, such as <code>Figma React</code>, as well as by name and job. The search only covers applications the recruiter can already see.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>ID numbers, dates of birth, race, gender, marital status, health and similar details are removed from the text copy; they stay only in the file itself. PDF, Word, OpenDocument, RTF and plain text files are read. A scanned PDF that is only a picture has no text, so it cannot be searched.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:heading {"anchor":"the-candidate-anonymizer"} -->
 <h2 id="the-candidate-anonymizer" class="wp-block-heading">The candidate anonymizer</h2>
 <!-- /wp:heading -->
@@ -52,10 +64,26 @@
 <p>The <strong>Candidate anonymizer</strong> hides surnames, so a candidate appears as "Jane D." to recruiters browsing the pool. You can also ask search engines not to index public talent profiles.</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:heading {"anchor":"export-and-erase-requests"} -->
+<h2 id="export-and-erase-requests" class="wp-block-heading">Export and erase requests</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Modern Job Board adds its data to the WordPress privacy tools, so a request is handled by email address under <strong>Tools</strong> in wp-admin:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Tool</th><th>What Modern Job Board does</th></tr></thead><tbody><tr><td>Export Personal Data</td><td>Adds the candidate profile, saved [mjb_doc plural lower], saved jobs, job alerts and every application, with its message, custom fields, the text read from the [mjb_doc lower], screening answers and any AI review.</td></tr><tr><td>Erase Personal Data</td><td>Deletes the person's [mjb_doc lower] files, photo, profile details and job alerts, and anonymises their applications: the name, email, message, answers, text copy and AI review are removed, and the application stays as an anonymous record so job counts stay right.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Administrator accounts are left in place, and the WordPress user itself is not deleted; delete it under <strong>Users</strong> if the request asks for that. Developers can keep applications instead of anonymising them with the <code>mjb_privacy_erase_applications</code> filter. Candidates can also download their data and delete their account themselves from their Account Settings.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:heading {"anchor":"popia-and-gdpr"} -->
 <h2 id="popia-and-gdpr" class="wp-block-heading">POPIA and GDPR</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>These tools help you protect candidates' personal information: private storage, checked downloads, access levels, opt-in talent profiles and the anonymizer. Whether your board complies with the law still depends on how you collect, use and keep personal data, and on your own privacy policy.</p>
+<p>These tools help you protect candidates' personal information: private storage, checked downloads, access levels, opt-in talent profiles, the anonymizer, and export and erasure through the WordPress privacy tools. If you use the <a href="{{home}}/docs/ai-tools/">AI tools</a>, candidates are told and can opt out. Whether your board complies with the law still depends on how you collect, use and keep personal data, and on your own privacy policy.</p>
 <!-- /wp:paragraph -->

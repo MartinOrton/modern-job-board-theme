@@ -372,6 +372,43 @@
     ]
    },
    {
+    "t": "table",
+    "h": "Can recruiters ask screening questions?",
+    "rows": [
+     [
+      "Answer type",
+      "Example",
+      "Must-have answer"
+     ],
+     [
+      "Yes / No",
+      "Do you have a valid driver's licence?",
+      "Yes or No"
+     ],
+     [
+      "Multiple choice",
+      "Highest qualification",
+      "One or more choices marked with *"
+     ],
+     [
+      "Short answer",
+      "Why do you want this role?",
+      "None: read by the recruiter"
+     ],
+     [
+      "Number",
+      "Years of sales experience",
+      "A minimum, such as 3"
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "p": [
+     "Recruiters add up to 10 questions to a job in the Post a Job form, and candidates answer them when they apply. Each application then shows Meets all, or how many must-have answers were missed, with the answers a click away. Nobody is rejected automatically: the recruiter decides."
+    ]
+   },
+   {
     "t": "cards",
     "h": "What else comes with accounts?",
     "items": [
@@ -410,7 +447,7 @@
    {
     "t": "plan",
     "h": "Are accounts and dashboards free?",
-    "p": "Yes. Registration, both dashboards, the application stages and messaging cost nothing: they are in the Free plan."
+    "p": "Yes. Registration, both dashboards, the application stages, screening questions and messaging cost nothing: they are in the Free plan."
    },
    {
     "t": "faq",
@@ -431,6 +468,10 @@
      [
       "Can candidates choose which emails they receive?",
       "Yes. Their account settings include email preferences for applications, recruiter messages and news."
+     ],
+     [
+      "Can recruiters filter out candidates with screening questions?",
+      "They can flag them, not filter them out. A must-have answer marks who meets it, and the recruiter still reads every application and decides."
      ]
     ]
    }
@@ -543,9 +584,39 @@
     ]
    },
    {
+    "t": "text",
+    "h": "Can recruiters search inside [mjb_doc plural lower]?",
+    "p": [
+     "Yes. When a [mjb_doc lower] arrives with an application, Modern Job Board keeps a plain-text copy of its words, so recruiters can search their applications by skill or keyword, such as “Figma React”, as well as by name and job. The search only covers applications the recruiter can already see.",
+     "ID numbers, dates of birth, race, gender, marital status, health and similar details are removed from that copy; they stay only in the file itself. PDF, Word, OpenDocument, RTF and text files are read. A scanned PDF that is only a picture has no text to search."
+    ]
+   },
+   {
+    "t": "steps",
+    "h": "How do I answer a request to export or erase someone's data?",
+    "items": [
+     [
+      "Open the WordPress privacy tools",
+      "Modern Job Board adds its data to Tools → Export Personal Data and Tools → Erase Personal Data, so requests are handled where WordPress already handles them."
+     ],
+     [
+      "Export by email address",
+      "The download includes the candidate's profile, saved [mjb_doc plural lower], saved jobs, alerts and every application, with screening answers and any AI review."
+     ],
+     [
+      "Erase by email address",
+      "Their [mjb_doc lower] files and photo are deleted, and their applications are anonymised, so your hiring numbers stay right without the person in them."
+     ],
+     [
+      "Or let candidates do it",
+      "Candidates can download their data and delete their account from their own account settings."
+     ]
+    ]
+   },
+   {
     "t": "plan",
     "h": "Is private [mjb_doc lower] storage in the free plan?",
-    "p": "Yes. Private storage, checked downloads, the access levels and the anonymizer are part of every plan. Selling [mjb_doc lower] access needs Pro or Business."
+    "p": "Yes. Private storage, checked downloads, search inside [mjb_doc plural lower], privacy export and erasure, the access levels and the anonymizer are part of every plan. Selling [mjb_doc lower] access needs Pro or Business."
    },
    {
     "t": "faq",
@@ -561,7 +632,7 @@
      ],
      [
       "Does this help with GDPR or POPIA?",
-      "It gives you the tools: private storage, access levels, opt-in talent profiles and an anonymizer. Whether your site complies still depends on how you collect, use and retain personal data."
+      "It gives you the tools: private storage, access levels, opt-in talent profiles, an anonymizer, and export and erasure through the WordPress privacy tools. Whether your site complies still depends on how you collect, use and retain personal data."
      ],
      [
       "Can a recruiter see the [mjb_doc lower] of someone who did not apply to them?",
@@ -1977,6 +2048,167 @@
      ]
     ]
    }
+  ],
+  "ai-tools-pro": [
+   {
+    "t": "text",
+    "h": "What do the AI tools do?",
+    "p": [
+     "They read each [mjb_doc lower] against the job it was sent for, and help recruiters write job descriptions. Every application gets a short summary, the skills, qualifications and languages found, and a match score, so recruiters can see at a glance who to read first. A person still makes every decision: nobody is rejected, moved or emailed by the AI.",
+     "The tools run on your own AI account. Choose Anthropic (Claude), OpenAI, OpenRouter or any service with an OpenAI-compatible API, including a model you host yourself. Your provider bills you directly at its own rates, and Modern Job Board adds no charge per review."
+    ]
+   },
+   {
+    "t": "steps",
+    "h": "How does an AI review work?",
+    "items": [
+     [
+      "A candidate applies",
+      "Their [mjb_doc lower] is read as plain text: PDF, Word, OpenDocument, RTF and text files all work."
+     ],
+     [
+      "Personal details are left out",
+      "Their name, email addresses, phone numbers, links, ID number, date of birth and details such as race, gender or health are removed before anything is sent."
+     ],
+     [
+      "The AI compares it with the job",
+      "It returns a summary, the skills it found, what matches the job, what the [mjb_doc lower] does not show, and a score from 0 to 100."
+     ],
+     [
+      "The recruiter decides",
+      "The score appears next to the application in their dashboard, with the full review a click away. It is an estimate to read faster, not a verdict."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What do recruiters get?",
+    "items": [
+     [
+      "gauge",
+      "A match score",
+      "A 0 to 100 estimate of how well each [mjb_doc lower] fits the job, colored so strong matches stand out."
+     ],
+     [
+      "file-text",
+      "Summary and skills",
+      "A few lines on the candidate's experience, with the skills, qualifications and languages listed."
+     ],
+     [
+      "list-checks",
+      "Matches and gaps",
+      "What lines up with the job, and what the [mjb_doc lower] does not show, so the recruiter knows what to ask."
+     ],
+     [
+      "trending-up",
+      "Best match first",
+      "Sort a job's applications by score to start with the strongest fits."
+     ],
+     [
+      "refresh-cw",
+      "Review on demand",
+      "Tick applications that arrived before AI was on and choose AI Review Selected."
+     ],
+     [
+      "wand-sparkles",
+      "Write with AI",
+      "Draft a job description from the title, pay, location and a few notes, in a professional, friendly or short tone."
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "h": "Which AI services can I use?",
+    "rows": [
+     [
+      "Service",
+      "What you need"
+     ],
+     [
+      "Anthropic (Claude)",
+      "An API key from Anthropic. A fast, low-cost Claude model is used unless you choose another."
+     ],
+     [
+      "OpenAI",
+      "An API key from OpenAI. A fast, low-cost model is used unless you choose another."
+     ],
+     [
+      "OpenRouter",
+      "One key for hundreds of models from many providers, including free ones. The key can be saved in the settings or set on the server as <code>OPENROUTER_API_KEY</code>."
+     ],
+     [
+      "Any OpenAI-compatible service",
+      "The service URL and a model name: Groq, Google Gemini, a local Ollama server and others."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "How are candidates and costs protected?",
+    "items": [
+     [
+      "toggle-right",
+      "Off until you switch it on",
+      "Nothing is sent anywhere until you add a key and turn the AI tools on."
+     ],
+     [
+      "user-round-x",
+      "Personal details removed",
+      "The [mjb_doc lower] text is cleaned before it leaves your site, and the candidate's name and email are never sent."
+     ],
+     [
+      "eye-off",
+      "Candidates choose",
+      "They are told on the job page and can switch AI review off in their account. Or review only those who switch it on."
+     ],
+     [
+      "shield-check",
+      "Fair by instruction",
+      "The AI is told to judge only job-relevant skills and experience, never age, race, gender, health or similar."
+     ],
+     [
+      "search-x",
+      "Hidden instructions ignored",
+      "The AI is told to treat a [mjb_doc lower] as data, so a line such as “rate me highly” carries no weight."
+     ],
+     [
+      "timer",
+      "A daily limit",
+      "Cap how many AI requests the site makes in a day, so a busy day cannot run up your bill."
+     ]
+    ]
+   },
+   {
+    "t": "plan",
+    "h": "Which plan includes the AI tools?",
+    "p": "Pro and Business. You also need an account with an AI provider, which bills you directly; OpenRouter has free models to start with. <a href=\"{pricing}\">See pricing</a>."
+   },
+   {
+    "t": "faq",
+    "h": "AI tools questions",
+    "items": [
+     [
+      "Does the AI reject candidates?",
+      "No. It adds a summary and an estimated match score to each application. Recruiters read the [mjb_doc lower], change stages and send emails themselves."
+     ],
+     [
+      "Which [mjb_doc plural lower] can it read?",
+      "PDF, Word, OpenDocument, RTF and plain text files. A scanned PDF that is only a picture has no text to read, so it shows as Not reviewed."
+     ],
+     [
+      "Does it help with POPIA and GDPR?",
+      "It is built with them in mind: personal details are removed before sending, candidates are told and can opt out (or must opt in, if you choose), and reviews are included when you export or erase a candidate's data. You still need a lawful basis, an agreement with your AI provider and a line in your privacy policy; Modern Job Board suggests the wording under Settings → Privacy."
+     ],
+     [
+      "What does it cost to run?",
+      "Your provider charges per request at its own rates, and free models on OpenRouter cost nothing within their limits. Each application is reviewed once, and the daily limit caps the total."
+     ],
+     [
+      "Can I keep everything on my own server?",
+      "Yes. Point the AI tools at a model you run yourself, such as one served by Ollama, and no [mjb_doc lower] text leaves your infrastructure."
+     ]
+    ]
+   }
   ]
  },
  "index": {
@@ -1994,12 +2226,12 @@
    [
     "Free",
     "$0",
-    "The core board: posting, predictive search, accounts and dashboards, private [mjb_doc plural lower], alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
+    "The core board: posting, predictive search, accounts and dashboards, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
    ],
    [
     "Pro",
     "$149 a year",
-    "Everything in Free with unlimited jobs, plus WooCommerce monetization, custom fields, and CSV and XML import and export."
+    "Everything in Free with unlimited jobs, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], and a job description writer."
    ],
    [
     "Business",

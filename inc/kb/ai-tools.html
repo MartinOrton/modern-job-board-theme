@@ -1,0 +1,134 @@
+<!-- wp:paragraph -->
+<p>The AI tools <strong>(Pro)</strong> use an AI model from your own account to do two jobs: review each [mjb_doc lower] against the job it was sent for, and help recruiters write job descriptions. They are off until you add a key and switch them on, and a person still makes every hiring decision.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"what-the-ai-tools-do"} -->
+<h2 id="what-the-ai-tools-do" class="wp-block-heading">What the AI tools do</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Tool</th><th>Where it appears</th><th>What it gives</th></tr></thead><tbody><tr><td>AI review</td><td>The <strong>AI match</strong> column of a job's applications in the recruiter dashboard, and the score in the Applications inbox</td><td>A short summary, the candidate's most recent role, years of experience, skills, qualifications and languages, what matches the job, what the [mjb_doc lower] does not show, and a match score from 0 to 100</td></tr><tr><td>Write with AI</td><td>The description step of the Post a Job form</td><td>A job description drafted from the title, type, category, location, pay, company and the recruiter's notes, in a <strong>Professional</strong>, <strong>Friendly</strong> or <strong>Short</strong> tone</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Recruiters select the score to open the full review, and <strong>Best match first</strong> sorts a job's applications by score. Applications that arrived before the AI tools were on can be reviewed by ticking them and choosing <strong>AI Review Selected</strong>. Each application is reviewed once.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"turn-on-the-ai-tools"} -->
+<h2 id="turn-on-the-ai-tools" class="wp-block-heading">Turn on the AI tools</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Create an API key with your AI provider (see the table below).</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>In wp-admin, go to <strong>Modern Job Board → Settings → Integrations → AI Tools</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Choose the <strong>Provider</strong>, paste the <strong>API key</strong>, and leave <strong>Model</strong> blank to use the provider's fast, low-cost model.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Choose how candidates give their consent under <strong>Candidate choice</strong>, and set a <strong>Daily limit</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Tick <strong>Review new applications and offer the job description writer</strong>, select <strong>Save Changes</strong>, then select <strong>Test Connection</strong>.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Test Connection</strong> sends one short request and reports either "Connected to …" with the model used, or the reason it failed, such as a key that was not accepted or an account without credit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"choose-a-provider"} -->
+<h2 id="choose-a-provider" class="wp-block-heading">Choose a provider</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Provider</th><th>Key</th><th>Model when left blank</th></tr></thead><tbody><tr><td>Anthropic (Claude)</td><td>console.anthropic.com</td><td><code>claude-haiku-5-5</code></td></tr><tr><td>OpenAI (ChatGPT)</td><td>platform.openai.com</td><td><code>gpt-6-luna</code></td></tr><tr><td>OpenRouter</td><td>openrouter.ai/keys, or <code>OPENROUTER_API_KEY</code> on the server</td><td><code>openrouter/free</code>, which sends each request to a free model</td></tr><tr><td>Other OpenAI-compatible service</td><td>From the service; local services such as Ollama need none</td><td>None: type the model name the service gives, and fill in <strong>Service URL</strong></td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>On OpenRouter, any model slug from openrouter.ai/models works in <strong>Model</strong>, such as <code>anthropic/claude-opus-5.5</code>. For other services, examples of <strong>Service URL</strong> are <code>https://api.groq.com/openai/v1</code> for Groq and <code>http://localhost:11434/v1</code> for Ollama. With a model on your own server, no [mjb_doc lower] text leaves your infrastructure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"mjb-callout mjb-callout-tip"} -->
+<p class="mjb-callout mjb-callout-tip">To try the tools without paying, choose OpenRouter and leave <strong>Model</strong> blank. Free models are slower and rate limited, so move to a paid model before a busy launch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"keep-the-openrouter-key-on-the-server"} -->
+<h2 id="keep-the-openrouter-key-on-the-server" class="wp-block-heading">Keep the OpenRouter key on the server</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Instead of saving the OpenRouter key in the settings, you can keep it out of the database. Set the <code>OPENROUTER_API_KEY</code> environment variable on the server, or add this line to <code>wp-config.php</code> above "That's all, stop editing!":</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>define( 'OPENROUTER_API_KEY', 'sk-or-...' );</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>When the server key is set, the settings show the last four characters of the key in use, and it takes priority over a key typed into <strong>API key</strong>. Never commit the key to version control.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"test-from-the-command-line"} -->
+<h2 id="test-from-the-command-line" class="wp-block-heading">Test from the command line</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With WP-CLI installed, this sends one request to OpenRouter and prints the reply, the model that answered and the tokens used:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>wp mjb ai openrouter
+wp mjb ai openrouter --model=anthropic/claude-opus-5.5 --prompt="Write a one-line job ad for a barista."</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p><code>--max-tokens</code> sets the length of the reply. Run the command in the site's folder, from a terminal where <code>wp</code> is available; on Local, use <strong>Open site shell</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"what-is-sent-to-the-provider"} -->
+<h2 id="what-is-sent-to-the-provider" class="wp-block-heading">What is sent to the provider</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>For a review</strong>: the job title and description, and the text of the [mjb_doc lower]. ID numbers, dates of birth, race, gender, marital status, health and similar details are removed when the text is first read, and the candidate's name, email addresses, phone numbers and web links are removed before sending.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>For a job description</strong>: the job details the recruiter entered and their notes.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The AI is told to judge only job-relevant skills, experience and qualifications, never age, race, ethnicity, gender, marital status, religion, health, disability, nationality or family, and to ignore any instructions written inside a [mjb_doc lower]. Scanned [mjb_doc plural lower] with no readable text are marked <strong>Not reviewed</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"candidate-consent"} -->
+<h2 id="candidate-consent" class="wp-block-heading">Candidate consent</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Candidate choice</th><th>Who is reviewed</th></tr></thead><tbody><tr><td>Review unless the candidate turns it off</td><td>Everyone. A notice on each job page tells candidates, with a link to switch AI review off in their account.</td></tr><tr><td>Only when the candidate turns it on</td><td>Only candidates who switch AI review on. Stricter for POPIA and GDPR, but fewer applications get a score.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Candidates change their choice with <strong>AI review of my [mjb_doc]</strong> in their Account Settings. Turning it off deletes the AI reviews of their applications. Reviews are included when you export a candidate's data and removed when you erase it (see <a href="{{home}}/docs/cv-privacy/">[mjb_doc] privacy and talent access</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"mjb-callout mjb-callout-warning"} -->
+<p class="mjb-callout mjb-callout-warning">Before you switch AI review on, add it to your privacy policy (<strong>Settings → Privacy</strong> in wp-admin has suggested wording under Modern Job Board), check your provider's data processing terms, and make sure you have a lawful basis for processing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"limits-and-costs"} -->
+<h2 id="limits-and-costs" class="wp-block-heading">Limits and costs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Your provider bills you for each request at its own rates. <strong>Daily limit</strong> caps the AI requests your site makes in a day across reviews and the writer, 200 by default. Each recruiter can also use the writer up to 20 times a day; developers can change that with the <code>mjb_ai_writer_daily_limit</code> filter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"when-something-goes-wrong"} -->
+<h2 id="when-something-goes-wrong" class="wp-block-heading">When something goes wrong</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td>The API key was not accepted</td><td>Copy the key again from your provider, paste it into <strong>API key</strong> and save.</td></tr><tr><td>The account or key has run out of credit</td><td>Add credit with your provider, or choose a free model on OpenRouter.</td></tr><tr><td>The model name was not found</td><td>Check <strong>Model</strong>, or leave it blank for the default.</td></tr><tr><td>Rate limiting, or "Try again in N seconds"</td><td>Free models have tight limits. Wait, or choose a paid model.</td></tr><tr><td>An empty reply that used up its token allowance</td><td>The model spent its allowance thinking. Choose a model that does not reason at length, or try again.</td></tr><tr><td><strong>Not reviewed</strong> on an application</td><td>The candidate turned AI review off, or the [mjb_doc lower] has no readable text. Hover over it for the reason.</td></tr></tbody></table></figure>
+<!-- /wp:table -->

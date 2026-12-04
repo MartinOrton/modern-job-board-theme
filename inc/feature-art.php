@@ -195,6 +195,21 @@ function mjb_theme_feature_arts() {
 <g class="mjb-a-rowin" style="--d:2.4s"><rect x="72" y="198" width="256" height="46" rx="12" fill="#E0F2F1"/><rect x="84" y="210" width="22" height="22" rx="6" fill="#0F766E"/><rect x="116" y="212" width="110" height="6" rx="3" fill="#0F766E"/><rect x="116" y="224" width="70" height="5" rx="2.5" fill="#a9d1cf"/></g>
 <g class="mjb-a-pop" style="--d:3.2s"><circle cx="304" cy="221" r="13" fill="#0F766E"/><path d="m298 221 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>',
 		),
+		'ai-review' => array(
+			'label' => __( 'AI review', 'modern-job-board-theme' ),
+			'match' => array( 'ai-tools', 'ai-review', 'match-score' ),
+			'svg'   => '
+<g class="mjb-a-float"><path d="M76 44h104l34 34v166a12 12 0 0 1-12 12H76a12 12 0 0 1-12-12V56a12 12 0 0 1 12-12z" fill="#fff" stroke="#cfe3e1" stroke-width="1.5"/><path d="M180 44v22a12 12 0 0 0 12 12h22" fill="#E0F2F1" stroke="#cfe3e1" stroke-width="1.5"/>
+<circle cx="102" cy="94" r="15" fill="#E0F2F1"/><circle cx="102" cy="90" r="5.5" fill="#0F766E"/><path d="M91 104a11 8 0 0 1 22 0z" fill="#0F766E"/>
+<rect x="126" y="85" width="62" height="8" rx="4" fill="#1f2937"/><rect x="126" y="99" width="42" height="6" rx="3" fill="#a9d1cf"/>
+<rect class="mjb-a-grow" x="84" y="128" width="112" height="7" rx="3.5" fill="#a9d1cf"/><rect class="mjb-a-grow" style="--d:.3s" x="84" y="143" width="96" height="7" rx="3.5" fill="#a9d1cf"/><rect class="mjb-a-grow" style="--d:.6s" x="84" y="158" width="106" height="7" rx="3.5" fill="#a9d1cf"/>
+<g class="mjb-a-rowin" style="--d:1.2s"><rect x="84" y="182" width="44" height="16" rx="8" fill="#E0F2F1"/><rect x="134" y="182" width="56" height="16" rx="8" fill="#E0F2F1"/><rect x="84" y="204" width="62" height="16" rx="8" fill="#E0F2F1"/><rect x="92" y="187" width="28" height="6" rx="3" fill="#0F766E"/><rect x="142" y="187" width="40" height="6" rx="3" fill="#0F766E"/><rect x="92" y="209" width="46" height="6" rx="3" fill="#0F766E"/></g></g>
+<path class="mjb-a-pulse" d="M236 56l4.5 11 11 4.5-11 4.5-4.5 11-4.5-11-11-4.5 11-4.5z" fill="#F97316"/>
+<g class="mjb-a-rowin" style="--d:1.8s"><rect x="228" y="100" width="140" height="156" rx="16" fill="#fff" stroke="#cfe3e1" stroke-width="1.5"/>
+<circle cx="298" cy="148" r="30" fill="none" stroke="#E0F2F1" stroke-width="10"/><path class="mjb-a-draw" style="--d:2.2s" pathLength="1" d="M298 118a30 30 0 1 1-27.14 17.23" fill="none" stroke="#0F766E" stroke-width="10" stroke-linecap="round"/><rect x="285" y="138" width="26" height="9" rx="4.5" fill="#1f2937"/><rect x="289" y="153" width="18" height="5" rx="2.5" fill="#a9d1cf"/>
+<g class="mjb-a-pop" style="--d:3s"><circle cx="250" cy="202" r="8" fill="#0F766E"/><path d="m246 202 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="264" y="199" width="84" height="6" rx="3" fill="#94a3b8"/></g>
+<g class="mjb-a-pop" style="--d:3.4s"><circle cx="250" cy="228" r="8" fill="#0F766E"/><path d="m246 228 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="264" y="225" width="64" height="6" rx="3" fill="#94a3b8"/></g></g>',
+		),
 		'board'     => array(
 			'label' => __( 'Job board', 'modern-job-board-theme' ),
 			'match' => array(),

@@ -136,7 +136,16 @@ function mjb_theme_b_heading( $text, $anchor = '', $level = 2 ) {
  * can be linked to directly.
  */
 function mjb_theme_b_question( $text ) {
-	return mjb_theme_b_heading( $text, sanitize_title( wp_strip_all_tags( $text ) ) );
+	// Anchors stay the same whichever word the board uses: [mjb_doc] counts as "CV".
+	$plain = preg_replace_callback(
+		'/\[mjb_doc((?:\s+[a-z]+)*)\s*\]/i',
+		static function ( $m ) {
+			return false !== stripos( $m[1], 'plural' ) ? 'CVs' : 'CV';
+		},
+		wp_strip_all_tags( $text )
+	);
+
+	return mjb_theme_b_heading( $text, sanitize_title( $plain ) );
 }
 
 function mjb_theme_b_paragraph( $html, $class = '' ) {
