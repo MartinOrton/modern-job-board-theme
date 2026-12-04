@@ -327,7 +327,7 @@
      ],
      [
       "The recruiter sorts it",
-      "Each application is moved to Reviewed, Shortlisted, Rejected or Hired."
+      "Each application moves through your stages, from New to Hired or Rejected, and can get a star rating."
      ],
      [
       "The candidate can follow it",
@@ -372,6 +372,14 @@
     ]
    },
    {
+    "t": "text",
+    "h": "Can I change the stages and rate applications?",
+    "p": [
+     "Yes. Boards start with New, Reviewed, Shortlisted, Rejected and Hired. Rename them, add your own between, such as Phone screen or Interview, and reorder them in the settings. Switch off Notify candidate for stages candidates should not be emailed about.",
+     "Recruiters can give each application 1 to 5 stars and sort a job's applications by rating. Ratings are private to the hiring side: candidates never see them."
+    ]
+   },
+   {
     "t": "table",
     "h": "Can recruiters ask screening questions?",
     "rows": [
@@ -406,6 +414,14 @@
     "t": "text",
     "p": [
      "Recruiters add up to 10 questions to a job in the Post a Job form, and candidates answer them when they apply. Each application then shows Meets all, or how many must-have answers were missed, with the answers a click away. Nobody is rejected automatically: the recruiter decides."
+    ]
+   },
+   {
+    "t": "text",
+    "h": "Can several recruiters share one company account?",
+    "p": [
+     "Yes, on the Business plan. A recruiter invites colleagues by email from the Team tab of their dashboard. Teammates post and edit every company job, work through all its applications and use its listing credits, and the Jobs tab shows who posted each job.",
+     "Only the account owner edits the company profile, buys packages and manages the team. New-application emails go to whoever posted the job. You set how many teammates each recruiter can have, 5 by default."
     ]
    },
    {
@@ -447,7 +463,7 @@
    {
     "t": "plan",
     "h": "Are accounts and dashboards free?",
-    "p": "Yes. Registration, both dashboards, the application stages, screening questions and messaging cost nothing: they are in the Free plan."
+    "p": "Yes. Registration, both dashboards, application stages and star ratings, screening questions and messaging cost nothing: they are in the Free plan. Recruiter teams, where colleagues share one company account, are in Business."
    },
    {
     "t": "faq",
@@ -472,6 +488,14 @@
      [
       "Can recruiters filter out candidates with screening questions?",
       "They can flag them, not filter them out. A must-have answer marks who meets it, and the recruiter still reads every application and decides."
+     ],
+     [
+      "Can I change the application stages?",
+      "Yes. Rename any stage, add your own such as Phone screen or Interview, and put them in your order under Settings. New, Rejected and Hired always stay, and you choose which stages email the candidate."
+     ],
+     [
+      "Can a company have more than one recruiter?",
+      "Yes, on the Business plan. The recruiter invites colleagues from the Team tab, and they all share the company's jobs, applications and listing credits. The board admin sets the team size."
      ]
     ]
    }
@@ -2226,7 +2250,7 @@
    [
     "Free",
     "$0",
-    "The core board: posting, predictive search, accounts and dashboards, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
+    "The core board: posting, predictive search, accounts and dashboards, custom application stages and star ratings, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
    ],
    [
     "Pro",
@@ -2236,7 +2260,7 @@
    [
     "Business",
     "$299 a year",
-    "Everything in Pro, plus the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
+    "Everything in Pro, plus recruiter teams, the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
    ],
    [
     "Complete Site",

@@ -1063,6 +1063,10 @@ function mjb_theme_kb_maybe_setup() {
 		mjb_theme_site_once( 'mjb_theme_kb_v1', 'mjb_theme_kb_setup' );
 		// Adds articles that are new since the first run (screening questions, AI tools). Articles that already exist are never changed.
 		mjb_theme_site_once( 'mjb_theme_kb_v2', 'mjb_theme_kb_setup' );
+		// Adds "Application stages and ratings".
+		mjb_theme_site_once( 'mjb_theme_kb_v3', 'mjb_theme_kb_setup' );
+		// Adds "Recruiter teams".
+		mjb_theme_site_once( 'mjb_theme_kb_v4', 'mjb_theme_kb_setup' );
 	}
 }
 add_action( 'init', 'mjb_theme_kb_maybe_setup', 40 );

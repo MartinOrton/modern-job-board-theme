@@ -1,0 +1,95 @@
+<!-- wp:paragraph -->
+<p>A recruiter can invite colleagues to share their company account. Everyone on the team works from the same jobs, applications and listing credits, and the board still sees one company. Recruiter teams need the <strong>Business</strong> plan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"turn-teams-on"} -->
+<h2 id="turn-teams-on" class="wp-block-heading">Turn teams on</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In wp-admin, go to <strong>Modern Job Board → Settings → People &amp; access → Recruiter teams</strong>. <strong>Let recruiters invite teammates</strong> is on by default. <strong>Team size</strong> is how many teammates each recruiter can have, not counting themselves: 5 by default, and 0 means no limit. Pending invites count towards it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Recruiters then see a <strong>Team</strong> tab in their dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"invite-a-teammate"} -->
+<h2 id="invite-a-teammate" class="wp-block-heading">Invite a teammate</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>In the recruiter dashboard, open the <strong>Team</strong> tab.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Enter the colleague's email address under <strong>Invite a teammate</strong> and select <strong>Send Invite</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>They get a <strong>Recruiter team invitation</strong> email with a link that lasts 7 days.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>When they open the link:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Signed in</strong> with the invited email: they join the team straight away.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Signed out</strong>, with an account: they are asked to sign in, then join.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>No account yet</strong>: a recruiter account is made for them, they join the team, and they are emailed a link to set their password.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Until it is accepted, the invite shows on the Team tab as <strong>Invited</strong>, with when it expires. <strong>Cancel Invite</strong> stops the link working.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"what-teammates-can-do"} -->
+<h2 id="what-teammates-can-do" class="wp-block-heading">What teammates can do</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Area</th><th>Teammates</th><th>Owner</th></tr></thead><tbody><tr><td>Jobs</td><td>Post, edit, mark filled, republish and feature every company job</td><td>The same</td></tr><tr><td>Applications</td><td>Every application to the company's jobs: stages, ratings, messages and [mjb_doc plural lower]</td><td>The same</td></tr><tr><td>Listing credits</td><td>Use the company's credits</td><td>Buy packages and credits</td></tr><tr><td>AI writer and AI assistant</td><td>Yes, for the company's jobs</td><td>Yes</td></tr><tr><td>Company profile</td><td>No</td><td>Edit it</td></tr><tr><td>Email notifications</td><td>No</td><td>Choose them</td></tr><tr><td>Team</td><td>See the team and leave it</td><td>Invite, remove and cancel invites</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>The Jobs tab shows who posted each job. When a candidate applies, the <strong>New Application</strong> email goes to the person who posted the job, or to the owner if that person has left the team.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"remove-a-teammate-or-leave"} -->
+<h2 id="remove-a-teammate-or-leave" class="wp-block-heading">Remove a teammate or leave</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The owner selects <strong>Remove</strong> beside a teammate; a teammate can select <strong>Leave Team</strong>. Either way they lose access to the company's jobs, applications and credits straight away. Jobs they posted stay with the company. Their account stays too, so they can sign in and start their own.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"who-can-join"} -->
+<h2 id="who-can-join" class="wp-block-heading">Who can join a team</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An invite can't be accepted, and the owner or invitee is told why, if the email belongs to:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>a board administrator or <a href="{{home}}/docs/settings-reference/#board-staff">board staff</a> member;</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>a candidate account (they should recruit with a different email);</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>someone already on another company's team, or who runs a team of their own;</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>a recruiter who already has their own jobs or listing credits on the board.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 id="for-developers" class="wp-block-heading">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Jobs a teammate posts belong to the owner's account (<code>post_author</code>), and the teammate is stored in the <code>_mjb_posted_by</code> meta. The REST API and the AI assistant give teammates the same access as the owner. The <code>mjb_team_member_joined</code> and <code>mjb_team_member_removed</code> actions run when someone joins or leaves a team. The invitation email can be edited under <strong>Modern Job Board → Emails</strong>, with the <code>{inviter_name}</code> and <code>{team_name}</code> placeholders.</p>
+<!-- /wp:paragraph -->

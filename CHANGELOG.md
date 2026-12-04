@@ -2,6 +2,26 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.116] - 2026-12-04
+
+### Added
+- **Docs: Recruiter teams** (`inc/kb/recruiter-teams.html`), in Candidates and recruiters: turning teams on and the team size, inviting a teammate and what happens when they open the link, what teammates and owners can each do, removing and leaving, who can join, and the meta, actions and email placeholders for developers. Existing sites get it once through `mjb_theme_kb_v4` (adds missing articles only).
+
+### Changed
+- **Employer & Candidate Accounts page copy**: a section on several recruiters sharing one company account, the plan answer and a new FAQ.
+- **Features overview plan table** and the **License & Refund Policy** starter page: Business lists recruiter teams.
+- **Docs starter content**: Screening questions and Email notifications cover screening answers in the New Application email and `{screening_answers}` (plugin 0.9.0-beta.239); Candidate accounts mentions an admin can add a CV from the candidate's page (plugin 0.9.0-beta.238); CV privacy says a candidate deleting their own account anonymises their applications (plugin 0.9.0-beta.237); Recruiter accounts has the Team tab and links to Recruiter teams; Settings reference has Recruiter teams; Plans and license keys and the introduction list recruiter teams under Business; Email notifications has the Recruiter team invitation email, its placeholders, and says New Application goes to the recruiter who posted the job.
+
+## [0.9.0-beta.115] - 2026-12-04
+
+### Added
+- **Docs: Application stages and ratings** (`inc/kb/application-stages-and-ratings.html`), in Candidates and recruiters: the starting stages, renaming, adding and reordering, Notify candidate, removing a stage, star ratings, and the codes, filter and action for developers. Existing sites get it once through `mjb_theme_kb_v3` (adds missing articles only).
+
+### Changed
+- **Employer & Candidate Accounts page copy**: a section on changing stages and rating applications, the "sorts it" step, the plan answer and a new FAQ.
+- **Features overview plan table**: Free lists custom application stages and star ratings.
+- **Docs starter content**: Recruiter accounts and Candidate accounts describe editable stages, Notify candidate and ratings; Applications API shows `rating` and explains custom stage codes; AI assistant for recruiters says the status filter follows the board's stages; Settings reference has Application stages.
+
 ## [0.9.0-beta.114] - 2026-12-04
 
 ### Fixed
