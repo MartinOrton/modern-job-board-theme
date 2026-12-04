@@ -178,6 +178,14 @@
    "legacy": {}
   },
   {
+   "slug": "recruiter-teams",
+   "title": "Recruiter teams",
+   "topic": "candidates-and-recruiters",
+   "order": 22,
+   "excerpt": "Let a recruiter invite colleagues to share their company's jobs, applications and listing credits, and choose the team size. (Business)",
+   "legacy": {}
+  },
+  {
    "slug": "screening-questions",
    "title": "Screening questions",
    "topic": "candidates-and-recruiters",

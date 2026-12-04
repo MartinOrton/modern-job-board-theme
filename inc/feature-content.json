@@ -417,6 +417,14 @@
     ]
    },
    {
+    "t": "text",
+    "h": "Can several recruiters share one company account?",
+    "p": [
+     "Yes, on the Business plan. A recruiter invites colleagues by email from the Team tab of their dashboard. Teammates post and edit every company job, work through all its applications and use its listing credits, and the Jobs tab shows who posted each job.",
+     "Only the account owner edits the company profile, buys packages and manages the team. New-application emails go to whoever posted the job. You set how many teammates each recruiter can have, 5 by default."
+    ]
+   },
+   {
     "t": "cards",
     "h": "What else comes with accounts?",
     "items": [
@@ -455,7 +463,7 @@
    {
     "t": "plan",
     "h": "Are accounts and dashboards free?",
-    "p": "Yes. Registration, both dashboards, application stages and star ratings, screening questions and messaging cost nothing: they are in the Free plan."
+    "p": "Yes. Registration, both dashboards, application stages and star ratings, screening questions and messaging cost nothing: they are in the Free plan. Recruiter teams, where colleagues share one company account, are in Business."
    },
    {
     "t": "faq",
@@ -484,6 +492,10 @@
      [
       "Can I change the application stages?",
       "Yes. Rename any stage, add your own such as Phone screen or Interview, and put them in your order under Settings. New, Rejected and Hired always stay, and you choose which stages email the candidate."
+     ],
+     [
+      "Can a company have more than one recruiter?",
+      "Yes, on the Business plan. The recruiter invites colleagues from the Team tab, and they all share the company's jobs, applications and listing credits. The board admin sets the team size."
      ]
     ]
    }
@@ -2248,7 +2260,7 @@
    [
     "Business",
     "$299 a year",
-    "Everything in Pro, plus the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
+    "Everything in Pro, plus recruiter teams, the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
    ],
    [
     "Complete Site",

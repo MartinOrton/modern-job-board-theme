@@ -2,6 +2,16 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.116] - 2026-12-04
+
+### Added
+- **Docs: Recruiter teams** (`inc/kb/recruiter-teams.html`), in Candidates and recruiters: turning teams on and the team size, inviting a teammate and what happens when they open the link, what teammates and owners can each do, removing and leaving, who can join, and the meta, actions and email placeholders for developers. Existing sites get it once through `mjb_theme_kb_v4` (adds missing articles only).
+
+### Changed
+- **Employer & Candidate Accounts page copy**: a section on several recruiters sharing one company account, the plan answer and a new FAQ.
+- **Features overview plan table**: Business lists recruiter teams.
+- **Docs starter content**: Recruiter accounts has the Team tab and links to Recruiter teams; Settings reference has Recruiter teams; Plans and license keys and the introduction list recruiter teams under Business; Email notifications has the Recruiter team invitation email, its placeholders, and says New Application goes to the recruiter who posted the job.
+
 ## [0.9.0-beta.115] - 2026-12-04
 
 ### Added

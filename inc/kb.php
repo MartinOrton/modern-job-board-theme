@@ -1065,6 +1065,8 @@ function mjb_theme_kb_maybe_setup() {
 		mjb_theme_site_once( 'mjb_theme_kb_v2', 'mjb_theme_kb_setup' );
 		// Adds "Application stages and ratings".
 		mjb_theme_site_once( 'mjb_theme_kb_v3', 'mjb_theme_kb_setup' );
+		// Adds "Recruiter teams".
+		mjb_theme_site_once( 'mjb_theme_kb_v4', 'mjb_theme_kb_setup' );
 	}
 }
 add_action( 'init', 'mjb_theme_kb_maybe_setup', 40 );
