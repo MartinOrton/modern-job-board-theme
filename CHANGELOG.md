@@ -10,7 +10,7 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
 ### Changed
 - **Employer & Candidate Accounts page copy**: a section on several recruiters sharing one company account, the plan answer and a new FAQ.
 - **Features overview plan table** and the **License & Refund Policy** starter page: Business lists recruiter teams.
-- **Docs starter content**: Candidate accounts mentions an admin can add a CV from the candidate's page (plugin 0.9.0-beta.238); CV privacy says a candidate deleting their own account anonymises their applications (plugin 0.9.0-beta.237); Recruiter accounts has the Team tab and links to Recruiter teams; Settings reference has Recruiter teams; Plans and license keys and the introduction list recruiter teams under Business; Email notifications has the Recruiter team invitation email, its placeholders, and says New Application goes to the recruiter who posted the job.
+- **Docs starter content**: Screening questions and Email notifications cover screening answers in the New Application email and `{screening_answers}` (plugin 0.9.0-beta.239); Candidate accounts mentions an admin can add a CV from the candidate's page (plugin 0.9.0-beta.238); CV privacy says a candidate deleting their own account anonymises their applications (plugin 0.9.0-beta.237); Recruiter accounts has the Team tab and links to Recruiter teams; Settings reference has Recruiter teams; Plans and license keys and the introduction list recruiter teams under Business; Email notifications has the Recruiter team invitation email, its placeholders, and says New Application goes to the recruiter who posted the job.
 
 ## [0.9.0-beta.115] - 2026-12-04
 
