@@ -30,6 +30,7 @@
   "job_title": "Senior Web Developer",
   "status": "new",
   "status_label": "New",
+  "rating": 4,
   "date": "2026-07-21 14:30:00",
   "cv_access": true,
   "candidate_name": "Alex Example",
@@ -41,6 +42,10 @@
 
 <!-- wp:paragraph {"className":"mjb-callout mjb-callout-note"} -->
 <p class="mjb-callout mjb-callout-note">When paid [mjb_doc lower] access is switched on and the recruiter has not unlocked an application, <code>cv_access</code> is <code>false</code> and the candidate's personal details and [mjb_doc lower] link are left out.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><code>rating</code> is the recruiter's star rating from 1 to 5, or 0 when the application is not rated.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -78,6 +83,10 @@
 <!-- wp:table {"className":"mjb-stack-table"} -->
 <figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th><code>status</code></th><th>Shown as</th></tr></thead><tbody><tr><td><code>new</code></td><td>New</td></tr><tr><td><code>reviewed</code></td><td>Reviewed</td></tr><tr><td><code>shortlisted</code></td><td>Shortlisted</td></tr><tr><td><code>rejected</code></td><td>Rejected</td></tr><tr><td><code>hired</code></td><td>Hired</td></tr></tbody></table></figure>
 <!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>These are the stages every board starts with. A board can rename them and add its own under <strong>Settings → Job board → Application stages</strong>; a stage you add gets a code made from its first name, such as <code>phone_screen</code>, which stays the same if it is renamed later. <code>new</code>, <code>rejected</code> and <code>hired</code> always exist. <code>status_label</code> is the name the board uses.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
 <p>A stage change fires the <code>application.status_updated</code> <a href="{{home}}/docs/webhooks/">webhook</a> and can email the candidate, just like a change in the dashboard.</p>
