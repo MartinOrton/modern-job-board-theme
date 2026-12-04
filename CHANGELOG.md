@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.114] - 2026-12-04
+
+### Fixed
+- **The features grid and the Features menu link to the page each card links to.** They used the card title's slug, so a card renamed after its page was made (for example "AI Assistant for Recruiters (Business)", whose page is `/features/recruiter-mcp-business/`) sent visitors to a second, auto-created page instead. A card's own Learn More link to `/features/{slug}/` on this site now decides its slug; cards without one still use the title. No pages are deleted: the two pages created this way stay as they are.
+
 ## [0.9.0-beta.113] - 2026-12-03
 
 ### Added

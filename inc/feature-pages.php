@@ -5,6 +5,8 @@
  * 1. Adds a "Learn More" link to every feature card on the front page, pointing
  *    at /features/{slug}/ where {slug} is the card title run through
  *    sanitize_title() ("SEO & Google for Jobs" => "seo-google-for-jobs").
+ *    A card that already links to /features/{slug}/ keeps that slug, so
+ *    renaming a card does not move it to a new page.
  * 2. Creates the pages those links point to: a "Features" parent page and one
  *    child page per card, seeded with editable blocks (inc/blocks.php). A page
  *    is created once per card; existing pages are never modified, and a page
@@ -30,6 +32,40 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mjb_theme_feature_slug( $title ) {
 	return sanitize_title( mjb_theme_feature_plain_text( $title ) );
+}
+
+/**
+ * Slug from a card's own Learn More link, when it points at a feature page on this site.
+ *
+ * A card keeps linking to its page after its title is edited, so the grid, the
+ * Features menu and the page sync follow the link rather than a new title slug.
+ *
+ * @param string $html Card markup.
+ * @return string Slug, or '' when the card has no such link.
+ */
+function mjb_theme_feature_link_slug( $html ) {
+	if ( ! preg_match_all( '/<a\b[^>]*>/i', $html, $tags ) ) {
+		return '';
+	}
+
+	foreach ( $tags[0] as $tag ) {
+		if ( ! preg_match( '/\bclass\s*=\s*"[^"]*\b(?:feature-link|wp-block-button__link)\b/i', $tag ) || ! preg_match( '/\bhref\s*=\s*"([^"]+)"/i', $tag, $href ) ) {
+			continue;
+		}
+
+		$url  = html_entity_decode( $href[1], ENT_QUOTES );
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+
+		if ( $host && strtolower( $host ) !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+			continue;
+		}
+
+		if ( preg_match( '#/features/([a-z0-9-]+)/?$#', (string) wp_parse_url( $url, PHP_URL_PATH ), $match ) ) {
+			return $match[1];
+		}
+	}
+
+	return '';
 }
 
 /**
@@ -98,7 +134,11 @@ function mjb_theme_scan_feature_cards( $html ) {
 		}
 
 		$title = mjb_theme_feature_plain_text( $heading[2] );
-		$slug  = mjb_theme_feature_slug( $title );
+		$slug  = mjb_theme_feature_link_slug( $inner );
+
+		if ( '' === $slug ) {
+			$slug = mjb_theme_feature_slug( $title );
+		}
 
 		if ( '' === $slug ) {
 			continue;
