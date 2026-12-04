@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.109] - 2026-11-30
+
+### Changed
+- **Licence wording follows the plugin's move to GPLv2 or later.** License & Refund Policy, About Us and the docs index starter content no longer call the plugin proprietary. The policy now says a paid plan buys the key, updates and support; keys may not be shared; the name and logo stay ours. These are starter files: the live pages are not overwritten.
+
 ## [0.9.0-beta.108] - 2026-11-30
 
 ### Fixed
