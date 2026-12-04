@@ -17,7 +17,7 @@
    "slug": "candidates-and-recruiters",
    "name": "Candidates and recruiters",
    "icon": "users",
-   "description": "Signup, dashboards, applications, screening questions, AI review and how [mjb_doc plural lower] are kept private."
+   "description": "Signup, dashboards, applications, stages and ratings, screening questions, AI review and how [mjb_doc plural lower] are kept private."
   },
   {
    "slug": "monetization",
@@ -183,6 +183,14 @@
    "topic": "candidates-and-recruiters",
    "order": 25,
    "excerpt": "Ask candidates up to 10 questions when they apply, flag must-have answers, and read the answers with each application.",
+   "legacy": {}
+  },
+  {
+   "slug": "application-stages-and-ratings",
+   "title": "Application stages and ratings",
+   "topic": "candidates-and-recruiters",
+   "order": 27,
+   "excerpt": "Rename and add the stages applications move through, choose which ones notify candidates, and rate applications with stars.",
    "legacy": {}
   },
   {

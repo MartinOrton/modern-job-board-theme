@@ -1,0 +1,69 @@
+<!-- wp:paragraph -->
+<p>Applications move through stages, from <strong>New</strong> to <strong>Hired</strong> or <strong>Rejected</strong>. You choose the stages between, and recruiters can give each application a star rating to keep track of their favourites. Both are in every plan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"the-stages-every-board-starts-with"} -->
+<h2 id="the-stages-every-board-starts-with" class="wp-block-heading">The stages every board starts with</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>New</strong>, <strong>Reviewed</strong>, <strong>Shortlisted</strong>, <strong>Rejected</strong> and <strong>Hired</strong>. New is always first, and Rejected and Hired always last: you can rename those three but not remove them. Reviewed and Shortlisted are yours to rename, move or remove.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"change-the-stages"} -->
+<h2 id="change-the-stages" class="wp-block-heading">Change the stages</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>In wp-admin, go to <strong>Modern Job Board → Settings → Job board → Application stages</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Type a new name over any stage to rename it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Select <strong>Add Stage</strong> and name it, for example Phone screen or Interview. New stages go above Rejected and Hired.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Use the up and down arrows to put the stages in the order recruiters work through them.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Select <strong>Save Settings</strong>.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>A board can have up to 12 stages. The new names appear straight away in both dashboards, in the wp-admin Applications tab and in the AI assistant for recruiters.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"notify-candidate"} -->
+<h2 id="notify-candidate" class="wp-block-heading">Notify candidate</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When an application moves to a stage, the candidate is emailed (and sent a text, if SMS is on) and sees the new stage in their dashboard. Switch off <strong>Notify candidate</strong> for a stage candidates should not be told about, such as an internal review; moving an application there then sends nothing. Candidates still see the stage name in their dashboard, so name stages with that in mind.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"remove-a-stage"} -->
+<h2 id="remove-a-stage" class="wp-block-heading">Remove a stage</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Select the bin beside the stage. The warning says how many applications are in it; when you save, they move to the stage above it. Candidates are not notified about that move.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"star-ratings"} -->
+<h2 id="star-ratings" class="wp-block-heading">Star ratings</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Recruiters rate an application from 1 to 5 stars by selecting a star under the candidate's name in a job's applications. Selecting the same star again clears the rating. <strong>Highest rated first</strong> puts the best-rated applications at the top, with unrated ones after them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Board staff see and change ratings in the wp-admin Applications tab, where the Rating column can be sorted, and on each candidate's profile. Only the job's recruiter and board staff can see a rating: candidates never do. Ratings are included when you export a candidate's data and removed when you erase it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"for-developers"} -->
+<h2 id="for-developers" class="wp-block-heading">For developers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The REST API and the AI assistant return each application's <code>status</code>, <code>status_label</code> and <code>rating</code>. A stage you add gets a code made from its first name, such as <code>phone_screen</code>, which stays the same if it is renamed. The <code>mjb_application_stages</code> filter changes the stage list, and the <code>mjb_application_rated</code> action runs when a rating changes.</p>
+<!-- /wp:paragraph -->

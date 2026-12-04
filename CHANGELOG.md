@@ -2,6 +2,16 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.115] - 2026-12-04
+
+### Added
+- **Docs: Application stages and ratings** (`inc/kb/application-stages-and-ratings.html`), in Candidates and recruiters: the starting stages, renaming, adding and reordering, Notify candidate, removing a stage, star ratings, and the codes, filter and action for developers. Existing sites get it once through `mjb_theme_kb_v3` (adds missing articles only).
+
+### Changed
+- **Employer & Candidate Accounts page copy**: a section on changing stages and rating applications, the "sorts it" step, the plan answer and a new FAQ.
+- **Features overview plan table**: Free lists custom application stages and star ratings.
+- **Docs starter content**: Recruiter accounts and Candidate accounts describe editable stages, Notify candidate and ratings; Applications API shows `rating` and explains custom stage codes; AI assistant for recruiters says the status filter follows the board's stages; Settings reference has Application stages.
+
 ## [0.9.0-beta.114] - 2026-12-04
 
 ### Fixed

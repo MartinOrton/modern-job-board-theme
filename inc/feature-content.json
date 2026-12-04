@@ -327,7 +327,7 @@
      ],
      [
       "The recruiter sorts it",
-      "Each application is moved to Reviewed, Shortlisted, Rejected or Hired."
+      "Each application moves through your stages, from New to Hired or Rejected, and can get a star rating."
      ],
      [
       "The candidate can follow it",
@@ -369,6 +369,14 @@
       "[mjb_doc plural]: a library of up to eight",
       "Packages: credits left, published and filled jobs, [mjb_doc lower] access"
      ]
+    ]
+   },
+   {
+    "t": "text",
+    "h": "Can I change the stages and rate applications?",
+    "p": [
+     "Yes. Boards start with New, Reviewed, Shortlisted, Rejected and Hired. Rename them, add your own between, such as Phone screen or Interview, and reorder them in the settings. Switch off Notify candidate for stages candidates should not be emailed about.",
+     "Recruiters can give each application 1 to 5 stars and sort a job's applications by rating. Ratings are private to the hiring side: candidates never see them."
     ]
    },
    {
@@ -447,7 +455,7 @@
    {
     "t": "plan",
     "h": "Are accounts and dashboards free?",
-    "p": "Yes. Registration, both dashboards, the application stages, screening questions and messaging cost nothing: they are in the Free plan."
+    "p": "Yes. Registration, both dashboards, application stages and star ratings, screening questions and messaging cost nothing: they are in the Free plan."
    },
    {
     "t": "faq",
@@ -472,6 +480,10 @@
      [
       "Can recruiters filter out candidates with screening questions?",
       "They can flag them, not filter them out. A must-have answer marks who meets it, and the recruiter still reads every application and decides."
+     ],
+     [
+      "Can I change the application stages?",
+      "Yes. Rename any stage, add your own such as Phone screen or Interview, and put them in your order under Settings. New, Rejected and Hired always stay, and you choose which stages email the candidate."
      ]
     ]
    }
@@ -2226,7 +2238,7 @@
    [
     "Free",
     "$0",
-    "The core board: posting, predictive search, accounts and dashboards, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
+    "The core board: posting, predictive search, accounts and dashboards, custom application stages and star ratings, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
    ],
    [
     "Pro",
