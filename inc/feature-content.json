@@ -134,7 +134,7 @@
    {
     "t": "plan",
     "h": "Is frontend job submission free?",
-    "p": "Yes. The form, recruiter accounts and the recruiter dashboard are in the Free plan, which allows up to 100 active listings. Pro lifts that limit and lets you <a href=\"{f:woocommerce-monetization-pro}\">take payment before a job is published</a>."
+    "p": "Yes. The form, recruiter accounts and the recruiter dashboard are in the Free plan, with no limit on listings. Pro lets you <a href=\"{f:woocommerce-monetization-pro}\">take payment before a job is published</a>."
    },
    {
     "t": "faq",
@@ -779,7 +779,7 @@
    {
     "t": "plan",
     "h": "Which plan lets me charge employers?",
-    "p": "Pro or Business. WooCommerce monetization is not part of the Free plan. Pro costs $149 a year and also removes the 100-job limit. <a href=\"{pricing}\">See pricing</a>."
+    "p": "Pro or Business. WooCommerce monetization is not part of the Free plan. Pro costs $149 a year. <a href=\"{pricing}\">See pricing</a>."
    },
    {
     "t": "faq",
@@ -799,7 +799,7 @@
      ],
      [
       "Can I start free and add payments later?",
-      "Yes. Start on the Free plan, then move to Pro and switch on paid posting when you are ready. Your existing listings stay as they are."
+      "Yes. Start with the free plugin, then add Modern Job Board Pro and switch on paid posting when you are ready. Your existing listings stay as they are."
      ]
     ]
    }
@@ -1752,7 +1752,7 @@
    {
     "t": "plan",
     "h": "Is the admin dashboard in the free plan?",
-    "p": "Yes. The dashboard, the jobs console and its CSV export are part of every plan. The Free plan allows up to 100 active jobs, and the Active Jobs card shows how many you are using."
+    "p": "Yes. The dashboard, the jobs console and its CSV export are part of every plan. There is no limit on jobs, and the Active Jobs card shows how many are live."
    },
    {
     "t": "faq",
@@ -2250,12 +2250,12 @@
    [
     "Free",
     "$0",
-    "The core board: posting, predictive search, accounts and dashboards, custom application stages and star ratings, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard. Up to 100 active jobs."
+    "The core board: posting, predictive search, accounts and dashboards, custom application stages and star ratings, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard, with no limit on jobs."
    ],
    [
     "Pro",
     "$149 a year",
-    "Everything in Free with unlimited jobs, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], and a job description writer."
+    "The Modern Job Board Pro add-on: everything in Free, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], and a job description writer."
    ],
    [
     "Business",
@@ -2272,7 +2272,7 @@
   "faq": [
    [
     "Is Modern Job Board free?",
-    "Yes. The Free plan includes the core job board with up to 100 active jobs. Pro and Business are yearly plans that add monetization, data tools and integrations."
+    "Yes. The plugin is free, with no limit on jobs. Pro and Business are yearly plans for the Modern Job Board Pro add-on, which adds monetization, data tools and integrations."
    ],
    [
     "Do I need WooCommerce?",

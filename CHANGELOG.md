@@ -2,6 +2,13 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.117] - 2026-12-07
+
+### Changed
+- **Copy for the free plugin plus Pro add-on** (plugin 0.9.0-beta.251, Modern Job Board Pro 0.1.0-alpha.9): the free plugin has no job limit, and Pro and Business are plans for the separate Modern Job Board Pro add-on. Starter content updated to match: Features overview plan table and FAQ, Frontend Job Submission, WooCommerce Monetization and Admin Dashboard page answers (`inc/feature-content.json`); About Us and the License & Refund Policy plan table (`inc/pages/`); and the docs Introduction, Installation, Admin console, Settings reference, Posting and managing jobs (the job-limit note is gone), Email notifications ("Powered by" is off until switched on), Going live, PHP hooks (`mjb_free_active_job_limit` removed; the plan hooks belong to the add-on) and Development and testing.
+- **Docs: Plans and license keys** describes installing Modern Job Board Pro and activating the license under Modern Job Board → Licence, what happens when a license expires or the add-on is switched off, and that no plan limits jobs (new `#no-job-limit` section; the "Free plan limits" section is gone).
+- These are starter files; on staging the same changes were made to the live pages and articles, and to the home page pricing and FAQ, which only exist in the database.
+
 ## [0.9.0-beta.116] - 2026-12-04
 
 ### Added
