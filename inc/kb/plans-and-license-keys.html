@@ -3,7 +3,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:table {"className":"mjb-stack-table"} -->
-<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Plan</th><th>Highlights</th></tr></thead><tbody><tr><td>Free</td><td>The core board: search, dashboards, screening questions, alerts, maps, companies and private [mjb_doc plural lower] with search inside them. Up to 100 published jobs.</td></tr><tr><td>Pro</td><td>Unlimited jobs, WooCommerce monetization, custom fields, import and export, and the <a href="{{home}}/docs/ai-tools/">AI tools</a>: a summary and match score for each [mjb_doc lower], and a job description writer.</td></tr><tr><td>Business</td><td>Everything in Pro, plus recruiter teams, the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini.</td></tr><tr><td>Complete Site</td><td>A done-for-you build. Business features are included for the first year.</td></tr></tbody></table></figure>
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Plan</th><th>Highlights</th></tr></thead><tbody><tr><td>Free</td><td>The core board: search, dashboards, screening questions, alerts, maps, companies and private [mjb_doc plural lower] with search inside them. The free plugin, with no limit on jobs.</td></tr><tr><td>Pro</td><td>The Modern Job Board Pro add-on: WooCommerce monetization, custom fields, import and export, and the <a href="{{home}}/docs/ai-tools/">AI tools</a>: a summary and match score for each [mjb_doc lower], and a job description writer.</td></tr><tr><td>Business</td><td>Everything in Pro, plus recruiter teams, the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini.</td></tr><tr><td>Complete Site</td><td>A done-for-you build. Business features are included for the first year.</td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:paragraph -->
@@ -11,33 +11,37 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"activate-a-license-key"} -->
-<h2 id="activate-a-license-key" class="wp-block-heading">Activate a license key</h2>
+<h2 id="activate-a-license-key" class="wp-block-heading">Install Modern Job Board Pro and activate your license</h2>
 <!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The free plugin is the whole core board and stays installed. Pro and Business are plans for a second plugin, <strong>Modern Job Board Pro</strong>, that adds their features to it.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:list {"ordered":true} -->
 <ol class="wp-block-list"><!-- wp:list-item -->
-<li>Buy a plan. Your license key is sent to you by email after payment.</li>
+<li>Buy Pro or Business. You get an email with your license key and a link to download Modern Job Board Pro.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>In wp-admin, go to <strong>Modern Job Board → Settings</strong>, open <strong>Plans &amp; payments → License &amp; Plan</strong>, and paste the key into <strong>License key</strong>.</li>
+<li>In wp-admin, go to <strong>Plugins → Add New Plugin → Upload Plugin</strong>, choose the <code>modern-job-board-pro</code> zip file, select <strong>Install Now</strong> and then <strong>Activate</strong>. The free Modern Job Board plugin must be active too.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Select <strong>Save Changes</strong>. <strong>Current plan</strong> shows the plan the key unlocked, and the paid features are available straight away.</li>
+<li>Go to <strong>Modern Job Board → Licence</strong>, paste your license key and activate it. The features of your plan are available straight away.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
-<p>Keys look like <code>MJB-PRO-20271119-ABCD1234</code>: the plan, the date the license runs to, and a checksum. Activation works offline; the plugin does not need to contact our servers.</p>
+<p>While the license is active, updates to Modern Job Board Pro appear under <strong>Dashboard → Updates</strong> like any other plugin.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"mjb-callout mjb-callout-note"} -->
-<p class="mjb-callout mjb-callout-note">When a license reaches its end date, the paid features you activated keep working. You stop receiving updates and support until you renew.</p>
+<p class="mjb-callout mjb-callout-note">If a license expires, or you deactivate Modern Job Board Pro, its features switch off until you renew or turn it back on. Their settings and data are kept, and the free board keeps working.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"anchor":"free-plan-limits"} -->
-<h2 id="free-plan-limits" class="wp-block-heading">Free plan limits</h2>
+<!-- wp:heading {"anchor":"no-job-limit"} -->
+<h2 id="no-job-limit" class="wp-block-heading">No limit on jobs</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>On the Free plan, up to 100 jobs can be published at the same time. Only published jobs count: drafts, pending and expired jobs do not, but a filled job that is still published does. When the limit is reached, a newly submitted job is held as <strong>Pending</strong> instead of going live, and the admin shows a notice. Editing a job that is already published never counts as a new one.</p>
+<p>No plan limits how many jobs you publish, how many companies or recruiters you have, or how many candidates apply.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"set-a-plan-in-wp-config-php"} -->
@@ -45,7 +49,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>On a staging or development copy of your site you can force a plan without a key:</p>
+<p>On a staging or development copy of your site with Modern Job Board Pro installed, you can force a plan without a license:</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code -->
