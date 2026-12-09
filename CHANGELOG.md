@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.121] - 2026-12-09
+
+### Added
+- Customer Portal block (`mjb/customer-portal`, `inc/portal.php`): Freemius's Customer Portal, where buyers manage their licences, subscriptions, invoices and downloads, embedded in a page on this site. It works like Freemius's own embed plugin (their script puts the portal in an iframe) without needing that plugin. Embedded, the portal always opens with the store's public key, so it always has the MJB look; opened directly on customers.freemius.com, it only did when the link included the key. It fills the window below the navbar and scrolls inside. In the editor it shows a placeholder, because the portal won't load inside the editor's iframe.
+- Account page (`/account/`, from `inc/pages/account.html`), created once by the site set-up with the Customer Portal block. It is kept out of search results (`noindex`). In Freemius, Store › Settings › Customer Portal › Customer Portal URL points to it, so Freemius's emails send buyers here.
+
 ## [0.9.0-beta.120] - 2026-12-09
 
 ### Fixed

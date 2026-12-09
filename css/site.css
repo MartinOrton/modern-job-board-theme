@@ -1864,3 +1864,52 @@ button .mjb-nav-spin {
         animation-duration: 1.6s;
     }
 }
+
+/* ===== Customer Portal block (mjb/customer-portal, inc/portal.php) ===== */
+/* Freemius puts the portal in an iframe that fills #fs_dashboard_container,
+   so the container sets the size: the window's height below the navbar. The
+   portal scrolls inside it. */
+.mjb-portal {
+    --fs-spinner-color: var(--primary);
+    margin: 0 0 1.5rem;
+}
+
+.mjb-portal #fs_dashboard_container {
+    height: calc(100vh - var(--mjb-header-offset) - 3rem);
+    height: calc(100dvh - var(--mjb-header-offset) - 3rem);
+    min-height: 640px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #F1F3F3;
+}
+
+/* Freemius's loading cover is a dark overlay; use the portal's own grey. */
+.mjb-portal [id^="loader_"] {
+    background: #F1F3F3 !important;
+}
+
+.mjb-portal--placeholder {
+    padding: 2rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    background: #F1F3F3;
+    color: var(--text-secondary);
+}
+
+.mjb-portal--placeholder p {
+    margin: 0;
+}
+
+.mjb-portal__title {
+    margin-bottom: 0.5rem !important;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .mjb-portal #fs_dashboard_container {
+        height: calc(100dvh - var(--mjb-header-offset) - 1.5rem);
+        min-height: 560px;
+    }
+}

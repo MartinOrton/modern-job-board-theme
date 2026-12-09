@@ -1,8 +1,9 @@
 /**
- * Editor side of the site blocks: Contact Form (mjb/contact-form) and the
- * knowledge base blocks (mjb/kb-search, mjb/kb-categories, mjb/kb-articles).
+ * Editor side of the site blocks: Contact Form (mjb/contact-form), Customer
+ * Portal (mjb/customer-portal) and the knowledge base blocks (mjb/kb-search,
+ * mjb/kb-categories, mjb/kb-articles).
  *
- * All are rendered in PHP (inc/contact.php, inc/kb.php), so the editor shows
+ * All are rendered in PHP (inc/contact.php, inc/portal.php, inc/kb.php), so the editor shows
  * the real output through ServerSideRender and only adds sidebar controls.
  * Plain ES5 on the wp.* globals: no build step.
  */
@@ -103,6 +104,20 @@
 				textarea( props, 'successMessage', __( 'Message after sending', 'modern-job-board-theme' ) )
 			);
 		} ),
+		save: function () {
+			return null;
+		}
+	} );
+
+	wp.blocks.registerBlockType( 'mjb/customer-portal', {
+		apiVersion: 3,
+		title: __( 'Customer Portal', 'modern-job-board-theme' ),
+		description: __( 'Where buyers sign in to manage their licences, subscriptions, invoices and downloads (Freemius). It shows on the live page only.', 'modern-job-board-theme' ),
+		category: 'mjb',
+		icon: 'id-alt',
+		keywords: [ 'account', 'licence', 'license', 'portal', 'freemius', 'invoices' ],
+		supports: { html: false, align: false, multiple: false },
+		edit: serverEdit( 'mjb/customer-portal', null ),
 		save: function () {
 			return null;
 		}
