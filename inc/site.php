@@ -5,7 +5,7 @@
  * - Loads the footer, contact form and knowledge base code.
  * - css/site.css styles all of them (front end and editor).
  * - One-off set-up, each step run once and remembered in an option:
- *   creates the Contact and legal pages (from inc/pages/*.html), sets the
+ *   creates the Contact, legal and Account pages (from inc/pages/*.html), sets the
  *   Privacy Policy page in Settings → Privacy, and arranges the Footer menu
  *   in columns. After that everything is edited in the block editor and
  *   Appearance → Menus; nothing is overwritten again.
@@ -171,6 +171,10 @@ function mjb_theme_site_pages() {
 			'title'   => __( 'License & Refund Policy', 'modern-job-board-theme' ),
 			'excerpt' => __( 'How Modern Job Board is licensed, what each plan includes, renewals, and when you can get a refund.', 'modern-job-board-theme' ),
 		),
+		'account'               => array(
+			'title'   => __( 'Account', 'modern-job-board-theme' ),
+			'excerpt' => __( 'Sign in to manage your Modern Job Board licences, subscriptions, invoices and downloads.', 'modern-job-board-theme' ),
+		),
 	);
 }
 
@@ -335,6 +339,13 @@ function mjb_theme_site_setup() {
 		'mjb_theme_page_about',
 		static function () {
 			return mjb_theme_site_create_page( 'about-us' );
+		}
+	);
+
+	mjb_theme_site_once(
+		'mjb_theme_page_account',
+		static function () {
+			return mjb_theme_site_create_page( 'account' );
 		}
 	);
 

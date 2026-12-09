@@ -5,7 +5,7 @@
  * @package ModernJobBoardTheme
  */
 
-define( 'MJB_THEME_VERSION', '0.9.0-beta.120' );
+define( 'MJB_THEME_VERSION', '0.9.0-beta.121' );
 
 if ( ! function_exists( 'mjb_theme_setup' ) ) {
 	/**
@@ -682,3 +682,8 @@ require get_template_directory() . '/inc/site.php';
  * Pricing buttons straight to checkout (/checkout/?plan=pro).
  */
 require get_template_directory() . '/inc/buy.php';
+
+/**
+ * Customer Portal block: Freemius's portal embedded on the Account page.
+ */
+require get_template_directory() . '/inc/portal.php';
