@@ -208,3 +208,25 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
 .mat-checkbox .mat-checkbox-ripple .mat-ripple-element {
     background-color: rgba(15, 118, 110, 0.16) !important;
 }
+
+/*
+ * Sign-in screen on narrow screens. Freemius fixes the form at 440px
+ * (320px below 600px) inside a box with 30px padding and 10px margins,
+ * so it needs 400px or more and scrolled sideways on phones and in the
+ * embedded portal. Let the form shrink to fit instead.
+ */
+#login #form_container {
+    box-sizing: border-box;
+    max-width: calc(100% - 20px) !important;
+}
+#login #form {
+    max-width: 100% !important;
+}
+@media (max-width: 599px) {
+    #login #form_container {
+        padding: 24px 20px !important;
+    }
+    #login #form {
+        width: 100% !important;
+    }
+}
