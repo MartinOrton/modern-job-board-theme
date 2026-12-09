@@ -114,3 +114,66 @@
     --fs-ds-appearance-border-radius: 12px;
     --fs-ds-appearance-button-height: 40px;
 }
+
+/*
+ * Freemius hard-codes its magenta (#E62A97) for "warn" states instead of
+ * reading a variable: invalid-field underlines and labels, warn icons,
+ * checkboxes, progress bars and warn buttons. Use MJB's danger red.
+ */
+.mat-button.mat-warn,
+.mat-icon-button.mat-warn,
+.mat-stroked-button.mat-warn,
+.mat-icon.mat-warn,
+.mat-warn .mat-option.mat-selected:not(.mat-option-disabled),
+.mat-focused .mat-form-field-label.mat-warn {
+    color: #A32A1E;
+}
+.mat-fab.mat-warn,
+.mat-mini-fab.mat-warn,
+.mat-raised-button.mat-warn,
+.mat-flat-button.mat-warn,
+.mat-form-field-ripple.mat-warn,
+.mat-chip.mat-chip-selected.mat-warn,
+.mat-progress-bar.mat-warn .mat-progress-bar-fill::after,
+.mat-checkbox-checked.mat-warn .mat-checkbox-background,
+.mat-checkbox-indeterminate.mat-warn .mat-checkbox-background,
+.mat-warn .mat-pseudo-checkbox-checked,
+.mat-warn .mat-pseudo-checkbox-indeterminate {
+    background-color: #A32A1E;
+}
+.mat-progress-bar.mat-warn .mat-progress-bar-background { fill: #FBEBE9; }
+.mat-progress-bar.mat-warn .mat-progress-bar-buffer { background-color: #FBEBE9; }
+.mat-button.mat-warn .mat-button-focus-overlay,
+.mat-icon-button.mat-warn .mat-button-focus-overlay,
+.mat-stroked-button.mat-warn .mat-button-focus-overlay,
+.mat-button.mat-warn .mat-ripple-element,
+.mat-icon-button.mat-warn .mat-ripple-element {
+    background-color: rgba(163, 42, 30, 0.12);
+}
+
+/*
+ * My Profile: Change Email and Change Password are ordinary actions, but
+ * Freemius marks them "warn", so they rendered as pink danger buttons.
+ * Show them, and the Copy / Show buttons beside the keys, as MJB's
+ * outline button. Freemius sets button colours and padding with
+ * !important, so the colours go through its variables and the rest
+ * needs !important too.
+ */
+app-profile {
+    --fs-ds-theme-button-background: #FFFFFF;
+    --fs-ds-theme-warn-button-background: #FFFFFF;
+}
+app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button) {
+    box-shadow: inset 0 0 0 1px #C3CFCF;
+    padding: 0 16px !important;
+}
+app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button):not([disabled]):hover {
+    background-color: #ECF4F3 !important;
+    color: #0B5F58 !important;
+    box-shadow: inset 0 0 0 1px #0F766E;
+}
+app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] {
+    background-color: #F7F9F9 !important;
+    color: #7F8E96 !important;
+    box-shadow: inset 0 0 0 1px #E2E7E7;
+}
