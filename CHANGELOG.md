@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.120] - 2026-12-09
+
+### Fixed
+- Customer Portal, My Profile: Change Email and Change Password showed as pink danger buttons (Freemius marks them "warn"). They, and the Copy and Show buttons beside the keys, are now MJB outline buttons.
+- Customer Portal: Freemius's magenta, which it hard-codes for warn states (invalid-field underlines and labels, warn icons, checkboxes, progress bars, warn buttons), is now MJB's danger red.
+
 ## [0.9.0-beta.119] - 2026-12-09
 
 ### Added
