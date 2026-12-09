@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.123] - 2026-12-09
+
+### Fixed
+- Customer Portal sign-in screen on phones: it scrolled sideways. Freemius fixes the sign-in form at 320px or wider inside a padded box, which needs 400px or more. The form now shrinks to fit (`css/freemius-portal.css`).
+- Account page on phones: the portal runs edge to edge, so it gets the screen's full width.
+
 ## [0.9.0-beta.122] - 2026-12-09
 
 ### Fixed
