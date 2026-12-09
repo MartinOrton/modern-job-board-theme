@@ -2,6 +2,15 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.118] - 2026-12-09
+
+### Changed
+- Get Pro and Get Business open Freemius's checkout for the Modern Job Board Pro add-on (product 47775, plans 84172 and 84173), billed yearly for one site. Freemius takes the payment and emails the licence key and download link. The pricing cards' `/checkout/?plan=pro` and `?plan=business` links are unchanged: `inc/buy.php` now redirects them to Freemius instead of putting the plan's WooCommerce product in the cart, so no page content needed editing. An unknown plan still goes to the pricing section; Complete Site stays on the contact form.
+- `mjb_theme_plans()` maps plans to Freemius plan IDs (filter `mjb_theme_plans`); new `mjb_theme_freemius_checkout_url()`. `checkout.freemius.com` is added to the allowed redirect hosts.
+
+### Removed
+- Selling licences through WooCommerce on this site (the `mjb-pro` and `mjb-business` products are no longer used). WooCommerce itself stays installed.
+
 ## [0.9.0-beta.117] - 2026-12-07
 
 ### Changed
