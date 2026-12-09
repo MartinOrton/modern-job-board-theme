@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.119] - 2026-12-09
+
+### Added
+- `css/freemius-portal.css`: the Freemius Customer Portal (where buyers manage their licence, subscription, invoices and downloads) in the MJB look. Freemius loads it from Store › Settings › Customer Portal › Customer Portal CSS Stylesheet. It sets the portal's `--fs-ds-theme-*`, `--fs-ds-typography-*` and `--fs-ds-appearance-*` variables to MJB's colours, DM Sans, 12px corners and 40px buttons.
+- `fonts/.htaccess`: lets other sites load the DM Sans files (an `Access-Control-Allow-Origin` header on `.woff2`), which the portal on customers.freemius.com needs.
+
 ## [0.9.0-beta.118] - 2026-12-09
 
 ### Changed
