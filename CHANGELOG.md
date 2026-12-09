@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.122] - 2026-12-09
+
+### Fixed
+- Customer Portal sign-in screen: the Stay logged in checkbox was a circle in Freemius's colour. Portal checkboxes now use MJB's choice box: a rounded square with a grey border, teal with a white tick when checked.
+
 ## [0.9.0-beta.121] - 2026-12-09
 
 ### Added

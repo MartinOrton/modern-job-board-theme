@@ -177,3 +177,34 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
     color: #7F8E96 !important;
     box-shadow: inset 0 0 0 1px #E2E7E7;
 }
+
+/*
+ * Checkboxes (Stay logged in on the sign-in screen, and any others): the
+ * portal draws them as circles in its accent colour. Use MJB's choice box:
+ * a rounded square with a grey border, teal with a white tick when checked.
+ */
+.mat-checkbox .mat-checkbox-inner-container {
+    width: 18px !important;
+    height: 18px !important;
+}
+.mat-checkbox .mat-checkbox-frame {
+    border-radius: 5px !important;
+    border: 1.5px solid #C3CFCF !important;
+    background-color: #FFFFFF;
+}
+.mat-checkbox .mat-checkbox-background {
+    border-radius: 5px !important;
+}
+.mat-checkbox:not(.mat-checkbox-disabled):hover .mat-checkbox-frame {
+    border-color: #0F766E !important;
+}
+.mat-checkbox-checked .mat-checkbox-background,
+.mat-checkbox-indeterminate .mat-checkbox-background {
+    background-color: #0F766E !important;
+}
+.mat-checkbox-checkmark-path {
+    stroke: #FFFFFF !important;
+}
+.mat-checkbox .mat-checkbox-ripple .mat-ripple-element {
+    background-color: rgba(15, 118, 110, 0.16) !important;
+}
