@@ -1,0 +1,146 @@
+/**
+ * Freemius Checkout in the MJB look.
+ *
+ * Loaded by Freemius into its checkout (checkout.freemius.com), from
+ * Plans › Customization › Custom Checkout CSS file in the Freemius
+ * Developer Dashboard. It only overrides the checkout's own CSS variables
+ * (see https://freemius.com/help/documentation/checkout/customization/applying-css-customization/),
+ * so Freemius's layout and behaviour are untouched.
+ *
+ * Colours, radius and font follow the MJB design system (mjb-shared.css).
+ * DM Sans comes from this theme's fonts folder, which allows other sites
+ * to load it (fonts/.htaccess).
+ *
+ * @package ModernJobBoardTheme
+ */
+
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url(../fonts/dm-sans/dm-sans-latin-ext-opsz-normal.woff2) format('woff2-variations'),
+        url(../fonts/dm-sans/dm-sans-latin-ext-opsz-normal.woff2) format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url(../fonts/dm-sans/dm-sans-latin-opsz-normal.woff2) format('woff2-variations'),
+        url(../fonts/dm-sans/dm-sans-latin-opsz-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+    /* Typography */
+    --fs-ds-typography-font-base: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Shape: MJB fields and buttons */
+    --fs-ds-appearance-border-radius: 8px;
+    --fs-ds-appearance-border-radius-sm: 6px;
+    --fs-ds-appearance-border-radius-lg: 12px;
+    --fs-ds-appearance-control-height: 40px;
+
+    /* Brand */
+    --fs-ds-theme-primary-accent-color: #0F766E;
+    --fs-ds-theme-primary-accent-color-hover: #0B5F58;
+    --fs-ds-theme-primary-green-color: #15803D;
+    --fs-ds-theme-primary-red-color: #B91C1C;
+    --fs-ds-theme-primary-yellow-color: #B45309;
+    --fs-ds-theme-error-color: #B91C1C;
+    --fs-ds-theme-success-color: #15803D;
+    --fs-ds-theme-warn-color: #B45309;
+
+    /* Surfaces */
+    --fs-ds-theme-background-color: #FFFFFF;
+    --fs-ds-theme-background-shade: #F1F3F3;
+    --fs-ds-theme-background-accented: #E2E7E7;
+    --fs-ds-theme-background-overlay: rgba(21, 35, 43, 0.6);
+    --fs-ds-theme-background-dark: #15232B;
+    --fs-ds-theme-background-darkest: #15232B;
+
+    /* Text */
+    --fs-ds-theme-text-color: #15232B;
+    --fs-ds-theme-heading-text-color: #15232B;
+    --fs-ds-theme-muted-text-color: #5F707A;
+    --fs-ds-theme-dark-background-text-color: #FFFFFF;
+    --fs-ds-theme-dark-background-muted-text-color: #C3CFCF;
+    --fs-ds-theme-upsell-text-color: #5F707A;
+
+    /* Fields */
+    --fs-ds-theme-control-border-color: #C3CFCF;
+    --fs-ds-theme-control-border-hover-color: #7F8E96;
+    --fs-ds-theme-control-border-active-color: #0F766E;
+    --fs-ds-theme-control-placeholder-color: #7F8E96;
+    --fs-ds-theme-control-background-color: #FFFFFF;
+    --fs-ds-theme-control-text-color: #15232B;
+    --fs-ds-theme-control-disabled-background-color: #E2E7E7;
+    --fs-ds-theme-control-disabled-color: #7F8E96;
+    --fs-ds-theme-control-readonly-background-color: #F7F9F9;
+    --fs-ds-theme-control-readonly-color: #5F707A;
+    --fs-ds-theme-divider-color: #E2E7E7;
+
+    /* Secondary buttons (Single Site and the like) */
+    --fs-ds-theme-button-background-color: #F7F9F9;
+    --fs-ds-theme-button-background-hover-color: #D9E9E8;
+    --fs-ds-theme-button-background-active-color: #D9E9E8;
+    --fs-ds-theme-button-text-color: #15232B;
+    --fs-ds-theme-badge-color: #0B5F58;
+    --fs-ds-theme-badge-background-color: #D9E9E8;
+    --fs-ds-theme-switch-background-color: #E2E7E7;
+    --fs-ds-theme-switch-knob-color: #FFFFFF;
+    --fs-ds-theme-switch-border-color: #7F8E96;
+    --fs-ds-theme-promotion-background-color: #ECF4F3;
+
+    /* Cart summary (right) */
+    --fs-ds-theme-cart-header-background-color: #FFFFFF;
+    --fs-ds-theme-cart-header-border-color: #E2E7E7;
+    --fs-ds-theme-cart-header-product-image-background-color: #D9E9E8;
+    --fs-ds-theme-cart-header-footer-background-color: #F7F9F9;
+
+    /* Status boxes, as MJB's */
+    --fs-ds-theme-notice-warn-background: #FFFBEB;
+    --fs-ds-theme-notice-warn-color: #15232B;
+    --fs-ds-theme-notice-warn-border: #B45309;
+    --fs-ds-theme-notice-error-background: #FEF2F2;
+    --fs-ds-theme-notice-error-color: #15232B;
+    --fs-ds-theme-notice-error-border: #B91C1C;
+    --fs-ds-theme-notice-success-background: #F0FDF4;
+    --fs-ds-theme-notice-success-color: #15232B;
+    --fs-ds-theme-notice-success-border: #15803D;
+    --fs-ds-theme-notice-info-background: #ECF4F3;
+    --fs-ds-theme-notice-info-color: #15232B;
+    --fs-ds-theme-notice-info-border: #0F766E;
+
+    /* Footer */
+    --fs-ds-theme-footer-background-color: #15232B;
+    --fs-ds-theme-footer-text-color: #C3CFCF;
+    --fs-ds-theme-footer-control-border: #5F707A;
+    --fs-ds-theme-footer-control-border-hover: #7F8E96;
+    --fs-ds-theme-footer-control-border-focus: #5EB8AF;
+    --fs-ds-theme-footer-link-color: #8FD3CB;
+
+    /* Scrollbar and the rest */
+    --fs-ds-theme-scrollbar-background: #FFFFFF;
+    --fs-ds-theme-scrollbar-thumb-background: #C3CFCF;
+    --fs-ds-theme-scrollbar-thumb-background-active: #7F8E96;
+    --fs-ds-theme-review-star-color: #F0B429;
+    --fs-ds-theme-signal-bar-background-color: #C3CFCF;
+    --fs-ds-theme-signal-bar-button-background-color: #7F8E96;
+    --fs-ds-theme-signal-bar-expand-button-background-color: #0F766E;
+}
+
+/* Payment method tiles (Card, PayPal): the chosen one as an MJB selected choice. */
+.fs-payment-method-chooser__radio:checked + .fs-payment-method-chooser__container {
+    border-color: #0F766E;
+    box-shadow: inset 0 0 0 1px #0F766E;
+    background: #ECF4F3;
+    color: #0B5F58;
+}
+
+.fs-payment-method-chooser__radio:not(:checked) + .fs-payment-method-chooser__container:hover {
+    border-color: #0F766E;
+}
