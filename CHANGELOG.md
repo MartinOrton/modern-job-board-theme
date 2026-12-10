@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.125] - 2026-12-10
+
+### Changed
+- License & Refund Policy starter content (`inc/pages/license-refund-policy.html`): the refund window for Pro and Business is 30 days instead of 14, matching the Freemius refund setting, and development time already used on Business is not refunded. The live page on staging was updated the same way.
+
 ## [0.9.0-beta.124] - 2026-12-10
 
 ### Added
