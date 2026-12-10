@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.126] - 2026-12-10
+
+### Fixed
+- Documentation search: the topic cards' icons showed through the suggestions list. The content hero is its own stacking layer (`isolation: isolate`), so the list (z-index 30) could not rise above the positioned icons that come after the hero. A hero that holds the search is now lifted (`z-index: 2`), and the search box itself sits on `z-index: 5` for when it is placed outside a hero.
+- Documentation search: the clear (×) button was the browser's blue one; it is now a Lucide x in the muted ink, darker on hover.
+
 ## [0.9.0-beta.125] - 2026-12-10
 
 ### Changed
