@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.124] - 2026-12-10
+
+### Added
+- `css/freemius-checkout.css`: Freemius Checkout in the MJB look. It overrides only the checkout's CSS variables: DM Sans (from this theme's fonts), MJB teal for buttons, links and focused fields, MJB greys for text, borders and backgrounds, MJB status-box colours, 8px fields and 12px panels, a dark ink footer. The chosen payment method (Card or PayPal) is a teal selected tile. Freemius loads it from Plans › Customization › Custom Checkout CSS file.
+
 ## [0.9.0-beta.123] - 2026-12-09
 
 ### Fixed
