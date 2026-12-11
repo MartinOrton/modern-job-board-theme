@@ -505,7 +505,7 @@ function mjb_theme_feature_hero_copy( $slug, $title = '', $description = '' ) {
 			'assistant',
 		),
 		'job-buddy-pro'                    => array(
-			__( 'An AI helper that knows your jobs', 'modern-job-board-theme' ),
+			__( 'An AI assistant that knows your jobs', 'modern-job-board-theme' ),
 			__( 'Job Buddy answers visitors\' questions about your open jobs and how your board works, and points them to the right jobs and pages. It runs on your own AI account, including free models, and only ever sees what your board already shows the public.', 'modern-job-board-theme' ),
 			'job-buddy',
 		),

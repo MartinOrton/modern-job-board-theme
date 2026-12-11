@@ -13,6 +13,16 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   This is a starter file; on staging the live article was updated directly.
 - **Job Buddy feature page copy** (`inc/feature-content.json`): the "Made for phones" card and the "Where does the button go?" answer describe the new button behaviour. On staging, the live page was updated directly.
 
+### Changed (wording)
+- **Job Buddy is an "AI assistant"**, not an "AI helper", everywhere it appears:
+  - the feature page copy and hero ("An AI assistant that knows your jobs");
+  - the AI Tools page question;
+  - the Features overview plan table;
+  - the Job Buddy docs article and its excerpt;
+  - the Introduction, Plans and license keys, Settings reference, and Shortcodes and blocks docs.
+
+  On staging, the live pages were updated directly.
+
 ### Changed (Freemius)
 - **Freemius dropdowns look like MJB menus** (`css/freemius-checkout.css`, `css/freemius-portal.css`). They now match the plugin's `.mjb-jobs-menu`:
   - a 12px panel with a #E2E7E7 hairline and MJB's pop shadow, with a 0.35rem inset;
