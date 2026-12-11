@@ -230,3 +230,130 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
         width: 100% !important;
     }
 }
+
+/*
+ * Dropdowns (Country, language and other Freemius selects) as MJB menus,
+ * matching .mjb-jobs-menu in the plugin (mjb-admin-jobs.css): a 12px panel
+ * with a hairline border and the pop shadow, 0.35rem inset, items 2.4px
+ * apart with 8px corners, 14px medium text, and the pale teal tint with
+ * teal text on hover, keyboard focus and the chosen item.
+ */
+.fs-select__dropdown {
+    background: #FFFFFF;
+    border: 1px solid #E2E7E7;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px -8px rgba(21, 35, 43, 0.16);
+}
+.fs-select__dropdown-search {
+    padding: 0.35rem;
+    border-bottom-color: #E2E7E7;
+}
+.fs-select--is-opening-to-top .fs-select__dropdown .fs-select__dropdown-search {
+    border-top-color: #E2E7E7;
+}
+.fs-select__dropdown-search-input {
+    border-radius: 8px;
+}
+.fs-select__dropdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem;
+}
+.fs-select__dropdown-items.fs-select__dropdown-items--has-no-items {
+    padding: 0;
+}
+.fs-select__option-wrapper {
+    display: block;
+}
+.fs-select__option {
+    height: auto;
+    min-height: 0;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #3D4F58;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fs-select__option:not(:disabled):hover,
+.fs-select__option:not(:disabled):focus,
+.fs-select__option:not(:disabled):focus-visible,
+.fs-select__option:not(:disabled):focus-visible:hover,
+.fs-select__option:not(:disabled):focus:hover,
+.fs-select__option:not(:disabled):active,
+.fs-select__option.fs-select__option--is-selected,
+.fs-select__option.fs-select__option--is-selected:active:not(:disabled),
+.fs-select__option.fs-select__option--is-selected:focus:not(:disabled),
+.fs-select__option.fs-select__option--is-selected:hover:not(:disabled) {
+    background-color: #ECF4F3;
+    color: #0F766E;
+    outline: none;
+}
+.fs-select__option:disabled {
+    background-color: transparent;
+    color: #7F8E96;
+}
+
+/* The same MJB menu look for the portal's Material dropdowns and menus. */
+.mat-select-panel,
+.mat-autocomplete-panel,
+.mat-menu-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E7E7;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 32px -8px rgba(21, 35, 43, 0.16) !important;
+    padding: 0.35rem !important;
+    box-sizing: border-box;
+}
+.mat-menu-panel .mat-menu-content:not(:empty) {
+    padding: 0;
+}
+.mat-select-panel .mat-option,
+.mat-autocomplete-panel .mat-option,
+.mat-menu-panel .mat-menu-item {
+    height: auto;
+    min-height: 0;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    background: transparent;
+    color: #3D4F58;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.mat-select-panel .mat-option + .mat-option,
+.mat-autocomplete-panel .mat-option + .mat-option,
+.mat-menu-panel .mat-menu-item + .mat-menu-item {
+    margin-top: 0.15rem;
+}
+.mat-select-panel .mat-option:hover:not(.mat-option-disabled),
+.mat-select-panel .mat-option:focus:not(.mat-option-disabled),
+.mat-select-panel .mat-option.mat-active,
+.mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled),
+.mat-autocomplete-panel .mat-option:hover:not(.mat-option-disabled),
+.mat-autocomplete-panel .mat-option.mat-active,
+.mat-autocomplete-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled),
+.mat-menu-panel .mat-menu-item:hover:not([disabled]),
+.mat-menu-panel .mat-menu-item.cdk-keyboard-focused:not([disabled]),
+.mat-menu-panel .mat-menu-item.cdk-program-focused:not([disabled]),
+.mat-menu-panel .mat-menu-item-highlighted:not([disabled]) {
+    background: #ECF4F3;
+    color: #0F766E;
+}
+.mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) .mat-option-text,
+.mat-menu-panel .mat-menu-item:hover:not([disabled]) .mat-icon {
+    color: #0F766E;
+}
+.mat-menu-panel .mat-menu-item .mat-icon {
+    color: #5F707A;
+}
+.mat-select-panel .mat-option .mat-option-ripple,
+.mat-menu-panel .mat-menu-item .mat-menu-ripple {
+    display: none;
+}

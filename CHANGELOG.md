@@ -13,6 +13,15 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   This is a starter file; on staging the live article was updated directly.
 - **Job Buddy feature page copy** (`inc/feature-content.json`): the "Made for phones" card and the "Where does the button go?" answer describe the new button behaviour. On staging, the live page was updated directly.
 
+### Changed (Freemius)
+- **Freemius dropdowns look like MJB menus** (`css/freemius-checkout.css`, `css/freemius-portal.css`). They now match the plugin's `.mjb-jobs-menu`:
+  - a 12px panel with a #E2E7E7 hairline and MJB's pop shadow, with a 0.35rem inset;
+  - items 0.15rem apart, with 8px corners and 0.55rem × 0.7rem padding, in 14px medium #3D4F58 text;
+  - hover, keyboard focus and the chosen item in #ECF4F3 with teal text (Freemius showed a solid teal bar and a grey hover);
+  - the search box has 8px corners.
+
+  The rules cover Freemius's `fs-select` (checkout Country and language pickers, and any in the portal). The portal also gets matching rules for its Material select, autocomplete and menu panels.
+
 ## [0.9.0-beta.127] - 2026-12-11
 
 ### Added
