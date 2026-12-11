@@ -2,6 +2,15 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.128] - 2026-12-11
+
+### Changed
+- **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.19:
+  - Job Buddy knows how the board works from its settings: what accounts give, who can post, whether posting is free or paid, approval, and how long jobs stay up;
+  - "About this board" is now for what it can't know (audience, prices, contact);
+  - troubleshooting mentions the 20-second wait, the second try on free models, and the last-failure notice.
+  This is a starter file; on staging the live article was updated directly.
+
 ## [0.9.0-beta.127] - 2026-12-11
 
 ### Added
