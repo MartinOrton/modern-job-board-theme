@@ -2296,7 +2296,7 @@
      [
       "smartphone",
       "Made for phones",
-      "The chat fills the screen on a phone, and the button sits just above scroll-to-top."
+      "The chat fills the screen on a phone. The pulsing orange button sits where your scroll-to-top button is and moves up when that appears."
      ],
      [
       "rotate-ccw",
@@ -2412,7 +2412,7 @@
      ],
      [
       "Where does the button go?",
-      "Above the scroll-to-top button by default, or in the bottom-right or bottom-left corner. You can also hide it and open Job Buddy from your menu with a link to #job-buddy, or with the Job Buddy button block."
+      "In the bottom-right corner by default, where a scroll-to-top button usually sits, moving up above that button when it appears. Or bottom left. You can also hide it and open Job Buddy from your menu with a link to #job-buddy, or with the Job Buddy button block."
      ],
      [
       "Can I rename it?",

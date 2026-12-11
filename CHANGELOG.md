@@ -9,7 +9,9 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   - Job Buddy knows how the board works from its settings: what accounts give, who can post, whether posting is free or paid, approval, and how long jobs stay up;
   - "About this board" is now for what it can't know (audience, prices, contact);
   - troubleshooting mentions the 20-second wait, the second try on free models, and the last-failure notice.
+  - the Button setting: "Bottom-right corner" now sits where a scroll-to-top button is and moves up above it; the button is orange and pulses.
   This is a starter file; on staging the live article was updated directly.
+- **Job Buddy feature page copy** (`inc/feature-content.json`): the "Made for phones" card and the "Where does the button go?" answer describe the new button behaviour. On staging, the live page was updated directly.
 
 ## [0.9.0-beta.127] - 2026-12-11
 
