@@ -17,7 +17,7 @@
    "slug": "candidates-and-recruiters",
    "name": "Candidates and recruiters",
    "icon": "users",
-   "description": "Signup, dashboards, applications, stages and ratings, screening questions, AI review and how [mjb_doc plural lower] are kept private."
+   "description": "Signup, dashboards, applications, stages and ratings, screening questions, AI review, Job Buddy and how [mjb_doc plural lower] are kept private."
   },
   {
    "slug": "monetization",
@@ -215,6 +215,14 @@
    "topic": "candidates-and-recruiters",
    "order": 40,
    "excerpt": "Set up AI review of [mjb_doc plural lower] and the job description writer (Pro) with Claude, OpenAI, OpenRouter or your own model, and choose how candidates give consent.",
+   "legacy": {}
+  },
+  {
+   "slug": "job-buddy",
+   "title": "Job Buddy",
+   "topic": "candidates-and-recruiters",
+   "order": 45,
+   "excerpt": "Turn on the AI helper that answers visitors' questions about your jobs (Pro), add it to your menu, and see what visitors ask with Job Buddy Advanced (Business).",
    "legacy": {}
   },
   {

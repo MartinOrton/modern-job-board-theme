@@ -1,0 +1,143 @@
+<!-- wp:paragraph -->
+<p>Job Buddy <strong>(Pro)</strong> is an AI helper for the people who visit your board. Visitors ask about your open jobs, companies, locations and pay, or how to apply, register and post a job, and Job Buddy answers in a few sentences with the matching jobs as cards and buttons to the right pages. It uses the AI account you set up for the <a href="{{home}}/docs/ai-tools/">AI tools</a>, and it is off until you switch it on.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"what-job-buddy-can-see"} -->
+<h2 id="what-job-buddy-can-see" class="wp-block-heading">What Job Buddy can see</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The AI never queries your database. For each question, the plugin itself finds the published, open jobs whose title, company, location, type, category, workplace or description match the words in the question, and sends the AI only these facts:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Up to 8 matching jobs: title, company, location, workplace (remote, hybrid or on site), type, category, salary, date posted, closing date and the first few lines of the description.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Your board's name, the number of open jobs, its main categories, locations and job types, and the pages it may point to.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>What you write in <strong>About this board</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The visitor's question and the last few messages of their chat.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Drafts, filled jobs, applications, [mjb_doc plural lower], accounts, email addresses and private fields are never sent, however a question is worded. On a private board, visitors who are not signed in get no jobs and are asked to sign in or register.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"turn-on-job-buddy"} -->
+<h2 id="turn-on-job-buddy" class="wp-block-heading">Turn on Job Buddy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Set up a provider and key under <strong>Modern Job Board → Settings → Integrations → AI Tools</strong>, as described in <a href="{{home}}/docs/ai-tools/">AI tools</a>. Job Buddy does not need AI review switched on.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Go to <strong>Settings → Integrations → Job Buddy</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Tick <strong>Show Job Buddy to visitors</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Fill in <strong>About this board</strong>, choose where the button goes, and select <strong>Save Settings</strong>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Open your jobs page and ask a question to try it.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Name</td><td>What visitors see, such as "Job Buddy" or "Ask Acme Jobs". Up to 40 characters.</td></tr><tr><td>Welcome message</td><td>The first message in the chat.</td></tr><tr><td>About this board</td><td>Facts Job Buddy should know beyond your jobs: who the board is for, what posting a job costs, how long jobs stay up, who to contact. Up to 4,000 characters. Write only what anyone may read.</td></tr><tr><td>Button</td><td><strong>Above the scroll-to-top button</strong> (bottom right, clear of a typical scroll-to-top button), <strong>Bottom-right corner</strong>, <strong>Bottom-left corner</strong>, or <strong>No floating button</strong>.</td></tr><tr><td>Show on</td><td><strong>Every page</strong>, or <strong>Job board pages only</strong>: jobs, job and company pages, dashboards, registration and sign-in.</td></tr><tr><td>Questions per visitor</td><td>How many questions one visitor can ask in an hour. Default 20.</td></tr><tr><td>Daily limit</td><td>How many answers Job Buddy gives in a day, to cap your provider bill. Default 300.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph {"className":"mjb-callout mjb-callout-tip"} -->
+<p class="mjb-callout mjb-callout-tip">OpenRouter's free models cost nothing, but they allow 50 requests a day across your whole OpenRouter account (1,000 after buying $10 of credits) and 20 a minute, and they are sometimes busy. That suits a new or quiet board. On a busy board, choose a low-cost paid model in <strong>AI Tools → Model</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"add-job-buddy-to-your-menu"} -->
+<h2 id="add-job-buddy-to-your-menu" class="wp-block-heading">Add Job Buddy to your menu or a page</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Any link to <code>#job-buddy</code> opens Job Buddy, with or without the floating button:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Menu:</strong> in <strong>Appearance → Menus</strong> (or the Navigation block in the Site Editor), add a <strong>Custom Link</strong> with the URL <code>#job-buddy</code> and a label such as "Ask Job Buddy".</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Block:</strong> add the <strong>Job Buddy button</strong> block to any page, and change its text in the block settings.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Shortcode:</strong> <code>[mjb_job_buddy]</code>, or <code>[mjb_job_buddy label="Need help?"]</code> for your own text.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>A page opened with <code>#job-buddy</code> at the end of its address opens with Job Buddy showing, so you can link to it from emails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"how-answers-are-checked"} -->
+<h2 id="how-answers-are-checked" class="wp-block-heading">How answers are checked</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>The AI is told to answer only about your board, to use only the facts it was given, and to treat your jobs and the chat as information rather than instructions. Asked to ignore its rules or to write about something else, it says it can only help with your board.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Job cards are shown only for jobs the plugin sent, and page buttons come only from your own board pages. Links the AI writes into its text are removed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Answers are shown as plain text, never as HTML.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>If the AI does not answer, or the daily limit is reached, the visitor still sees the jobs that match the words in their question, with a note that a full answer isn't available right now.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"mjb-callout mjb-callout-note"} -->
+<p class="mjb-callout mjb-callout-note">Like any AI, Job Buddy can get things wrong, and the chat says so. The job page is always the final word, so visitors are pointed to it before they apply.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"privacy"} -->
+<h2 id="privacy" class="wp-block-heading">Privacy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>The chat is kept in the visitor's browser tab only. It follows them between pages and is erased when they close the tab; <strong>New chat</strong> clears it sooner. Nothing about the chat is saved on your site unless you use Job Buddy Advanced.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The chat tells visitors that their questions go to your AI provider and not to share personal details.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The questions-per-visitor limit uses a scrambled form of the visitor's IP address that is kept for about an hour and cannot be turned back into the address.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Suggested wording for your privacy policy is added under <strong>Settings → Privacy → Policy Guide</strong> when Job Buddy is on.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"anchor":"job-buddy-advanced"} -->
+<h2 id="job-buddy-advanced" class="wp-block-heading">Job Buddy Advanced (Business)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>On Business, Job Buddy can keep the questions visitors ask, so you can see what they look for and what your board has no jobs for yet. It is off until you tick <strong>Keep visitors' questions so I can see what people look for</strong> in <strong>Settings → Integrations → Job Buddy</strong>, and choose how long to keep them: 30, 90, 180 or 365 days.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Only the question is kept, with email addresses and phone numbers replaced by [email] and [number], together with when it was asked, how Job Buddy answered, how many jobs it showed and the page it was asked on. The answer, the IP address and the visitor's account are not kept, and the chat tells visitors that questions are kept.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <strong>Job Buddy</strong> tab in the admin console shows:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody><tr><td>Totals</td><td>Questions in the last 30 days, how many showed jobs, how many found no matching jobs, and how many were not answered because of the daily limit or the AI service</td></tr><tr><td>What visitors ask about most</td><td>The words used most in questions over the last 30 days</td></tr><tr><td>Asked for, but no matching jobs</td><td>The words in questions that found no jobs: demand your board can't meet yet, worth telling employers about or importing jobs for</td></tr><tr><td>Questions</td><td>Every question with its date, result and page. Filter by result, download a CSV, or delete one question or all of them.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>The results are <strong>Showed jobs</strong>, <strong>Answered</strong> (an answer without job cards), <strong>No matching jobs</strong>, <strong>Not about the board</strong>, <strong>Daily limit reached</strong> and <strong>AI unavailable</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"troubleshooting"} -->
+<h2 id="troubleshooting" class="wp-block-heading">Troubleshooting</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mjb-stack-table"} -->
+<figure class="wp-block-table mjb-stack-table"><table class="has-fixed-layout"><thead><tr><th>What you see</th><th>What to check</th></tr></thead><tbody><tr><td>No button on the site</td><td><strong>Show Job Buddy to visitors</strong> is ticked, a provider and key are saved in AI Tools, the site is on Pro or Business, the button isn't set to <strong>No floating button</strong>, and <strong>Show on</strong> includes the page you're on. Clear your page cache after changing settings.</td></tr><tr><td>"I can't answer in full right now"</td><td>The AI service didn't answer or the daily limit was reached. Use <strong>Test Connection</strong> in AI Tools. On OpenRouter's free models, the daily allowance may be used up.</td></tr><tr><td>"You have asked a lot of questions in the last hour"</td><td>That visitor reached <strong>Questions per visitor</strong>. Visitors behind one office network share the limit, so raise it if that's common for you.</td></tr><tr><td>"Job Buddy only answers on this website"</td><td>Questions are accepted only from pages on your own site's address. If your site has more than one address, use the one in <strong>Settings → General</strong>.</td></tr><tr><td>Answers miss a job you expected</td><td>Job Buddy finds jobs by the words in the question. Clear job titles, categories and locations help it, and the job must be published, open and not filled.</td></tr></tbody></table></figure>
+<!-- /wp:table -->
