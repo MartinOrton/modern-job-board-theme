@@ -20,7 +20,10 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   - hover, keyboard focus and the chosen item in #ECF4F3 with teal text (Freemius showed a solid teal bar and a grey hover);
   - the search box has 8px corners.
 
-  The rules cover Freemius's `fs-select` (checkout Country and language pickers, and any in the portal). The portal also gets matching rules for its Material select, autocomplete and menu panels.
+  The rules cover Freemius's `fs-select` (checkout Country and language pickers, and any in the portal). The portal also gets matching rules for its Material select, autocomplete and menu panels:
+  - Freemius adds its own Material rules at runtime, after this file and scoped to its components, so the portal rules use `!important`.
+  - Material scrolls a select or autocomplete to the chosen item by counting 48px per row. Those rows therefore stay 48px tall, and the MJB item (8px corners, 2.4px apart, tint and teal text) is drawn inside the row with `::before`. Without this, the Country list opened at Åland Islands instead of the saved country.
+  - Menus take the exact MJB size.
 
 ## [0.9.0-beta.127] - 2026-12-11
 

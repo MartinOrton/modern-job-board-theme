@@ -298,39 +298,64 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
     color: #7F8E96;
 }
 
-/* The same MJB menu look for the portal's Material dropdowns and menus. */
+/*
+ * The same MJB menu look for the portal's Material dropdowns and menus.
+ * Freemius adds its own Material rules at runtime, after this file and
+ * scoped to its components (16px text, grey hover, darker grey selected),
+ * so these need !important to hold.
+ *
+ * Material scrolls a select or autocomplete list to the chosen item by
+ * counting 48px per row, so those rows stay 48px tall: the MJB item is drawn
+ * inside the row (::before), 2.4px from its neighbours, which keeps the
+ * look and lets the list open on the chosen country.
+ */
 .mat-select-panel,
 .mat-autocomplete-panel,
 .mat-menu-panel {
     background: #FFFFFF !important;
-    border: 1px solid #E2E7E7;
+    border: 1px solid #E2E7E7 !important;
     border-radius: 12px !important;
     box-shadow: 0 12px 32px -8px rgba(21, 35, 43, 0.16) !important;
     padding: 0.35rem !important;
     box-sizing: border-box;
 }
 .mat-menu-panel .mat-menu-content:not(:empty) {
-    padding: 0;
+    padding: 0 !important;
 }
 .mat-select-panel .mat-option,
 .mat-autocomplete-panel .mat-option,
 .mat-menu-panel .mat-menu-item {
-    height: auto;
-    min-height: 0;
-    padding: 0.55rem 0.7rem;
-    border-radius: 8px;
-    background: transparent;
-    color: #3D4F58;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.3;
+    background: transparent !important;
+    color: #3D4F58 !important;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
-.mat-select-panel .mat-option + .mat-option,
-.mat-autocomplete-panel .mat-option + .mat-option,
-.mat-menu-panel .mat-menu-item + .mat-menu-item {
-    margin-top: 0.15rem;
+
+/* Select and autocomplete rows: 48px slots, MJB item drawn inside. */
+.mat-select-panel .mat-option,
+.mat-autocomplete-panel .mat-option {
+    position: relative;
+    isolation: isolate;
+    height: 48px !important;
+    line-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 0.7rem !important;
+    border-radius: 0 !important;
+}
+.mat-select-panel .mat-option::before,
+.mat-autocomplete-panel .mat-option::before {
+    content: "";
+    position: absolute;
+    top: 1.2px;
+    right: 0;
+    bottom: 1.2px;
+    left: 0;
+    z-index: -1;
+    border-radius: 8px;
+    background: transparent;
+    transition: background-color 0.15s ease;
 }
 .mat-select-panel .mat-option:hover:not(.mat-option-disabled),
 .mat-select-panel .mat-option:focus:not(.mat-option-disabled),
@@ -338,22 +363,53 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
 .mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled),
 .mat-autocomplete-panel .mat-option:hover:not(.mat-option-disabled),
 .mat-autocomplete-panel .mat-option.mat-active,
-.mat-autocomplete-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled),
+.mat-autocomplete-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+    color: #0F766E !important;
+}
+.mat-select-panel .mat-option:hover:not(.mat-option-disabled)::before,
+.mat-select-panel .mat-option:focus:not(.mat-option-disabled)::before,
+.mat-select-panel .mat-option.mat-active::before,
+.mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled)::before,
+.mat-autocomplete-panel .mat-option:hover:not(.mat-option-disabled)::before,
+.mat-autocomplete-panel .mat-option.mat-active::before,
+.mat-autocomplete-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled)::before {
+    background: #ECF4F3;
+}
+.mat-select-panel .mat-option .mat-option-text {
+    color: inherit !important;
+}
+.mat-select-panel .mat-option.mat-option-disabled {
+    color: #7F8E96 !important;
+}
+
+/* Menus don't scroll to an item, so they take the MJB size exactly. */
+.mat-menu-panel .mat-menu-item {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0.55rem 0.7rem !important;
+    border-radius: 8px !important;
+    line-height: 1.3 !important;
+}
+.mat-menu-panel .mat-menu-item + .mat-menu-item {
+    margin-top: 0.15rem !important;
+}
 .mat-menu-panel .mat-menu-item:hover:not([disabled]),
 .mat-menu-panel .mat-menu-item.cdk-keyboard-focused:not([disabled]),
 .mat-menu-panel .mat-menu-item.cdk-program-focused:not([disabled]),
 .mat-menu-panel .mat-menu-item-highlighted:not([disabled]) {
-    background: #ECF4F3;
-    color: #0F766E;
-}
-.mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) .mat-option-text,
-.mat-menu-panel .mat-menu-item:hover:not([disabled]) .mat-icon {
-    color: #0F766E;
+    background: #ECF4F3 !important;
+    color: #0F766E !important;
 }
 .mat-menu-panel .mat-menu-item .mat-icon {
-    color: #5F707A;
+    color: #5F707A !important;
 }
+.mat-menu-panel .mat-menu-item:hover:not([disabled]) .mat-icon,
+.mat-menu-panel .mat-menu-item.cdk-keyboard-focused:not([disabled]) .mat-icon {
+    color: #0F766E !important;
+}
+
 .mat-select-panel .mat-option .mat-option-ripple,
+.mat-autocomplete-panel .mat-option .mat-option-ripple,
 .mat-menu-panel .mat-menu-item .mat-menu-ripple {
-    display: none;
+    display: none !important;
 }
