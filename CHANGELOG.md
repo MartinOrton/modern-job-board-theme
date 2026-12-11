@@ -2,6 +2,33 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.127] - 2026-12-11
+
+### Added
+- **Job Buddy (Pro) feature page copy** (`job-buddy-pro` in `inc/feature-content.json`, hero copy in `inc/blocks.php`). It covers:
+  - what Job Buddy is and how it answers (the board finds the jobs, the AI only writes the reply);
+  - what visitors get, and why it is safe on a public site;
+  - Job Buddy Advanced on Business;
+  - the AI services, the plan, and common questions.
+  The page is created from this copy when a "Job Buddy (Pro)" card is added to the home page features grid.
+- **Job Buddy illustration** (`job-buddy` in `inc/feature-art.php`): a chat with a question, an answer with a sparkles avatar, two job cards and the floating button.
+- **Docs: Job Buddy** (`inc/kb/job-buddy.html`), in Candidates and recruiters, after AI tools. It covers:
+  - what Job Buddy can see, and how to turn it on;
+  - its settings, and adding it to a menu or page;
+  - how answers are checked, and privacy;
+  - Job Buddy Advanced, and troubleshooting.
+  Existing sites get it once through `mjb_theme_kb_v5`.
+
+### Changed
+- **AI Tools page copy**: a question pointing to Job Buddy.
+- **Features overview plan table**: Pro lists Job Buddy; Business lists Job Buddy Advanced.
+- **Docs starter content**: these files now mention Job Buddy. Live pages are not overwritten.
+  - Introduction, and Plans and license keys (Job Buddy on Pro, Job Buddy Advanced on Business);
+  - Settings reference (Integrations → Job Buddy);
+  - AI tools (a link to Job Buddy);
+  - Shortcodes and blocks (the Job Buddy button block and `[mjb_job_buddy]`);
+  - the Candidates and recruiters topic description.
+
 ## [0.9.0-beta.126] - 2026-12-10
 
 ### Fixed

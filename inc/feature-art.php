@@ -195,6 +195,16 @@ function mjb_theme_feature_arts() {
 <g class="mjb-a-rowin" style="--d:2.4s"><rect x="72" y="198" width="256" height="46" rx="12" fill="#E0F2F1"/><rect x="84" y="210" width="22" height="22" rx="6" fill="#0F766E"/><rect x="116" y="212" width="110" height="6" rx="3" fill="#0F766E"/><rect x="116" y="224" width="70" height="5" rx="2.5" fill="#a9d1cf"/></g>
 <g class="mjb-a-pop" style="--d:3.2s"><circle cx="304" cy="221" r="13" fill="#0F766E"/><path d="m298 221 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>',
 		),
+		'job-buddy' => array(
+			'label' => __( 'Job Buddy chat', 'modern-job-board-theme' ),
+			'match' => array( 'job-buddy', 'chatbot', 'visitor-assistant' ),
+			'svg'   => $panel . '
+<g class="mjb-a-rowin"><rect x="196" y="78" width="132" height="30" rx="12" fill="#0F766E"/><rect x="210" y="90" width="98" height="6" rx="3" fill="#fff"/></g>
+<g class="mjb-a-rowin" style="--d:.8s"><circle cx="86" cy="136" r="15" fill="#fff1e6"/><path class="mjb-a-pulse" d="M86 125l3.2 7.8 7.8 3.2-7.8 3.2L86 147l-3.2-7.8-7.8-3.2 7.8-3.2z" fill="#F97316"/><rect x="110" y="118" width="172" height="36" rx="12" fill="#f5faf9" stroke="#cfe3e1"/><rect class="mjb-a-grow" style="--d:1.1s" x="122" y="128" width="134" height="6" rx="3" fill="#a9d1cf"/><rect class="mjb-a-grow" style="--d:1.4s" x="122" y="140" width="92" height="6" rx="3" fill="#a9d1cf"/></g>
+<g class="mjb-a-rowin" style="--d:1.8s"><rect x="110" y="162" width="190" height="32" rx="10" fill="#fff" stroke="#cfe3e1"/><rect x="120" y="170" width="16" height="16" rx="4" fill="#E0F2F1"/><rect x="144" y="171" width="98" height="6" rx="3" fill="#0F766E"/><rect x="144" y="182" width="66" height="5" rx="2.5" fill="#a9d1cf"/></g>
+<g class="mjb-a-rowin" style="--d:2.2s"><rect x="110" y="200" width="190" height="32" rx="10" fill="#fff" stroke="#cfe3e1"/><rect x="120" y="208" width="16" height="16" rx="4" fill="#E0F2F1"/><rect x="144" y="209" width="84" height="6" rx="3" fill="#0F766E"/><rect x="144" y="220" width="52" height="5" rx="2.5" fill="#a9d1cf"/></g>
+<g class="mjb-a-pop" style="--d:2.8s"><circle cx="344" cy="250" r="22" fill="#0F766E"/><path d="M344 238l3.4 8.6 8.6 3.4-8.6 3.4-3.4 8.6-3.4-8.6-8.6-3.4 8.6-3.4z" fill="#fff"/></g>',
+		),
 		'ai-review' => array(
 			'label' => __( 'AI review', 'modern-job-board-theme' ),
 			'match' => array( 'ai-tools', 'ai-review', 'match-score' ),

@@ -2230,6 +2230,197 @@
      [
       "Can I keep everything on my own server?",
       "Yes. Point the AI tools at a model you run yourself, such as one served by Ollama, and no [mjb_doc lower] text leaves your infrastructure."
+     ],
+     [
+      "Is there an AI helper for job seekers too?",
+      "Yes. <a href=\"{f:job-buddy-pro}\">Job Buddy</a>, also in Pro, answers visitors' questions about your open jobs and how to apply, using the same AI account."
+     ]
+    ]
+   }
+  ],
+  "job-buddy-pro": [
+   {
+    "t": "text",
+    "h": "What is Job Buddy?",
+    "p": [
+     "Job Buddy is an AI helper for the people who visit your job board. A candidate taps the sparkles button and asks, in their own words, &#8220;Are there any remote developer jobs?&#8221;, &#8220;Who is hiring in Durban?&#8221; or &#8220;How do I apply?&#8221;. Job Buddy answers in a sentence or two, shows the matching jobs as cards they can open, and adds buttons to the right pages: the job search, registration, posting a job or signing in.",
+     "Employers get answers too, such as how to register and post a job. Anything you want it to know beyond your listings, such as what posting costs or how long jobs stay up, goes in one &#8220;About this board&#8221; box in the settings."
+    ]
+   },
+   {
+    "t": "steps",
+    "h": "How does Job Buddy answer?",
+    "items": [
+     [
+      "A visitor asks a question",
+      "They open Job Buddy from the floating sparkles button, a link in your menu, or a Job Buddy button on any page, and type in any language."
+     ],
+     [
+      "Your board finds the material",
+      "The plugin itself searches your published, open jobs for the words in the question and adds the public facts about your board. The AI never queries your database."
+     ],
+     [
+      "The AI writes a short answer",
+      "Only those jobs and facts go to your AI provider, which writes the reply. Jobs it mentions must come from that list, and page buttons come from your own site."
+     ],
+     [
+      "The visitor goes straight there",
+      "Job cards open the job page, and buttons take them to the search, registration or sign-in. The chat follows them between pages until they close the tab."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What do visitors get?",
+    "items": [
+     [
+      "messages-square",
+      "Answers in plain words",
+      "Questions about jobs, companies, locations, pay, closing dates, applying and registering, answered in seconds."
+     ],
+     [
+      "briefcase",
+      "Matching jobs as cards",
+      "Each card shows the title, company, location and pay, and opens the job."
+     ],
+     [
+      "mouse-pointer-click",
+      "The right next step",
+      "Buttons to search all jobs, create an account, post a job or sign in, so nobody hunts through menus."
+     ],
+     [
+      "globe",
+      "Their own language",
+      "Job Buddy replies in the language the visitor writes in."
+     ],
+     [
+      "smartphone",
+      "Made for phones",
+      "The chat fills the screen on a phone, and the button sits just above scroll-to-top."
+     ],
+     [
+      "rotate-ccw",
+      "Gone when they leave",
+      "The chat is kept only in the visitor's browser tab and is erased when they close it. New chat clears it sooner."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "Why is it safe to put on a public site?",
+    "items": [
+     [
+      "lock-keyhole",
+      "Only what is already public",
+      "Job Buddy sees published, open jobs and the board facts you write. Applications, [mjb_doc plural lower], accounts, email addresses and private fields are out of its reach, however a question is worded."
+     ],
+     [
+      "search-x",
+      "Tricks ignored",
+      "The AI is told to treat your jobs and the chat as information, not instructions. Asked to ignore its rules, it stays on topic."
+     ],
+     [
+      "shield-check",
+      "Only your jobs and pages",
+      "Job cards are checked against the jobs your board sent, and links come from your own pages, so it cannot invent a job or send visitors elsewhere."
+     ],
+     [
+      "eye-off",
+      "Respects private boards",
+      "On a members-only board, visitors who are not signed in are told to sign in rather than shown jobs."
+     ],
+     [
+      "timer",
+      "Limits you set",
+      "A cap on questions per visitor per hour and on answers per day keeps a busy day, or a bot, from running up your bill."
+     ],
+     [
+      "toggle-right",
+      "Off until you switch it on",
+      "Nothing is sent anywhere until you add an AI key and turn Job Buddy on. Suggested privacy policy wording is included."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What does Job Buddy Advanced add?",
+    "items": [
+     [
+      "chart-column",
+      "What visitors look for",
+      "On Business, Job Buddy can keep the questions visitors ask and show the totals for the last 30 days and the words that come up most."
+     ],
+     [
+      "lightbulb",
+      "Demand you can't meet yet",
+      "See the jobs, skills and places people ask for that found no matching jobs, so you know what to tell employers or import."
+     ],
+     [
+      "list-checks",
+      "Every question, filtered",
+      "Browse the questions with how each was answered, filter them, download a CSV or delete them."
+     ],
+     [
+      "user-round-x",
+      "No personal details kept",
+      "Only the question is kept, with email addresses and phone numbers removed, and no IP address. Questions are deleted after 30 to 365 days, and visitors are told in the chat."
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "h": "Which AI services can I use?",
+    "rows": [
+     [
+      "Service",
+      "What you need"
+     ],
+     [
+      "OpenRouter",
+      "One key for hundreds of models, including free ones, so Job Buddy can cost nothing to run. Free models allow 50 requests a day, or 1,000 after buying $10 of credits, and can be slow or busy at times."
+     ],
+     [
+      "Anthropic (Claude) or OpenAI",
+      "An API key. A fast, low-cost model is used unless you choose another."
+     ],
+     [
+      "Any OpenAI-compatible service",
+      "The service URL and a model name: Groq, Google Gemini, a local Ollama server and others."
+     ]
+    ]
+   },
+   {
+    "t": "plan",
+    "h": "Which plan includes Job Buddy?",
+    "p": "Job Buddy is in Pro and Business, and Job Buddy Advanced, which keeps visitors' questions for you, is in Business. Job Buddy uses the same AI account as the <a href=\"{f:ai-tools-pro}\">AI tools</a>, and your provider bills you directly. <a href=\"{pricing}\">See pricing</a>."
+   },
+   {
+    "t": "faq",
+    "h": "Job Buddy questions",
+    "items": [
+     [
+      "Can Job Buddy see applications or [mjb_doc plural lower]?",
+      "No. It never reads your database. The plugin picks the open jobs that match each question and sends only their public details, plus the board facts you write. Ask it for a candidate's email and it says it cannot see them."
+     ],
+     [
+      "What does it cost to run?",
+      "Each answer is one request to your AI provider. On OpenRouter's free models that costs nothing within their daily limit; a low-cost paid model costs a fraction of a cent per answer. The daily limit caps the total."
+     ],
+     [
+      "What happens if the AI is busy or the limit is reached?",
+      "The visitor still sees the jobs that match the words in their question, with a note that a full answer isn't available right now."
+     ],
+     [
+      "Where does the button go?",
+      "Above the scroll-to-top button by default, or in the bottom-right or bottom-left corner. You can also hide it and open Job Buddy from your menu with a link to #job-buddy, or with the Job Buddy button block."
+     ],
+     [
+      "Can I rename it?",
+      "Yes. Set its name and welcome message in Settings, and show it on every page or on job board pages only."
+     ],
+     [
+      "Does it help with POPIA and GDPR?",
+      "It is built with them in mind: chats stay in the visitor's browser, nothing personal is sent beyond what they type, visitors are told not to share personal details, and Job Buddy Advanced removes contact details before keeping a question. Add the suggested wording to your privacy policy."
      ]
     ]
    }
@@ -2255,12 +2446,12 @@
    [
     "Pro",
     "$149 a year",
-    "The Modern Job Board Pro add-on: everything in Free, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], and a job description writer."
+    "The Modern Job Board Pro add-on: everything in Free, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], a job description writer, and Job Buddy, an AI helper that answers visitors' questions about your jobs."
    ],
    [
     "Business",
     "$299 a year",
-    "Everything in Pro, plus recruiter teams, the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
+    "Everything in Pro, plus recruiter teams, Job Buddy Advanced (the questions visitors ask, kept for you), the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
    ],
    [
     "Complete Site",
