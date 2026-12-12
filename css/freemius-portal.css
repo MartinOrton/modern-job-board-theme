@@ -230,3 +230,384 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
         width: 100% !important;
     }
 }
+
+/*
+ * Dropdowns (Country, language and other Freemius selects) as MJB menus,
+ * matching .mjb-jobs-menu in the plugin (mjb-admin-jobs.css): a 12px panel
+ * with a hairline border and the pop shadow, 0.35rem inset, items 2.4px
+ * apart with 8px corners, 14px medium text, and the pale teal tint with
+ * teal text on hover, keyboard focus and the chosen item.
+ */
+.fs-select__dropdown {
+    background: #FFFFFF;
+    border: 1px solid #E2E7E7;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px -8px rgba(21, 35, 43, 0.16);
+}
+.fs-select__dropdown-search {
+    padding: 0.35rem;
+    border-bottom-color: #E2E7E7;
+}
+.fs-select--is-opening-to-top .fs-select__dropdown .fs-select__dropdown-search {
+    border-top-color: #E2E7E7;
+}
+.fs-select__dropdown-search-input {
+    border-radius: 8px;
+}
+.fs-select__dropdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem;
+}
+.fs-select__dropdown-items.fs-select__dropdown-items--has-no-items {
+    padding: 0;
+}
+.fs-select__option-wrapper {
+    display: block;
+}
+.fs-select__option {
+    height: auto;
+    min-height: 0;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #3D4F58;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fs-select__option:not(:disabled):hover,
+.fs-select__option:not(:disabled):focus,
+.fs-select__option:not(:disabled):focus-visible,
+.fs-select__option:not(:disabled):focus-visible:hover,
+.fs-select__option:not(:disabled):focus:hover,
+.fs-select__option:not(:disabled):active,
+.fs-select__option.fs-select__option--is-selected,
+.fs-select__option.fs-select__option--is-selected:active:not(:disabled),
+.fs-select__option.fs-select__option--is-selected:focus:not(:disabled),
+.fs-select__option.fs-select__option--is-selected:hover:not(:disabled) {
+    background-color: #ECF4F3;
+    color: #0F766E;
+    outline: none;
+}
+.fs-select__option:disabled {
+    background-color: transparent;
+    color: #7F8E96;
+}
+
+/*
+ * The same MJB menu look for the portal's Material dropdowns and menus.
+ * Freemius adds its own Material rules at runtime, after this file and
+ * scoped to its components (16px text, grey hover, darker grey selected),
+ * so these need !important to hold.
+ *
+ * Material scrolls a select or autocomplete list to the chosen item by
+ * counting 48px per row, so those rows stay 48px tall: the MJB item is drawn
+ * inside the row (::before), 2.4px from its neighbours, which keeps the
+ * look and lets the list open on the chosen country.
+ */
+.mat-select-panel,
+.mat-autocomplete-panel,
+.mat-menu-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E7E7 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 32px -8px rgba(21, 35, 43, 0.16) !important;
+    padding: 0.35rem !important;
+    box-sizing: border-box;
+}
+.mat-menu-panel .mat-menu-content:not(:empty) {
+    padding: 0 !important;
+}
+.mat-select-panel .mat-option,
+.mat-autocomplete-panel .mat-option,
+.mat-menu-panel .mat-menu-item {
+    background: transparent !important;
+    color: #3D4F58 !important;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Select and autocomplete rows: 48px slots, MJB item drawn inside. */
+.mat-select-panel .mat-option,
+.mat-autocomplete-panel .mat-option {
+    position: relative;
+    isolation: isolate;
+    height: 48px !important;
+    line-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 0.7rem !important;
+    border-radius: 0 !important;
+}
+.mat-select-panel .mat-option::before,
+.mat-autocomplete-panel .mat-option::before {
+    content: "";
+    position: absolute;
+    top: 1.2px;
+    right: 0;
+    bottom: 1.2px;
+    left: 0;
+    z-index: -1;
+    border-radius: 8px;
+    background: transparent;
+    transition: background-color 0.15s ease;
+}
+.mat-select-panel .mat-option:hover:not(.mat-option-disabled),
+.mat-select-panel .mat-option:focus:not(.mat-option-disabled),
+.mat-select-panel .mat-option.mat-active,
+.mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled),
+.mat-autocomplete-panel .mat-option:hover:not(.mat-option-disabled),
+.mat-autocomplete-panel .mat-option.mat-active,
+.mat-autocomplete-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+    color: #0F766E !important;
+}
+.mat-select-panel .mat-option:hover:not(.mat-option-disabled)::before,
+.mat-select-panel .mat-option:focus:not(.mat-option-disabled)::before,
+.mat-select-panel .mat-option.mat-active::before,
+.mat-select-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled)::before,
+.mat-autocomplete-panel .mat-option:hover:not(.mat-option-disabled)::before,
+.mat-autocomplete-panel .mat-option.mat-active::before,
+.mat-autocomplete-panel .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled)::before {
+    background: #ECF4F3;
+}
+.mat-select-panel .mat-option .mat-option-text {
+    color: inherit !important;
+}
+.mat-select-panel .mat-option.mat-option-disabled {
+    color: #7F8E96 !important;
+}
+
+/* Menus don't scroll to an item, so they take the MJB size exactly. */
+.mat-menu-panel .mat-menu-item {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0.55rem 0.7rem !important;
+    border-radius: 8px !important;
+    line-height: 1.3 !important;
+}
+.mat-menu-panel .mat-menu-item + .mat-menu-item {
+    margin-top: 0.15rem !important;
+}
+.mat-menu-panel .mat-menu-item:hover:not([disabled]),
+.mat-menu-panel .mat-menu-item.cdk-keyboard-focused:not([disabled]),
+.mat-menu-panel .mat-menu-item.cdk-program-focused:not([disabled]),
+.mat-menu-panel .mat-menu-item-highlighted:not([disabled]) {
+    background: #ECF4F3 !important;
+    color: #0F766E !important;
+}
+.mat-menu-panel .mat-menu-item .mat-icon {
+    color: #5F707A !important;
+}
+.mat-menu-panel .mat-menu-item:hover:not([disabled]) .mat-icon,
+.mat-menu-panel .mat-menu-item.cdk-keyboard-focused:not([disabled]) .mat-icon {
+    color: #0F766E !important;
+}
+
+.mat-select-panel .mat-option .mat-option-ripple,
+.mat-autocomplete-panel .mat-option .mat-option-ripple,
+.mat-menu-panel .mat-menu-item .mat-menu-ripple {
+    display: none !important;
+}
+
+/*
+ * Product logos: Freemius crops them to a circle (border-radius 50% on the
+ * table icons, 20px on the sidebar logo), which cuts off the edges of the
+ * MJB logo. The logo file already has its own rounded corners, so show it
+ * whole.
+ */
+.mat-column-icon img,
+.store-icon-container .mat-icon {
+    border-radius: 0 !important;
+    object-fit: contain !important;
+    background-size: contain !important;
+}
+
+/*
+ * Tables as MJB cards. Freemius gives each table a fixed width of 1300 to
+ * 1650px with columns that never shrink, so in the account page (and on any
+ * screen narrower than that) it scrolled sideways. Below 1650px each row
+ * becomes a card: logo, product and the details arrow on a title line, and
+ * every other value as a labelled field that wraps to the next line. Nothing
+ * is hidden, and nothing scrolls sideways.
+ */
+.content-card:has(> .mat-table) {
+    container: mjb-portal-table / inline-size;
+}
+
+@container mjb-portal-table (max-width: 1649px) {
+    .mat-table {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 1rem 0 !important;
+        box-sizing: border-box;
+        background: transparent !important;
+    }
+
+    .mat-table .mat-header-row {
+        display: none !important;
+    }
+
+    /* The filter bar above a table (Licenses, Subscriptions), the Add
+       Website row and other strips that Freemius sizes to the table. */
+    .content-card:has(> .mat-table) > *:not(.mat-table) {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+    .content-card:has(> .mat-table) > .filters {
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+    }
+
+    .mat-table .mat-row {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.9rem 1.5rem;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 1rem;
+        padding: 1rem 1.15rem !important;
+        border: 1px solid #E2E7E7 !important;
+        border-radius: 12px;
+        background: #FFFFFF !important;
+        box-sizing: border-box;
+    }
+
+    .mat-table .mat-row .mat-cell {
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        flex: 1 1 9.5rem !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .mat-table .mat-row .mat-cell > * {
+        max-width: 100%;
+    }
+
+    /* Field labels, as MJB's small muted labels. */
+    .mat-table .mat-row .mat-cell::before {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: #5F707A;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+    }
+
+    /* Title line: logo, product, details arrow. */
+    .mat-table .mat-row .mat-column-icon {
+        order: -3;
+        flex: 0 0 auto !important;
+        align-self: center;
+    }
+    .mat-table .mat-row .mat-column-product {
+        order: -2;
+        flex: 1 1 calc(100% - 9rem) !important;
+        align-self: center;
+        font-size: 15px;
+        font-weight: 600;
+        color: #15232B;
+    }
+    .mat-table .mat-row .mat-column-details {
+        order: -1;
+        flex: 0 0 auto !important;
+        align-self: center;
+        margin-left: auto;
+    }
+    /* Icons that only decorate the table (product type, premium tick) and
+       action buttons don't need a label row of their own. */
+    .mat-table .mat-row .mat-column-product_type_icon,
+    .mat-table .mat-row .mat-column-is_premium,
+    .mat-table .mat-row .mat-column-actions,
+    .mat-table .mat-row .mat-column-download,
+    .mat-table .mat-row .mat-column-download_invoice,
+    .mat-table .mat-row .mat-column-composer {
+        flex: 0 1 auto !important;
+        align-self: flex-end;
+    }
+    .mat-table .mat-row .mat-column-license_key {
+        flex-basis: 21rem !important;
+    }
+    .mat-table .mat-row .mat-column-url,
+    .mat-table .mat-row .mat-column-renewal_data,
+    .mat-table .mat-row .mat-column-payment_method {
+        flex-basis: 15rem !important;
+    }
+    .mat-table .mat-row .mat-column-license_key > div {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: nowrap !important;
+        min-width: 0;
+    }
+    .mat-table .mat-row .mat-column-license_key > div > * {
+        flex-shrink: 0;
+    }
+    .mat-table .mat-row .mat-column-license_key > div > code {
+        flex-shrink: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Labels per page, as Freemius's column headings. */
+    .mat-table .mat-row .mat-column-id::before { content: "ID"; }
+    .mat-table .mat-row .mat-column-plan::before { content: "Plan"; }
+    app-sites .mat-row .mat-column-url::before { content: "Site"; }
+    app-sites .mat-row .mat-column-product_type_icon::before { content: "Type"; }
+    app-sites .mat-row .mat-column-created::before { content: "Installed on"; }
+    app-sites .mat-row .mat-column-version::before { content: "Version"; }
+    app-sites .mat-row .mat-column-license_key::before { content: "License"; }
+    app-sites .mat-row .mat-column-is_premium::before { content: "Premium"; }
+    app-sites .mat-row .mat-column-status::before { content: "Status"; }
+    app-licenses .mat-row .mat-column-license_key::before { content: "Key"; }
+    app-licenses .mat-row .mat-column-activations::before { content: "Activations"; }
+    app-licenses .mat-row .mat-column-expiration::before { content: "Expiration"; }
+    app-licenses .mat-row .mat-column-created::before { content: "Issued at"; }
+    app-downloads .mat-row .mat-column-product_type::before { content: "Type"; }
+    app-downloads .mat-row .mat-column-required_wp_version::before { content: "Required"; }
+    app-downloads .mat-row .mat-column-tested_up_to_wp_version::before { content: "Tested up to"; }
+    app-subscriptions .mat-row .mat-column-renewal_data::before { content: "Status"; }
+    app-subscriptions .mat-row .mat-column-billing_cycle::before { content: "Billing cycle"; }
+    app-subscriptions .mat-row .mat-column-license_limit::before { content: "Limit"; }
+    app-subscriptions .mat-row .mat-column-payment_method::before { content: "Payment method"; }
+    app-payments .mat-row .mat-column-amount::before { content: "Amount"; }
+    app-payments .mat-row .mat-column-created::before { content: "Date"; }
+    app-payments .mat-row .mat-column-license_limit::before { content: "License"; }
+}
+
+/*
+ * Section headings (FAQ: Installation, Billing & payments…; My Profile:
+ * Billing, ID & Keys, Close your account) are tinted bars inside a 12px
+ * card, so they take MJB's inner radius, 8px, like the items inside a
+ * 12px dropdown.
+ */
+app-faq-accordion h2,
+app-profile h2 {
+    border-radius: 8px !important;
+}

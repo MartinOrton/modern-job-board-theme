@@ -2232,7 +2232,7 @@
       "Yes. Point the AI tools at a model you run yourself, such as one served by Ollama, and no [mjb_doc lower] text leaves your infrastructure."
      ],
      [
-      "Is there an AI helper for job seekers too?",
+      "Is there an AI assistant for job seekers too?",
       "Yes. <a href=\"{f:job-buddy-pro}\">Job Buddy</a>, also in Pro, answers visitors' questions about your open jobs and how to apply, using the same AI account."
      ]
     ]
@@ -2243,7 +2243,7 @@
     "t": "text",
     "h": "What is Job Buddy?",
     "p": [
-     "Job Buddy is an AI helper for the people who visit your job board. A candidate taps the sparkles button and asks, in their own words, &#8220;Are there any remote developer jobs?&#8221;, &#8220;Who is hiring in Durban?&#8221; or &#8220;How do I apply?&#8221;. Job Buddy answers in a sentence or two, shows the matching jobs as cards they can open, and adds buttons to the right pages: the job search, registration, posting a job or signing in.",
+     "Job Buddy is an AI assistant for the people who visit your job board. A candidate taps the sparkles button and asks, in their own words, &#8220;Are there any remote developer jobs?&#8221;, &#8220;Who is hiring in Durban?&#8221; or &#8220;How do I apply?&#8221;. Job Buddy answers in a sentence or two, shows the matching jobs as cards they can open, and adds buttons to the right pages: the job search, registration, posting a job or signing in.",
      "Employers get answers too, such as how to register and post a job. Anything you want it to know beyond your listings, such as what posting costs or how long jobs stay up, goes in one &#8220;About this board&#8221; box in the settings."
     ]
    },
@@ -2296,7 +2296,7 @@
      [
       "smartphone",
       "Made for phones",
-      "The chat fills the screen on a phone, and the button sits just above scroll-to-top."
+      "The chat fills the screen on a phone. The pulsing orange button sits where your scroll-to-top button is and moves up when that appears."
      ],
      [
       "rotate-ccw",
@@ -2412,7 +2412,7 @@
      ],
      [
       "Where does the button go?",
-      "Above the scroll-to-top button by default, or in the bottom-right or bottom-left corner. You can also hide it and open Job Buddy from your menu with a link to #job-buddy, or with the Job Buddy button block."
+      "In the bottom-right corner by default, where a scroll-to-top button usually sits, moving up above that button when it appears. Or bottom left. You can also hide it and open Job Buddy from your menu with a link to #job-buddy, or with the Job Buddy button block."
      ],
      [
       "Can I rename it?",
@@ -2446,7 +2446,7 @@
    [
     "Pro",
     "$149 a year",
-    "The Modern Job Board Pro add-on: everything in Free, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], a job description writer, and Job Buddy, an AI helper that answers visitors' questions about your jobs."
+    "The Modern Job Board Pro add-on: everything in Free, plus WooCommerce monetization, custom fields, CSV and XML import and export, and AI tools: a summary and match score for each [mjb_doc lower], a job description writer, and Job Buddy, an AI assistant that answers visitors' questions about your jobs."
    ],
    [
     "Business",

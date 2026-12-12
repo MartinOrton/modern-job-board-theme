@@ -2,6 +2,50 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.128] - 2026-12-11
+
+### Changed
+- **Docs, Job Buddy and AI tools** (`inc/kb/job-buddy.html`, `inc/kb/ai-tools.html`), for Modern Job Board Pro 0.1.0-alpha.20: the settings paths are now Settings → Integrations → AI Tools → AI Settings, and → Job Buddy. On staging, the live articles were updated directly.
+- **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.19:
+  - Job Buddy knows how the board works from its settings: what accounts give, who can post, whether posting is free or paid, approval, and how long jobs stay up;
+  - "About this board" is now for what it can't know (audience, prices, contact);
+  - troubleshooting mentions the 20-second wait, the second try on free models, and the last-failure notice.
+  - the Button setting: "Bottom-right corner" now sits where a scroll-to-top button is and moves up above it; the button is orange and pulses.
+  This is a starter file; on staging the live article was updated directly.
+- **Job Buddy feature page copy** (`inc/feature-content.json`): the "Made for phones" card and the "Where does the button go?" answer describe the new button behaviour. On staging, the live page was updated directly.
+
+### Fixed (Freemius portal)
+- **No sideways scrolling in the account page.** Freemius gives each portal table a fixed width (Websites 1650px, Downloads 1600px, Licenses 1500px, Subscriptions and Invoices 1300px) with columns that never shrink. In the account page's iframe the table area is about 900px, so the tables scrolled sideways.
+  - Now, whenever a table's card is narrower than 1650px (a container query on the card), each row becomes an MJB card: the logo, product and details arrow on a title line, and every other value below as a field with its column name as a small muted label.
+  - Nothing is hidden. The licence key keeps its show and copy buttons and is shortened with "…" if space runs out.
+  - The filter bar and the Add Website row lose their fixed widths.
+  - The first card sits 1rem below the top of its box (or below the filter bar), the same as the 1rem at the sides.
+  - Checked on every portal page at the iframe's desktop width (901px) and at 390px: nothing is wider than its container.
+- **Section headings have rounded corners.** The tinted heading bars in the FAQ (Installation, Billing & payments, Invoices, Downloads) and in My Profile (Billing, ID & Keys, Close your account) had square corners. They now have MJB's 8px inner radius.
+- **Product logos aren't cropped.** Freemius rounds the table icons into circles (50%) and the sidebar logo too (20px), which cut off the edges of the MJB logo's figure and briefcase. The logo file has its own rounded corners, so it is now shown whole.
+
+### Changed (wording)
+- **Job Buddy is an "AI assistant"**, not an "AI helper", everywhere it appears:
+  - the feature page copy and hero ("An AI assistant that knows your jobs");
+  - the AI Tools page question;
+  - the Features overview plan table;
+  - the Job Buddy docs article and its excerpt;
+  - the Introduction, Plans and license keys, Settings reference, and Shortcodes and blocks docs.
+
+  On staging, the live pages were updated directly.
+
+### Changed (Freemius)
+- **Freemius dropdowns look like MJB menus** (`css/freemius-checkout.css`, `css/freemius-portal.css`). They now match the plugin's `.mjb-jobs-menu`:
+  - a 12px panel with a #E2E7E7 hairline and MJB's pop shadow, with a 0.35rem inset;
+  - items 0.15rem apart, with 8px corners and 0.55rem × 0.7rem padding, in 14px medium #3D4F58 text;
+  - hover, keyboard focus and the chosen item in #ECF4F3 with teal text (Freemius showed a solid teal bar and a grey hover);
+  - the search box has 8px corners.
+
+  The rules cover Freemius's `fs-select` (checkout Country and language pickers, and any in the portal). The portal also gets matching rules for its Material select, autocomplete and menu panels:
+  - Freemius adds its own Material rules at runtime, after this file and scoped to its components, so the portal rules use `!important`.
+  - Material scrolls a select or autocomplete to the chosen item by counting 48px per row. Those rows therefore stay 48px tall, and the MJB item (8px corners, 2.4px apart, tint and teal text) is drawn inside the row with `::before`. Without this, the Country list opened at Åland Islands instead of the saved country.
+  - Menus take the exact MJB size.
+
 ## [0.9.0-beta.127] - 2026-12-11
 
 ### Added
