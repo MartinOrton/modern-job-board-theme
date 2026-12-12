@@ -19,6 +19,7 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   - Nothing is hidden. The licence key keeps its show and copy buttons and is shortened with "…" if space runs out.
   - The filter bar and the Add Website row lose their fixed widths.
   - Checked on every portal page at the iframe's desktop width (901px) and at 390px: nothing is wider than its container.
+- **Section headings have rounded corners.** The tinted heading bars in the FAQ (Installation, Billing & payments, Invoices, Downloads) and in My Profile (Billing, ID & Keys, Close your account) had square corners. They now have MJB's 8px inner radius.
 - **Product logos aren't cropped.** Freemius rounds the table icons into circles (50%) and the sidebar logo too (20px), which cut off the edges of the MJB logo's figure and briefcase. The logo file has its own rounded corners, so it is now shown whole.
 
 ### Changed (wording)

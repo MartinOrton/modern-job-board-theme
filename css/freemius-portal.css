@@ -600,3 +600,14 @@ app-profile .mat-button:not(.mat-raised-button):not(.mat-flat-button)[disabled] 
     app-payments .mat-row .mat-column-created::before { content: "Date"; }
     app-payments .mat-row .mat-column-license_limit::before { content: "License"; }
 }
+
+/*
+ * Section headings (FAQ: Installation, Billing & payments…; My Profile:
+ * Billing, ID & Keys, Close your account) are tinted bars inside a 12px
+ * card, so they take MJB's inner radius, 8px, like the items inside a
+ * 12px dropdown.
+ */
+app-faq-accordion h2,
+app-profile h2 {
+    border-radius: 8px !important;
+}
