@@ -5,6 +5,7 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
 ## [0.9.0-beta.128] - 2026-12-11
 
 ### Changed
+- **Docs, AI tools** (`inc/kb/ai-tools.html`), for Modern Job Board Pro 0.1.0-alpha.24: a key saved in the settings now takes priority over the server's `OPENROUTER_API_KEY`, and the saved key can be removed to go back to the server key. On staging, the live article was updated directly.
 - **Docs, Job Buddy and AI tools** (`inc/kb/job-buddy.html`, `inc/kb/ai-tools.html`), for Modern Job Board Pro 0.1.0-alpha.20: the settings paths are now Settings → Integrations → AI Tools → AI Settings, and → Job Buddy. On staging, the live articles were updated directly.
 - **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.19:
   - Job Buddy knows how the board works from its settings: what accounts give, who can post, whether posting is free or paid, approval, and how long jobs stay up;
