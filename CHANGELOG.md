@@ -13,6 +13,14 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   This is a starter file; on staging the live article was updated directly.
 - **Job Buddy feature page copy** (`inc/feature-content.json`): the "Made for phones" card and the "Where does the button go?" answer describe the new button behaviour. On staging, the live page was updated directly.
 
+### Fixed (Freemius portal)
+- **No sideways scrolling in the account page.** Freemius gives each portal table a fixed width (Websites 1650px, Downloads 1600px, Licenses 1500px, Subscriptions and Invoices 1300px) with columns that never shrink. In the account page's iframe the table area is about 900px, so the tables scrolled sideways.
+  - Now, whenever a table's card is narrower than 1650px (a container query on the card), each row becomes an MJB card: the logo, product and details arrow on a title line, and every other value below as a field with its column name as a small muted label.
+  - Nothing is hidden. The licence key keeps its show and copy buttons and is shortened with "…" if space runs out.
+  - The filter bar and the Add Website row lose their fixed widths.
+  - Checked on every portal page at the iframe's desktop width (901px) and at 390px: nothing is wider than its container.
+- **Product logos aren't cropped.** Freemius rounds the table icons into circles (50%) and the sidebar logo too (20px), which cut off the edges of the MJB logo's figure and briefcase. The logo file has its own rounded corners, so it is now shown whole.
+
 ### Changed (wording)
 - **Job Buddy is an "AI assistant"**, not an "AI helper", everywhere it appears:
   - the feature page copy and hero ("An AI assistant that knows your jobs");
