@@ -18,6 +18,7 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   - Now, whenever a table's card is narrower than 1650px (a container query on the card), each row becomes an MJB card: the logo, product and details arrow on a title line, and every other value below as a field with its column name as a small muted label.
   - Nothing is hidden. The licence key keeps its show and copy buttons and is shortened with "…" if space runs out.
   - The filter bar and the Add Website row lose their fixed widths.
+  - The first card sits 1rem below the top of its box (or below the filter bar), the same as the 1rem at the sides.
   - Checked on every portal page at the iframe's desktop width (901px) and at 390px: nothing is wider than its container.
 - **Section headings have rounded corners.** The tinted heading bars in the FAQ (Installation, Billing & payments, Invoices, Downloads) and in My Profile (Billing, ID & Keys, Close your account) had square corners. They now have MJB's 8px inner radius.
 - **Product logos aren't cropped.** Freemius rounds the table icons into circles (50%) and the sidebar logo too (20px), which cut off the edges of the MJB logo's figure and briefcase. The logo file has its own rounded corners, so it is now shown whole.
