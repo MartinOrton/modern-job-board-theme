@@ -5,7 +5,7 @@
  * @package ModernJobBoardTheme
  */
 
-define( 'MJB_THEME_VERSION', '0.9.0-beta.128' );
+define( 'MJB_THEME_VERSION', '0.9.0-beta.129' );
 
 if ( ! function_exists( 'mjb_theme_setup' ) ) {
 	/**

@@ -1221,6 +1221,15 @@
     ]
    },
    {
+    "t": "shot",
+    "img": "api-keys",
+    "alt": "Modern Job Board settings in WordPress on desktop, on the API Keys tab: a box to name and create a key, and two keys, ATS sync and Careers site feed, each with its first characters, creation date and a Revoke button",
+    "cap": "Settings › API Keys: name a key for each system, see when it was made, and revoke it.",
+    "devices": true,
+    "dalt": "Modern Job Board settings in WordPress on desktop, on the API Keys tab: a box to name and create a key, and two keys, ATS sync and Careers site feed, each with its first characters, creation date and a Revoke button",
+    "malt": "The API Keys settings on a phone, with each key shown as a card"
+   },
+   {
     "t": "code",
     "h": "What does the job search API return?",
     "code": "GET /wp-json/mjb/v1/jobs?per_page=1\n\n[\n  {\n    \"id\": 290,\n    \"title\": \"Product Designer\",\n    \"link\": \"https://example.com/job/us/texas/austin/product-designer/\",\n    \"date\": \"2026-11-16 09:10:48\",\n    \"featured\": true,\n    \"company\": \"Summit Education\",\n    \"location\": \"Austin, Texas, United States\",\n    \"type\": \"Full Time\",\n    \"category\": \"Design\",\n    \"excerpt\": \"Summit Education is hiring a Product Designer …\",\n    \"custom_fields\": {\n      \"salary-band\": \"$90k–$110k\",\n      \"visa-sponsorship-available\": false\n    }\n  }\n]",
@@ -1932,6 +1941,15 @@
     ]
    },
    {
+    "t": "shot",
+    "img": "recruiter-mcp",
+    "alt": "The AI assistant tab of the recruiter dashboard on desktop: three steps to connect an assistant with the server address to copy, and Claude and ChatGPT listed as connected assistants with Disconnect buttons",
+    "cap": "The recruiter’s AI assistant tab: the server address to paste into an assistant, and the assistants already connected.",
+    "devices": true,
+    "dalt": "The AI assistant tab of the recruiter dashboard on desktop: three steps to connect an assistant with the server address to copy, and Claude and ChatGPT listed as connected assistants with Disconnect buttons",
+    "malt": "The AI assistant tab on a phone, showing the three steps to connect an assistant"
+   },
+   {
     "t": "text",
     "h": "Which AI assistants can I use?",
     "p": [
@@ -2081,6 +2099,15 @@
      "They read each [mjb_doc lower] against the job it was sent for, and help recruiters write job descriptions. Every application gets a short summary, the skills, qualifications and languages found, and a match score, so recruiters can see at a glance who to read first. A person still makes every decision: nobody is rejected, moved or emailed by the AI.",
      "The tools run on your own AI account. Choose Anthropic (Claude), OpenAI, OpenRouter or any service with an OpenAI-compatible API, including a model you host yourself. Your provider bills you directly at its own rates, and Modern Job Board adds no charge per review."
     ]
+   },
+   {
+    "t": "shot",
+    "img": "ai-tools",
+    "alt": "Applications for a Data Analyst job sorted by best match, with match scores of 91%, 68% and 46% and the top applicant’s AI review open: summary, skills, qualifications, what matches the job and what the resume doesn’t show",
+    "cap": "Applications sorted by best match, with the top applicant’s AI review open.",
+    "devices": true,
+    "dalt": "Applications for a Data Analyst job sorted by best match, with match scores of 91%, 68% and 46% and the top applicant’s AI review open: summary, skills, qualifications, what matches the job and what the resume doesn’t show",
+    "malt": "The same application on a phone, with its 91% match and the AI review open below it"
    },
    {
     "t": "steps",
@@ -2246,6 +2273,15 @@
      "Job Buddy is an AI assistant for the people who visit your job board. A candidate taps the sparkles button and asks, in their own words, &#8220;Are there any remote developer jobs?&#8221;, &#8220;Who is hiring in Durban?&#8221; or &#8220;How do I apply?&#8221;. Job Buddy answers in a sentence or two, shows the matching jobs as cards they can open, and adds buttons to the right pages: the job search, registration, posting a job or signing in.",
      "Employers get answers too, such as how to register and post a job. Anything you want it to know beyond your listings, such as what posting costs or how long jobs stay up, goes in one &#8220;About this board&#8221; box in the settings."
     ]
+   },
+   {
+    "t": "shot",
+    "img": "job-buddy",
+    "alt": "The jobs page on desktop with the Job Buddy chat open: the question “Are there any jobs in Cape Town?”, a short answer, three job cards and a Search all jobs button",
+    "cap": "Asked about jobs in Cape Town, Job Buddy answers from the board’s open jobs and links them.",
+    "devices": true,
+    "dalt": "The jobs page on desktop with the Job Buddy chat open: the question “Are there any jobs in Cape Town?”, a short answer, three job cards and a Search all jobs button",
+    "malt": "The Job Buddy chat on a phone with the same question, answer and job cards"
    },
    {
     "t": "steps",

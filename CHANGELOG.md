@@ -2,6 +2,17 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.129] - 2026-12-13
+
+### Added
+- **Screenshots on the four feature pages that had none,** on a desktop and a phone like the other twelve (`images/features/desktop/` and `mobile/`, 1920 × 1200 and 780 × 1526 WebP). Each comes after the page's opening answer, with a caption and alt text for both images:
+  - **Job Buddy:** the chat on the jobs page, asked "Are there any jobs in Cape Town?", answering with three job cards and a Search all jobs button (`job-buddy.webp`);
+  - **AI Tools:** a Data Analyst job's applications sorted by best match, with the top applicant's AI review open (`ai-tools.webp`);
+  - **Recruiter MCP:** the recruiter dashboard's AI assistant tab, with the server address and Claude and ChatGPT connected (`recruiter-mcp.webp`);
+  - **REST API, Feeds & Webhooks:** Settings › API Keys with two keys (`api-keys.webp`).
+- They were taken from the local test board with Modern Job Board 0.9.0-beta.255 and Pro 0.1.0-alpha.25. The board's address is shown as jobs.example.com. Job Buddy's answer is a fixed test reply, because the test board has no AI account; the job cards, button and chat window are the plugin's own.
+- On staging, the four live pages were given the same blocks directly.
+
 ## [0.9.0-beta.128] - 2026-12-11
 
 ### Changed
