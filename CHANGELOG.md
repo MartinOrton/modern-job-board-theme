@@ -13,6 +13,9 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
 - They were taken from the local test board with Modern Job Board 0.9.0-beta.255 and Pro 0.1.0-alpha.25. The board's address is shown as jobs.example.com. Job Buddy's answer is a fixed test reply, because the test board has no AI account; the job cards, button and chat window are the plugin's own.
 - On staging, the four live pages were given the same blocks directly.
 
+### Changed
+- **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.26: Job Buddy also knows how applying and reviewing work (what applying needs, screening questions, emails, the board's stages and which notify the candidate, AI review), so it can answer "How are applications reviewed?". On staging and local, the live article was updated directly.
+
 ## [0.9.0-beta.128] - 2026-12-11
 
 ### Changed
