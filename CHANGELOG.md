@@ -13,6 +13,7 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
   - **Legal:** Privacy Policy, Terms of Use, Cookie Policy.
   Board pages are linked as pages, so the links follow their slugs. The step is skipped if the location already has a menu; after that, the menu is edited in Appearance → Menus.
 - `mjb_theme_footer_location()`; `mjb_theme_footer_menu_tree()` takes an optional location.
+- **Docs, Selling with WooCommerce** (`inc/kb/woocommerce-monetization.html`), for Modern Job Board 0.9.0-beta.264 and Pro 0.1.0-alpha.30: recruiters buy from the Packages tab, which lists the packages with a Buy button each; `[mjb_packages]` is optional. The live article on staging and local needs the same edit.
 
 ## [0.9.0-beta.129] - 2026-12-13
 
