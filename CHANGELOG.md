@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.133] - 2026-12-15
+
+### Changed
+- **Docs, Job Buddy:** new section "Show recruiters what candidates are looking for" (Modern Job Board Pro 0.1.0-alpha.31): what recruiters see on their Overview, what they never see, and how to turn it off. One-time set-up step `mjb_theme_kb_candidate_demand_v1` adds it to the live article before Troubleshooting, unless it's already there.
+
 ## [0.9.0-beta.132] - 2026-12-15
 
 ### Changed

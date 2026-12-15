@@ -354,6 +354,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_footer_about_v1', 'mjb_theme_site_footer_about' );
 	mjb_theme_site_once( 'mjb_theme_demo_footer_menu_v1', 'mjb_theme_site_build_demo_footer_menu' );
 	mjb_theme_site_once( 'mjb_theme_kb_packages_tab_v1', 'mjb_theme_site_kb_packages_tab' );
+	mjb_theme_site_once( 'mjb_theme_kb_candidate_demand_v1', 'mjb_theme_site_kb_candidate_demand' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -568,6 +569,65 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, Job Buddy: the "Show recruiters what candidates are looking for"
+ * section (Modern Job Board Pro 0.1.0-alpha.31), added to the live article
+ * before Troubleshooting, as in inc/kb/job-buddy.html. Skipped when the
+ * article already has it.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_candidate_demand() {
+	$post = get_page_by_path( 'job-buddy', OBJECT, 'mjb_kb' );
+
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-article';
+	}
+
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+
+	if ( false !== strpos( $content, 'what-candidates-are-looking-for' ) ) {
+		return 'unchanged';
+	}
+
+	$section = '<!-- wp:heading {"level":3,"anchor":"what-candidates-are-looking-for"} -->
+<h3 id="what-candidates-are-looking-for" class="wp-block-heading">Show recruiters what candidates are looking for</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>While questions are kept, recruiters see <strong>What candidates are looking for</strong> on the Overview of their dashboard, between Performance and Quick Actions. It lists up to 8 words and two-word phrases, such as "cape town" or "part time", from questions that found no matching jobs in the last 30 days. Each has the number of questions that used it, and a <strong>Post a Job</strong> button sits below the list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Recruiters never see the questions themselves. A word is listed only once it has come up in at least 3 different questions, and masked contact details, bare numbers and greetings are left out. The suggested privacy policy wording says that employers may see which words were searched for. The list is updated every 6 hours, and the section stays hidden until a word reaches the threshold.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It is on whenever questions are kept. To turn it off, untick <strong>Show recruiters what candidates looked for but couldn\'t find</strong> under <strong>Candidate demand</strong> in the same settings.</p>
+<!-- /wp:paragraph -->
+
+';
+	$before  = array(
+		'<!-- wp:heading {"anchor":"troubleshooting"} -->',
+		'<h2 id="troubleshooting"',
+	);
+
+	foreach ( $before as $marker ) {
+		if ( 1 === substr_count( $content, $marker ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $post->ID,
+					'post_content' => wp_slash( str_replace( $marker, $section . $marker, $content ) ),
+				)
+			);
+
+			return 'updated';
+		}
+	}
+
+	return 'no-anchor';
 }
 
 /**
