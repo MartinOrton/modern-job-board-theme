@@ -24,12 +24,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Footer menu location (Primary and Live Demo are registered in functions.php).
+ * Footer menu locations (Primary and Live Demo are registered in functions.php).
+ * The Live Demo Footer Menu is used on the demo board's pages (jobs, companies,
+ * blog, accounts), so its footer links are about the board, not the product.
  */
 function mjb_theme_register_footer_menu() {
 	register_nav_menus(
 		array(
-			'footer' => esc_html__( 'Footer Menu', 'modern-job-board-theme' ),
+			'footer'      => esc_html__( 'Footer Menu', 'modern-job-board-theme' ),
+			'demo_footer' => esc_html__( 'Live Demo Footer Menu', 'modern-job-board-theme' ),
 		)
 	);
 }

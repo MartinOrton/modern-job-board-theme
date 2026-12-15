@@ -352,6 +352,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_footer_menu_v2', 'mjb_theme_site_build_footer_menu' );
 	mjb_theme_site_once( 'mjb_theme_legal_fonts_v1', 'mjb_theme_site_legal_drop_google_fonts' );
 	mjb_theme_site_once( 'mjb_theme_footer_about_v1', 'mjb_theme_site_footer_about' );
+	mjb_theme_site_once( 'mjb_theme_demo_footer_menu_v1', 'mjb_theme_site_build_demo_footer_menu' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -566,6 +567,148 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * The Live Demo Footer Menu: links for the demo board, in four columns (Job
+ * seekers, Recruiters, This demo, Legal), assigned to the Live Demo Footer
+ * Menu location. Board pages are linked as pages, so the links follow their
+ * slugs. Skipped if that location already has a menu or a menu with the name
+ * exists; after that it is edited in Appearance → Menus.
+ *
+ * @return string
+ */
+function mjb_theme_site_build_demo_footer_menu() {
+	$locations = get_nav_menu_locations();
+	$name      = __( 'Live Demo Footer', 'modern-job-board-theme' );
+
+	if ( ! empty( $locations['demo_footer'] ) && wp_get_nav_menu_object( $locations['demo_footer'] ) ) {
+		return 'has-menu';
+	}
+
+	if ( wp_get_nav_menu_object( $name ) ) {
+		return 'name-taken';
+	}
+
+	$menu_id = wp_create_nav_menu( $name );
+
+	if ( is_wp_error( $menu_id ) ) {
+		return 'error';
+	}
+
+	$position = 0;
+
+	// A board page by its shortcode (or the URL the demo header uses).
+	$board = static function ( $title, $shortcode, $option, $fallback ) {
+		$id = class_exists( 'MJB_Page_Resolver' ) ? (int) MJB_Page_Resolver::resolve_page_id( $shortcode, $option ) : 0;
+
+		return array(
+			'title' => $title,
+			'page'  => $id && 'publish' === get_post_status( $id ) ? $id : 0,
+			'url'   => mjb_theme_get_plugin_page_url( $shortcode, $option, $fallback ),
+		);
+	};
+
+	$companies = get_post_type_archive_link( 'company' );
+	$blog_id   = (int) get_option( 'mjb_blog_page_id' );
+	$legal     = array();
+
+	foreach ( array( 'privacy-policy', 'terms-of-use', 'cookie-policy' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+
+		if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+			$legal[] = array(
+				'title' => get_the_title( $page ),
+				'page'  => $page->ID,
+				'url'   => get_permalink( $page ),
+			);
+		}
+	}
+
+	$columns = array(
+		__( 'Job seekers', 'modern-job-board-theme' ) => array(
+			$board( __( 'Search for jobs', 'modern-job-board-theme' ), 'mjb_jobs', 'mjb_jobs_page_id', '/jobs/' ),
+			array(
+				'title' => __( 'Companies', 'modern-job-board-theme' ),
+				'page'  => 0,
+				'url'   => $companies ? $companies : home_url( '/jobs/companies/' ),
+			),
+			$board( __( 'Create a free account', 'modern-job-board-theme' ), 'mjb_candidate_registration', 'mjb_candidate_registration_page_id', '/jobs/candidate-registration/' ),
+			$board( __( 'Sign in', 'modern-job-board-theme' ), 'mjb_candidate_login', 'mjb_candidate_login_page_id', '/jobs/candidate-login/' ),
+			$board( __( 'Your dashboard', 'modern-job-board-theme' ), 'mjb_candidate_dashboard', 'mjb_candidate_dashboard_page_id', '/jobs/candidate-dashboard/' ),
+		),
+		__( 'Recruiters', 'modern-job-board-theme' ) => array(
+			$board( __( 'Post a job', 'modern-job-board-theme' ), 'mjb_job_form', 'mjb_job_form_page_id', '/jobs/post-a-job/' ),
+			$board( __( 'Create a recruiter account', 'modern-job-board-theme' ), 'mjb_employer_registration', 'mjb_employer_registration_page_id', '/jobs/recruiter-registration/' ),
+			$board( __( 'Sign in', 'modern-job-board-theme' ), 'mjb_employer_login', 'mjb_employer_login_page_id', '/jobs/recruiter-login/' ),
+			$board( __( 'Recruiter dashboard', 'modern-job-board-theme' ), 'mjb_dashboard', 'mjb_employer_dashboard_page_id', '/jobs/recruiter-dashboard/' ),
+		),
+		__( 'This demo', 'modern-job-board-theme' ) => array(
+			array(
+				'title' => __( 'Blog', 'modern-job-board-theme' ),
+				'page'  => $blog_id && 'publish' === get_post_status( $blog_id ) ? $blog_id : 0,
+				'url'   => home_url( '/jobs/blog/' ),
+			),
+			array(
+				'title' => __( 'About Modern Job Board', 'modern-job-board-theme' ),
+				'page'  => 0,
+				'url'   => home_url( '/' ),
+			),
+			array(
+				'title' => __( 'Get Modern Job Board', 'modern-job-board-theme' ),
+				'page'  => 0,
+				'url'   => home_url( '/#pricing' ),
+			),
+		),
+		__( 'Legal', 'modern-job-board-theme' ) => $legal,
+	);
+
+	foreach ( $columns as $heading => $links ) {
+		if ( ! $links ) {
+			continue;
+		}
+
+		$parent = wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'    => $heading,
+				'menu-item-url'      => '#',
+				'menu-item-type'     => 'custom',
+				'menu-item-status'   => 'publish',
+				'menu-item-position' => ++$position,
+			)
+		);
+
+		if ( is_wp_error( $parent ) ) {
+			continue;
+		}
+
+		foreach ( $links as $link ) {
+			$data = array(
+				'menu-item-title'     => $link['title'],
+				'menu-item-parent-id' => $parent,
+				'menu-item-status'    => 'publish',
+				'menu-item-position'  => ++$position,
+			);
+
+			if ( $link['page'] ) {
+				$data['menu-item-type']      = 'post_type';
+				$data['menu-item-object']    = 'page';
+				$data['menu-item-object-id'] = $link['page'];
+			} else {
+				$data['menu-item-type'] = 'custom';
+				$data['menu-item-url']  = $link['url'];
+			}
+
+			wp_update_nav_menu_item( $menu_id, 0, $data );
+		}
+	}
+
+	$locations['demo_footer'] = $menu_id;
+	set_theme_mod( 'nav_menu_locations', $locations );
+
+	return 'built:' . $menu_id;
 }
 
 /**

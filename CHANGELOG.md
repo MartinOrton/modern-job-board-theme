@@ -2,6 +2,18 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.130] - 2026-12-15
+
+### Added
+- **The demo board has its own footer links.** New menu location **Live Demo Footer Menu** (Appearance → Menus). On the demo board's pages (jobs, companies, blog, sign-in, registration and dashboards: the same pages that get the Live Demo navbar), the footer shows that menu instead of the product's Footer Menu, so the links are about the board rather than the product's features and pricing. Without a menu assigned to it, those pages keep the Footer Menu.
+- **One-time set-up builds the menu** (option `mjb_theme_demo_footer_menu_v1`), in four columns:
+  - **Job seekers:** Search for jobs, Companies, Create a free account, Sign in, Your dashboard.
+  - **Recruiters:** Post a job, Create a recruiter account, Sign in, Recruiter dashboard.
+  - **This demo:** Blog, About Modern Job Board, Get Modern Job Board.
+  - **Legal:** Privacy Policy, Terms of Use, Cookie Policy.
+  Board pages are linked as pages, so the links follow their slugs. The step is skipped if the location already has a menu; after that, the menu is edited in Appearance → Menus.
+- `mjb_theme_footer_location()`; `mjb_theme_footer_menu_tree()` takes an optional location.
+
 ## [0.9.0-beta.129] - 2026-12-13
 
 ### Added

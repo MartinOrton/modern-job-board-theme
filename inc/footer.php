@@ -18,18 +18,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * The footer menu location for this page: the Live Demo Footer Menu on the
+ * demo board's pages (when a menu is assigned to it), otherwise the Footer Menu.
+ *
+ * @return string
+ */
+function mjb_theme_footer_location() {
+	if ( function_exists( 'mjb_theme_is_demo' ) && mjb_theme_is_demo() && has_nav_menu( 'demo_footer' ) ) {
+		return 'demo_footer';
+	}
+
+	return 'footer';
+}
+
+/**
  * Footer menu items as columns and loose links.
  *
+ * @param string|null $location Menu location; defaults to mjb_theme_footer_location().
  * @return array{columns:array,loose:WP_Post[]}|null Null when no footer menu is assigned.
  */
-function mjb_theme_footer_menu_tree() {
+function mjb_theme_footer_menu_tree( $location = null ) {
+	$location  = $location ? (string) $location : mjb_theme_footer_location();
 	$locations = get_nav_menu_locations();
 
-	if ( empty( $locations['footer'] ) ) {
+	if ( empty( $locations[ $location ] ) ) {
 		return null;
 	}
 
-	$items = wp_get_nav_menu_items( $locations['footer'], array( 'update_post_term_cache' => false ) );
+	$items = wp_get_nav_menu_items( $locations[ $location ], array( 'update_post_term_cache' => false ) );
 
 	if ( empty( $items ) ) {
 		return null;
