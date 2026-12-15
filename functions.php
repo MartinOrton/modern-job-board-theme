@@ -5,7 +5,7 @@
  * @package ModernJobBoardTheme
  */
 
-define( 'MJB_THEME_VERSION', '0.9.0-beta.131' );
+define( 'MJB_THEME_VERSION', '0.9.0-beta.132' );
 
 if ( ! function_exists( 'mjb_theme_setup' ) ) {
 	/**
@@ -275,6 +275,13 @@ function mjb_theme_is_demo() {
 		return true;
 	}
 
+	// The store sells the demo board's packages to its recruiters, so its
+	// pages (cart, checkout, order received, account, shop and products) are
+	// part of the demo.
+	if ( mjb_theme_is_store_page() ) {
+		return true;
+	}
+
 	if ( ! is_page() ) {
 		return false;
 	}
@@ -302,6 +309,23 @@ function mjb_theme_is_demo() {
 	}
 
 	return false;
+}
+
+/**
+ * Whether this is a WooCommerce store page: shop, product, cart, checkout
+ * (including order received) or account.
+ *
+ * @return bool
+ */
+function mjb_theme_is_store_page() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return false;
+	}
+
+	return ( function_exists( 'is_woocommerce' ) && is_woocommerce() )
+		|| ( function_exists( 'is_cart' ) && is_cart() )
+		|| ( function_exists( 'is_checkout' ) && is_checkout() )
+		|| ( function_exists( 'is_account_page' ) && is_account_page() );
 }
 
 /**

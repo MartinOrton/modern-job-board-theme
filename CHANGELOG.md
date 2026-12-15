@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.132] - 2026-12-15
+
+### Changed
+- **Store pages use the demo header and footer.** Cart, checkout (including order received), account, shop and product pages now count as demo pages (`mjb_theme_is_store_page()`), so a recruiter who clicks Buy in the demo dashboard stays in the demo board's navigation and Live Demo footer instead of switching to the marketing site's.
+
 ## [0.9.0-beta.131] - 2026-12-15
 
 ### Changed
