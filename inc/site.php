@@ -353,6 +353,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_legal_fonts_v1', 'mjb_theme_site_legal_drop_google_fonts' );
 	mjb_theme_site_once( 'mjb_theme_footer_about_v1', 'mjb_theme_site_footer_about' );
 	mjb_theme_site_once( 'mjb_theme_demo_footer_menu_v1', 'mjb_theme_site_build_demo_footer_menu' );
+	mjb_theme_site_once( 'mjb_theme_kb_packages_tab_v1', 'mjb_theme_site_kb_packages_tab' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -567,6 +568,56 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, Selling with WooCommerce: recruiters buy from the Packages tab of
+ * their dashboard (Modern Job Board 0.9.0-beta.264, Pro 0.1.0-alpha.30).
+ * Updates the live article to match inc/kb/woocommerce-monetization.html;
+ * each sentence is replaced only where the article still has the old one.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_packages_tab() {
+	$post = get_page_by_path( 'woocommerce-monetization', OBJECT, 'mjb_kb' );
+
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-article';
+	}
+
+	$pairs = array(
+		array(
+			'<li>Add <code>[mjb_packages]</code> to a page so recruiters can browse your packages.</li>',
+			'<li>Recruiters buy from the <strong>Packages</strong> tab of their dashboard, which lists your packages. Optionally, add <code>[mjb_packages]</code> to a page to show the same packages to visitors.</li>',
+		),
+		array(
+			'<p>The <strong>Packages</strong> tab of the recruiter dashboard shows credits left, published jobs, filled jobs and whether [mjb_doc lower] access is active, with <strong>Buy Credits</strong> and <strong>Browse Packages</strong> buttons that lead to your checkout.</p>',
+			'<p>The <strong>Packages</strong> tab of the recruiter dashboard shows credits left, published jobs, filled jobs and whether [mjb_doc lower] access is active. Below that it lists your job credit packages and [mjb_doc lower] access passes, each with its price, what it gives and a <strong>Buy</strong> button that goes straight to your checkout. <strong>Feature this job</strong> products are bought from the Feature button next to each published job instead.</p>',
+		),
+	);
+
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+	$done    = 0;
+
+	foreach ( $pairs as $pair ) {
+		if ( 1 === substr_count( $content, $pair[0] ) ) {
+			$content = str_replace( $pair[0], $pair[1], $content );
+			++$done;
+		}
+	}
+
+	if ( ! $done ) {
+		return 'unchanged';
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+
+	return 'updated:' . $done;
 }
 
 /**

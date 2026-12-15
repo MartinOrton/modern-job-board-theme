@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.131] - 2026-12-15
+
+### Changed
+- **The live "Selling with WooCommerce" article gets the Packages-tab text.** One-time set-up step `mjb_theme_kb_packages_tab_v1` replaces the two old sentences, if the article still has them, with the text of `inc/kb/woocommerce-monetization.html`: recruiters buy from the Packages tab, which lists the packages with a Buy button each, and `[mjb_packages]` is optional. It runs on the first page load, on staging and local alike.
+
 ## [0.9.0-beta.130] - 2026-12-15
 
 ### Added
