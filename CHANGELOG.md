@@ -17,6 +17,7 @@ Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `function
 - **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.26: Job Buddy also knows how applying and reviewing work (what applying needs, screening questions, emails, the board's stages and which notify the candidate, AI review), so it can answer "How are applications reviewed?". On staging and local, the live article was updated directly.
 - **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.27: Job Buddy's board facts are grouped by topic, and each question gets the topics it is about. On staging and local, the live article was updated directly.
 - **Docs, Job Buddy** (`inc/kb/job-buddy.html`), for Modern Job Board Pro 0.1.0-alpha.28: the questions report is the **Job Buddy Questions** tab in the admin's top row, with a 30-day count; the troubleshooting row gives the full settings path. On staging and local, the live article was updated directly.
+- **Docs, Selling with WooCommerce** (`inc/kb/woocommerce-monetization.html`), for Modern Job Board Pro 0.1.0-alpha.29: products are chosen by name in **Pay-per-post product** and **Application unlock product**, and purchases take effect when the gateway confirms payment (or when a bank-transfer or cash order is marked Completed). On staging and local, the live article needs the same update.
 
 ## [0.9.0-beta.128] - 2026-12-11
 
