@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.134] - 2026-12-15
+
+### Fixed
+- **Space between icon and label in the Candidate and Recruiter menus on store pages.** The spacing came only from the plugin's stylesheet, which cart and checkout don't load, so the icons touched the labels there. The theme's `css/styles.css` now has the same rule.
+
 ## [0.9.0-beta.133] - 2026-12-15
 
 ### Changed

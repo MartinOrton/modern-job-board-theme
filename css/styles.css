@@ -618,6 +618,21 @@ body.mjb-demo .navbar {
     outline: none;
 }
 
+/* Icon and label in the Candidate and Recruiter menus (desktop dropdown and
+   mobile drawer). Also in the plugin's stylesheet, which store pages such
+   as checkout don't load. */
+.mjb-nav-auth__item .mjb-icon,
+.mobile-link .mjb-icon {
+    flex: none;
+    margin-right: 0.5rem;
+    vertical-align: -0.15em;
+}
+
+.mobile-link:has(.mjb-icon) {
+    display: flex;
+    align-items: center;
+}
+
 @media (hover: none) {
     .mjb-nav-auth__tooltip {
         display: none;
