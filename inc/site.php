@@ -355,6 +355,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_demo_footer_menu_v1', 'mjb_theme_site_build_demo_footer_menu' );
 	mjb_theme_site_once( 'mjb_theme_kb_packages_tab_v1', 'mjb_theme_site_kb_packages_tab' );
 	mjb_theme_site_once( 'mjb_theme_kb_candidate_demand_v1', 'mjb_theme_site_kb_candidate_demand' );
+	mjb_theme_site_once( 'mjb_theme_kb_questions_cards_v1', 'mjb_theme_site_kb_questions_cards' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -569,6 +570,59 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, Job Buddy: the Job Buddy Questions tab's cards, list and results
+ * (Modern Job Board Pro 0.1.0-alpha.42), as in inc/kb/job-buddy.html. Each
+ * sentence is replaced only where the live article still has the old one.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_questions_cards() {
+	$post = get_page_by_path( 'job-buddy', OBJECT, 'mjb_kb' );
+
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-article';
+	}
+
+	$pairs = array(
+		array(
+			'<td>Questions in the last 30 days, how many showed jobs, how many found no matching jobs, and how many were not answered because of the daily limit or the AI service</td>',
+			'<td>Questions in the last 30 days, then how many were answered with jobs, answered without jobs, found no matching jobs, were not about the board, or were not answered because of the daily limit or the AI service. These add up to the total.</td>',
+		),
+		array(
+			'<td>Every question with its date, result and page. Filter by result, download a CSV, or delete one question or all of them.</td>',
+			'<td>Every question with its date, result and page, newest first. Search the questions, filter by result, choose how many to show per page, download a CSV of what the search and filter show, or delete one question or all of them.</td>',
+		),
+		array(
+			'<p>The results are <strong>Showed jobs</strong>, <strong>Answered</strong> (an answer without job cards),',
+			'<p>The results are <strong>Answered with jobs</strong> (the row says how many jobs the answer showed, at most 5), <strong>Answered</strong> (an answer without job cards),',
+		),
+	);
+
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+	$done    = 0;
+
+	foreach ( $pairs as $pair ) {
+		if ( 1 === substr_count( $content, $pair[0] ) ) {
+			$content = str_replace( $pair[0], $pair[1], $content );
+			++$done;
+		}
+	}
+
+	if ( ! $done ) {
+		return 'unchanged';
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+
+	return 'updated:' . $done;
 }
 
 /**

@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.135] - 2026-12-16
+
+### Changed
+- **Docs, Job Buddy:** the Job Buddy Questions tab as it now is (Modern Job Board Pro 0.1.0-alpha.42): the cards for every result, which add up to the total; "Answered with jobs" instead of "Showed jobs", with how many jobs each answer showed; search, page size and a CSV of what is shown. One-time set-up step `mjb_theme_kb_questions_cards_v1` updates the live article.
+
 ## [0.9.0-beta.134] - 2026-12-15
 
 ### Fixed
