@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.136] - 2026-12-16
+
+### Changed
+- **Docs, Job Buddy:** the Questions tab's date range (shared with the Dashboard), the change figures and View links on the cards, sorting by any column, and the copy button (Modern Job Board Pro 0.1.0-alpha.44). One-time set-up step `mjb_theme_kb_questions_range_v1` updates the live article.
+
 ## [0.9.0-beta.135] - 2026-12-16
 
 ### Changed

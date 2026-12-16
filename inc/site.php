@@ -356,6 +356,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_packages_tab_v1', 'mjb_theme_site_kb_packages_tab' );
 	mjb_theme_site_once( 'mjb_theme_kb_candidate_demand_v1', 'mjb_theme_site_kb_candidate_demand' );
 	mjb_theme_site_once( 'mjb_theme_kb_questions_cards_v1', 'mjb_theme_site_kb_questions_cards' );
+	mjb_theme_site_once( 'mjb_theme_kb_questions_range_v1', 'mjb_theme_site_kb_questions_range' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -570,6 +571,60 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, Job Buddy: the Questions tab's date range, sorting and copy button
+ * (Modern Job Board Pro 0.1.0-alpha.44), as in inc/kb/job-buddy.html. Runs
+ * after mjb_theme_site_kb_questions_cards(); each sentence is replaced only
+ * where the live article still has the old one.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_questions_range() {
+	$post = get_page_by_path( 'job-buddy', OBJECT, 'mjb_kb' );
+
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-article';
+	}
+
+	$pairs = array(
+		array(
+			'<p>The <strong>Job Buddy Questions</strong> tab, in the top row of the admin console beside Jobs and Applications, shows how many questions came in over the last 30 days beside its name, and:</p>',
+			'<p>The <strong>Job Buddy Questions</strong> tab, in the top row of the admin console beside Jobs and Applications, shows how many questions came in over the last 30 days beside its name. Choose <strong>7 days</strong>, <strong>30 days</strong>, <strong>90 days</strong> or <strong>All time</strong> at the top; the same choice applies on the Dashboard. The tab shows:</p>',
+		),
+		array(
+			'<td>Questions in the last 30 days, then how many were answered with jobs, answered without jobs, found no matching jobs, were not about the board, or were not answered because of the daily limit or the AI service. These add up to the total.</td>',
+			'<td>Questions in the range you chose, then how many were answered with jobs, answered without jobs, found no matching jobs, were not about the board, or were not answered because of the daily limit or the AI service. These add up to the total. Each card shows the change against the same length of time before, and <strong>View</strong> shows those questions in the list.</td>',
+		),
+		array(
+			'<td>Every question with its date, result and page, newest first. Search the questions, filter by result, choose how many to show per page, download a CSV of what the search and filter show, or delete one question or all of them.</td>',
+			'<td>The questions in the range with their date, result and page, newest first. Sort by any column, search the questions, filter by result, choose how many to show per page, copy a question (the copy button appears when you point at its row) to search for it elsewhere, download a CSV of what is shown, or delete one question or all of them.</td>',
+		),
+	);
+
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+	$done    = 0;
+
+	foreach ( $pairs as $pair ) {
+		if ( 1 === substr_count( $content, $pair[0] ) ) {
+			$content = str_replace( $pair[0], $pair[1], $content );
+			++$done;
+		}
+	}
+
+	if ( ! $done ) {
+		return 'unchanged';
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+
+	return 'updated:' . $done;
 }
 
 /**
