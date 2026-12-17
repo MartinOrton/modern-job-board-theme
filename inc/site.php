@@ -360,6 +360,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_bubble_v1', 'mjb_theme_site_kb_bubble' );
 	mjb_theme_site_once( 'mjb_theme_kb_bubble_tags_v1', 'mjb_theme_site_kb_bubble_tags' );
 	mjb_theme_site_once( 'mjb_theme_job_buddy_pages_v1', 'mjb_theme_site_job_buddy_pages' );
+	mjb_theme_site_once( 'mjb_theme_kb_php_hooks_v1', 'mjb_theme_site_kb_php_hooks' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -574,6 +575,50 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, PHP hooks: the admin console's hooks for add-on tabs and Job Buddy's
+ * greeting and tooltip filters (Modern Job Board 0.9.0-beta.267 and
+ * beta.268, Pro 0.1.0-alpha.45 to alpha.48), as in inc/kb/php-hooks.html.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_php_hooks() {
+	return mjb_theme_site_replace_in(
+		get_page_by_path( 'php-hooks', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td><code>mjb_after_job_search_form</code></td><td>Action</td><td>Runs after the public filter form (the alerts box uses it)</td></tr></tbody>',
+				'<tr><td><code>mjb_after_job_search_form</code></td><td>Action</td><td>Runs after the public filter form (the alerts box uses it)</td></tr><tr><td><code>mjb_admin_tabs</code></td><td>Filter</td><td>Add a tab to the admin console: its ID, with a label, an icon and whether it pages</td></tr><tr><td><code>mjb_admin_tab_{tab}</code></td><td>Action</td><td>Prints your tab&#8217;s content when it opens, with the page number for lists. Replace {tab} with your tab&#8217;s ID</td></tr><tr><td><code>mjb_admin_tab_counts</code></td><td>Filter</td><td>The number beside each tab, by tab ID</td></tr><tr><td><code>mjb_admin_list_tabs</code></td><td>Filter</td><td>Tabs that load like the Jobs list: search, sorting, rows per page and paging without a page reload, with the same loading placeholders. Reload yours from your script with <code>window.mjbAdminTabs.reloadList( tab, options )</code></td></tr><tr><td><code>mjb_admin_range_tabs</code></td><td>Filter</td><td>Tabs that follow the 7 days, 30 days, 90 days or All time choice, as the Dashboard does</td></tr><tr><td><code>mjb_job_buddy_greeting</code></td><td>Filter</td><td>The message that pops up above Job Buddy&#8217;s button, after its tags are filled in (Modern Job Board Pro)</td></tr><tr><td><code>mjb_job_buddy_tooltip</code></td><td>Filter</td><td>What shows when someone points at Job Buddy&#8217;s button; the pop-up message by default (Modern Job Board Pro)</td></tr></tbody>',
+			),
+			array(
+				'<!-- wp:paragraph {"className":"mjb-callout mjb-callout-note"} -->
+<p class="mjb-callout mjb-callout-note">Check the number of arguments',
+				'<!-- wp:paragraph -->
+<p>Add your own tab to the admin console:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>add_filter( \'mjb_admin_tabs\', function ( $tabs ) {
+	$tabs&#91;\'my-report\'] = array(
+		\'label\' =&gt; \'My report\',
+		\'icon\'  =&gt; \'chart-column\',
+		\'paged\' =&gt; false,
+	);
+	return $tabs;
+} );
+
+add_action( \'mjb_admin_tab_my-report\', function ( $page ) {
+	echo \'&lt;div class="mjb-panel"&gt;&lt;div class="mjb-panel__head"&gt;&lt;h2&gt;My report&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;\';
+} );</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"mjb-callout mjb-callout-note"} -->
+<p class="mjb-callout mjb-callout-note">Check the number of arguments',
+			),
+		)
+	);
 }
 
 /**

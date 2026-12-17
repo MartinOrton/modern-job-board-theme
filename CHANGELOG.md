@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.140] - 2026-12-17
+
+### Changed
+- **Docs, PHP hooks:** the admin console's hooks for an add-on's own tab (`mjb_admin_tabs`, `mjb_admin_tab_{tab}`, `mjb_admin_tab_counts`, `mjb_admin_list_tabs` with `window.mjbAdminTabs.reloadList()`, and `mjb_admin_range_tabs`), Job Buddy's `mjb_job_buddy_greeting` and `mjb_job_buddy_tooltip`, and an example that adds a tab. One-time set-up step `mjb_theme_kb_php_hooks_v1` updates the live article.
+
 ## [0.9.0-beta.139] - 2026-12-17
 
 ### Changed
