@@ -363,6 +363,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_php_hooks_v1', 'mjb_theme_site_kb_php_hooks' );
 	mjb_theme_site_once( 'mjb_theme_application_progress_v1', 'mjb_theme_site_application_progress' );
 	mjb_theme_site_once( 'mjb_theme_application_notes_v1', 'mjb_theme_site_application_notes' );
+	mjb_theme_site_once( 'mjb_theme_duplicate_reminder_v1', 'mjb_theme_site_duplicate_and_reminder' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -577,6 +578,69 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs and feature page: duplicating a job and the expiry reminder (Modern
+ * Job Board 0.9.0-beta.272), as in inc/kb/settings-reference.html,
+ * inc/kb/email-notifications.html, inc/kb/posting-and-managing-jobs.html and
+ * inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_duplicate_and_reminder() {
+	$out      = array();
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+
+	$out[] = 'settings-reference ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'settings-reference', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td>Listing Duration (Days)</td><td>How long a job stays live. When it runs out, the job\'s status becomes Expired. A recruiter can republish it from their dashboard.</td></tr>',
+				'<tr><td>Listing Duration (Days)</td><td>How long a job stays live. When it runs out, the job\'s status becomes Expired. A recruiter can republish it from their dashboard.</td></tr><tr><td>Expiry Reminder</td><td>How many days before a job expires its recruiter is emailed, so they can republish it or mark it filled: 3 by default, up to 30, or 0 for no reminder. Each end date is reminded once. The email is Job About to Expire on the Emails tab.</td></tr>',
+			),
+		)
+	);
+
+	$out[] = 'email-notifications ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'email-notifications', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td>New Application</td><td>Recruiter who posted the job</td><td>A candidate applies to their job</td></tr>',
+				'<tr><td>New Application</td><td>Recruiter who posted the job</td><td>A candidate applies to their job</td></tr><tr><td>Job About to Expire</td><td>Recruiter who posted the job</td><td>A few days before their job expires, as set in Settings → Listings → Expiry Reminder</td></tr>',
+			),
+		)
+	);
+
+	$out[] = 'posting-and-managing-jobs ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'posting-and-managing-jobs', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<li><strong>Republish</strong> a draft or expired job. This clears the filled flag and gives the job a new end date.</li>',
+				'<li><strong>Republish</strong> a draft or expired job. This clears the filled flag and gives the job a new end date. A few days before a job expires, the recruiter gets an email reminding them to republish it or mark it filled.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Duplicate</strong> a job to post a similar one. The copy is a draft with the same details, screening questions and categories, and opens in the job form so you can change it and publish it.</li>',
+			),
+		)
+	);
+
+	$out[] = 'feature ' . mjb_theme_site_replace_in(
+		$features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/frontend-job-submission' ) : null,
+		array(
+			array(
+				'<li class="mjb-i-refresh-cw"><strong>Republish an expired job</strong> Bring a closed role back without typing it again.</li>
+<!-- /wp:list-item -->',
+				'<li class="mjb-i-refresh-cw"><strong>Republish an expired job</strong> Bring a closed role back without typing it again. Recruiters are emailed a few days before a job expires.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"mjb-i-copy"} -->
+<li class="mjb-i-copy"><strong>Duplicate a job</strong> Start a similar listing from an old one, with its details and screening questions, and publish it when it is ready.</li>
+<!-- /wp:list-item -->',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
 
 /**

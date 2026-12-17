@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.143] - 2026-12-17
+
+### Changed
+- **Docs and the job submission feature page: duplicating a job and the expiry reminder** (Modern Job Board 0.9.0-beta.272). Settings reference has the Expiry Reminder setting, Email notifications the Job About to Expire email, Posting and managing jobs the Duplicate action and the reminder, and the feature page a Duplicate a job card. One-time set-up step `mjb_theme_duplicate_reminder_v1` updates the live pages.
+
 ## [0.9.0-beta.142] - 2026-12-17
 
 ### Changed

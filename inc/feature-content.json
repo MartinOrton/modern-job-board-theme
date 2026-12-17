@@ -63,7 +63,12 @@
      [
       "refresh-cw",
       "Republish an expired job",
-      "Bring a closed role back without typing it again."
+      "Bring a closed role back without typing it again. Recruiters are emailed a few days before a job expires."
+     ],
+     [
+      "copy",
+      "Duplicate a job",
+      "Start a similar listing from an old one, with its details and screening questions, and publish it when it is ready."
      ],
      [
       "star",
