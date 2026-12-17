@@ -365,6 +365,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_application_notes_v1', 'mjb_theme_site_application_notes' );
 	mjb_theme_site_once( 'mjb_theme_duplicate_reminder_v1', 'mjb_theme_site_duplicate_and_reminder' );
 	mjb_theme_site_once( 'mjb_theme_kb_screening_filter_v1', 'mjb_theme_site_kb_screening_filter' );
+	mjb_theme_site_once( 'mjb_theme_pay_filter_v1', 'mjb_theme_site_pay_filter' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -579,6 +580,38 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Feature page, Predictive search: the pay filter (Modern Job Board
+ * 0.9.0-beta.274), as in inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_pay_filter() {
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+
+	return mjb_theme_site_replace_in(
+		$features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/predictive-search-pretty-urls' ) : null,
+		array(
+			array(
+				'The location, category, job type and company boxes each offer suggestions in the same way.',
+				'The location, category, job type, company and pay boxes each offer suggestions in the same way: pay suggests amounts from the pay on the board\'s jobs, such as ZAR 25,000+ per month.',
+			),
+			array(
+				'Any mix of keyword, location, category, job type and company.',
+				'Any mix of keyword, location, category, job type, company and pay.',
+			),
+			array(
+				'<tr><td>The second page of results</td><td><code>/jobs/in/remote/page/2/</code></td></tr>',
+				'<tr><td>Pay of at least an amount</td><td><code>/jobs/pay/zar-25000-month/</code></td></tr><tr><td>The second page of results</td><td><code>/jobs/in/remote/page/2/</code></td></tr>',
+			),
+			array(
+				'Keyword, location, category, job type and company. Each field suggests matches as the candidate types.',
+				'Keyword, location, category, job type, company and pay. Each field suggests matches as the candidate types. Pay matches jobs in that currency whose range reaches the amount, comparing monthly and yearly pay correctly; jobs that show no pay are left out.',
+			),
+		)
+	);
 }
 
 /**

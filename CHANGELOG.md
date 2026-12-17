@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.145] - 2026-12-17
+
+### Changed
+- **Predictive search feature page: the pay filter** (Modern Job Board 0.9.0-beta.274): the fields that suggest, the address for pay, and the FAQ on which fields candidates search by. One-time set-up step `mjb_theme_pay_filter_v1` updates the live page.
+
 ## [0.9.0-beta.144] - 2026-12-17
 
 ### Changed
