@@ -366,6 +366,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_duplicate_reminder_v1', 'mjb_theme_site_duplicate_and_reminder' );
 	mjb_theme_site_once( 'mjb_theme_kb_screening_filter_v1', 'mjb_theme_site_kb_screening_filter' );
 	mjb_theme_site_once( 'mjb_theme_pay_filter_v1', 'mjb_theme_site_pay_filter' );
+	mjb_theme_site_once( 'mjb_theme_demo_pay_v1', 'mjb_theme_site_demo_pay' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -580,6 +581,171 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Demo board: realistic pay on every demo job that shows none, so the jobs
+ * page's pay filter and Google for Jobs have something to work with.
+ *
+ * The amount comes from the role in the title (a typical US salary for it),
+ * its seniority and the country in its location, in that country's currency:
+ * a yearly range for full-time jobs, an hourly rate for part-time and a day
+ * rate for contracts, per month for South Africa. Remote jobs are paid in US
+ * dollars. Jobs that already show pay are left alone.
+ *
+ * @return string
+ */
+function mjb_theme_site_demo_pay() {
+	$roles = array(
+		'machine learning'  => 165000,
+		'security'          => 150000,
+		'devops'            => 140000,
+		'data engineer'     => 140000,
+		'backend'           => 135000,
+		'frontend'          => 125000,
+		'mobile'            => 130000,
+		'wordpress'         => 105000,
+		'qa engineer'       => 100000,
+		'support engineer'  => 85000,
+		'engineer'          => 130000,
+		'developer'         => 120000,
+		'product manager'   => 145000,
+		'legal counsel'     => 150000,
+		'finance manager'   => 120000,
+		'scrum master'      => 115000,
+		'ux researcher'     => 115000,
+		'product designer'  => 115000,
+		'brand designer'    => 85000,
+		'designer'          => 95000,
+		'data analyst'      => 90000,
+		'growth marketing'  => 110000,
+		'seo'               => 95000,
+		'content'           => 80000,
+		'social media'      => 65000,
+		'community'         => 70000,
+		'technical writer'  => 90000,
+		'account executive' => 95000,
+		'sales development' => 70000,
+		'customer success'  => 85000,
+		'implementation'    => 85000,
+		'support'           => 55000,
+		'hr business'       => 105000,
+		'people partner'    => 115000,
+		'recruiter'         => 80000,
+		'office manager'    => 60000,
+	);
+	// Local currency per US dollar of pay, and the currency.
+	$countries = array(
+		'United States'  => array( 'USD', 1.0 ),
+		'United Kingdom' => array( 'GBP', 0.55 ),
+		'Ireland'        => array( 'EUR', 0.62 ),
+		'Germany'        => array( 'EUR', 0.6 ),
+		'France'         => array( 'EUR', 0.55 ),
+		'Netherlands'    => array( 'EUR', 0.6 ),
+		'Canada'         => array( 'CAD', 0.95 ),
+		'Australia'      => array( 'AUD', 1.1 ),
+		'South Africa'   => array( 'ZAR', 6.5 ),
+	);
+
+	$ids = get_posts(
+		array(
+			'post_type'      => 'job_listing',
+			'post_status'    => array( 'publish', 'expired', 'draft', 'pending' ),
+			'posts_per_page' => 500,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	$done = array();
+
+	foreach ( $ids as $job_id ) {
+		if ( '' !== (string) get_post_meta( $job_id, '_mjb_salary_min', true ) || '' !== (string) get_post_meta( $job_id, '_mjb_salary_max', true ) || '' !== trim( (string) get_post_meta( $job_id, '_job_salary', true ) ) ) {
+			continue;
+		}
+		$title = strtolower( get_the_title( $job_id ) );
+		$base  = 75000;
+		foreach ( $roles as $word => $amount ) {
+			if ( false !== strpos( $title, $word ) ) {
+				$base = $amount;
+				break;
+			}
+		}
+		if ( preg_match( '/\b(head|director)\b/', $title ) ) {
+			$base *= 1.6;
+		} elseif ( preg_match( '/\b(lead|principal|staff)\b/', $title ) ) {
+			$base *= 1.35;
+		} elseif ( false !== strpos( $title, 'senior' ) ) {
+			$base *= 1.25;
+		} elseif ( preg_match( '/\b(junior|intern|graduate)\b/', $title ) ) {
+			$base *= 0.65;
+		}
+
+		$place = (string) get_post_meta( $job_id, '_job_location', true );
+		$terms = wp_get_post_terms( $job_id, 'job_location', array( 'fields' => 'names' ) );
+		if ( is_array( $terms ) ) {
+			$place .= ' ' . implode( ' ', $terms );
+		}
+		$currency = 'USD';
+		$factor   = 1.0;
+		foreach ( $countries as $country => $money ) {
+			if ( false !== stripos( $place, $country ) ) {
+				$currency = $money[0];
+				$factor   = $money[1];
+				break;
+			}
+		}
+		if ( false !== stripos( $place, 'San Francisco' ) || false !== stripos( $place, 'New York' ) ) {
+			$factor *= 1.15;
+		}
+
+		// The same job always gets the same pay: up to 8% either side.
+		$spread = ( ( crc32( $title . '|' . $job_id ) % 17 ) - 8 ) / 100;
+		$year   = $base * $factor * ( 1 + $spread );
+
+		$types = wp_get_post_terms( $job_id, 'job_type', array( 'fields' => 'slugs' ) );
+		$type  = is_array( $types ) && $types ? (string) $types[0] : '';
+		if ( false !== strpos( $type, 'part' ) ) {
+			$unit = 'HOUR';
+			$min  = (int) round( $year / 2080 );
+			$max  = (int) round( $year * 1.15 / 2080 );
+		} elseif ( false !== strpos( $type, 'contract' ) || false !== strpos( $type, 'freelance' ) ) {
+			$unit = 'DAY';
+			$min  = (int) ( round( $year * 1.3 / 260 / 25 ) * 25 );
+			$max  = (int) ( round( $year * 1.55 / 260 / 25 ) * 25 );
+		} elseif ( 'ZAR' === $currency ) {
+			$unit = 'MONTH';
+			$min  = (int) ( round( $year * 0.9 / 12 / 1000 ) * 1000 );
+			$max  = (int) ( round( $year * 1.12 / 12 / 1000 ) * 1000 );
+		} else {
+			$unit = 'YEAR';
+			$min  = (int) ( round( $year * 0.9 / 5000 ) * 5000 );
+			$max  = (int) ( round( $year * 1.12 / 5000 ) * 5000 );
+		}
+		if ( $max <= $min ) {
+			$max = $min + max( 1, (int) round( $min * 0.1 ) );
+		}
+
+		update_post_meta( $job_id, '_mjb_salary_currency', $currency );
+		update_post_meta( $job_id, '_mjb_salary_min', (string) $min );
+		update_post_meta( $job_id, '_mjb_salary_max', (string) $max );
+		update_post_meta( $job_id, '_mjb_salary_unit', $unit );
+		if ( class_exists( 'MJB_Pay' ) ) {
+			MJB_Pay::index( (int) $job_id );
+		}
+		$key          = $currency . ' ' . strtolower( $unit );
+		$done[ $key ] = ( $done[ $key ] ?? 0 ) + 1;
+	}
+	delete_transient( 'mjb_board_pay' );
+
+	if ( ! $done ) {
+		return 'none';
+	}
+	$out = array();
+	foreach ( $done as $key => $count ) {
+		$out[] = $key . ': ' . $count;
+	}
+
+	return 'pay added, ' . implode( ', ', $out );
 }
 
 /**

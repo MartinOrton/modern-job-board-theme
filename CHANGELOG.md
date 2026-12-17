@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.146] - 2026-12-17
+
+### Added
+- **Pay on the demo jobs.** One-time set-up step `mjb_theme_demo_pay_v1` gives every demo job that shows no pay a realistic range, so the jobs page's pay filter (Modern Job Board 0.9.0-beta.274) and Google for Jobs have pay to work with. It comes from the role in the title and its seniority, in the currency of the job's country (US dollars for remote jobs, ZAR per month for South Africa): yearly for full-time, hourly for part-time, a day rate for contracts. The same job always gets the same pay, and jobs that already show pay are left alone.
+
 ## [0.9.0-beta.145] - 2026-12-17
 
 ### Changed
