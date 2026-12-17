@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.141] - 2026-12-17
+
+### Changed
+- **Docs and the accounts feature page: Application Progress** (Modern Job Board 0.9.0-beta.270). Candidate accounts explains the window with each step and its date; Application stages notes that internal stages stay out of it; the feature page's dashboard table mentions the steps. One-time set-up step `mjb_theme_application_progress_v1` updates the live pages.
+
 ## [0.9.0-beta.140] - 2026-12-17
 
 ### Changed

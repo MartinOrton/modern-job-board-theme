@@ -361,6 +361,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_bubble_tags_v1', 'mjb_theme_site_kb_bubble_tags' );
 	mjb_theme_site_once( 'mjb_theme_job_buddy_pages_v1', 'mjb_theme_site_job_buddy_pages' );
 	mjb_theme_site_once( 'mjb_theme_kb_php_hooks_v1', 'mjb_theme_site_kb_php_hooks' );
+	mjb_theme_site_once( 'mjb_theme_application_progress_v1', 'mjb_theme_site_application_progress' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -575,6 +576,54 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs and feature page: Application Progress for candidates (Modern Job
+ * Board 0.9.0-beta.270), as in inc/kb/candidate-accounts.html,
+ * inc/kb/application-stages-and-ratings.html and inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_application_progress() {
+	$out      = array();
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+
+	$out[] = 'accounts ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'candidate-accounts', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'The candidate sees the stage in their dashboard and is emailed when it changes, unless the stage has <strong>Notify candidate</strong> switched off.</p>',
+				'The candidate sees the stage in their dashboard and is emailed when it changes, unless the stage has <strong>Notify candidate</strong> switched off.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Selecting the stage, or the progress button beside it, opens <strong>Application Progress</strong>: each step from Applied to Hired, with the date it was reached and the current one highlighted. A rejected application ends at the last stage it reached. Stages with <strong>Notify candidate</strong> switched off are left out of the steps.</p>',
+			),
+		)
+	);
+
+	$out[] = 'stages ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'application-stages-and-ratings', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'Candidates still see the stage name in their dashboard, so name stages with that in mind.',
+				'Candidates still see the stage name on the application in their dashboard, so name stages with that in mind, but it is left out of the steps in Application Progress.',
+			),
+		)
+	);
+
+	$out[] = 'feature ' . mjb_theme_site_replace_in(
+		$features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null,
+		array(
+			array(
+				'<td>Every application they have made</td>',
+				'<td>Every application they have made, with its steps from Applied to the outcome and the date of each</td>',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
 
 /**
