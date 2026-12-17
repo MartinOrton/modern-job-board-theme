@@ -418,7 +418,7 @@
    {
     "t": "text",
     "p": [
-     "Recruiters add up to 10 questions to a job in the Post a Job form, and candidates answer them when they apply. Each application then shows Meets all, or how many must-have answers were missed, with the answers a click away. Nobody is rejected automatically: the recruiter decides."
+     "Recruiters add up to 10 questions to a job in the Post a Job form, and candidates answer them when they apply. Each application then shows Meets all, or how many must-have answers were missed, with the answers a click away, and the list can be filtered to either. Nobody is rejected automatically: the recruiter decides."
     ]
    },
    {
@@ -492,7 +492,7 @@
      ],
      [
       "Can recruiters filter out candidates with screening questions?",
-      "They can flag them, not filter them out. A must-have answer marks who meets it, and the recruiter still reads every application and decides."
+      "They can filter the list to Meets all or Missed, but nothing is rejected automatically. A must-have answer marks who meets it, and the recruiter still decides what happens to each application."
      ],
      [
       "Can I change the application stages?",

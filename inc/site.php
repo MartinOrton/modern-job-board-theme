@@ -364,6 +364,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_application_progress_v1', 'mjb_theme_site_application_progress' );
 	mjb_theme_site_once( 'mjb_theme_application_notes_v1', 'mjb_theme_site_application_notes' );
 	mjb_theme_site_once( 'mjb_theme_duplicate_reminder_v1', 'mjb_theme_site_duplicate_and_reminder' );
+	mjb_theme_site_once( 'mjb_theme_kb_screening_filter_v1', 'mjb_theme_site_kb_screening_filter' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -578,6 +579,50 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs and feature page: the screening filter (Modern Job Board
+ * 0.9.0-beta.273), as in inc/kb/screening-questions.html and
+ * inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_screening_filter() {
+	$out   = array();
+	$out[] = 'docs ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'screening-questions', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<p>Select the label to see every question and answer, with each missed must-have marked. The same answers, with the summary, are in the <strong>New Application</strong> email the recruiter gets. Screening answers are included when you export a candidate\'s data and removed when you erase it.</p>
+<!-- /wp:paragraph -->',
+				'<p>Select the label to see every question and answer, with each missed must-have marked. The same answers, with the summary, are in the <strong>New Application</strong> email the recruiter gets. Screening answers are included when you export a candidate\'s data and removed when you erase it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To work through them, use <strong>Screening</strong> in the toolbar above the applications: <strong>All</strong>, <strong>Meets all</strong> or <strong>Missed</strong>, each with how many applications it has. For example, choose <strong>Missed</strong>, select them all and move them to a stage in one go. The applications still need a person to decide: nothing is rejected automatically.</p>
+<!-- /wp:paragraph -->',
+			),
+		)
+	);
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null;
+	$out[]    = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'They can flag them, not filter them out. A must-have answer marks who meets it, and the recruiter still reads every application and decides.',
+				'They can filter the list to Meets all or Missed, but nothing is rejected automatically. A must-have answer marks who meets it, and the recruiter still decides what happens to each application.',
+			),
+			array(
+				'Each application then shows Meets all, or how many must-have answers were missed, with the answers a click away. Nobody is rejected automatically: the recruiter decides.',
+				'Each application then shows Meets all, or how many must-have answers were missed, with the answers a click away, and the list can be filtered to either. Nobody is rejected automatically: the recruiter decides.',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
 
 /**
