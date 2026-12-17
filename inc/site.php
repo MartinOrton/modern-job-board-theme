@@ -358,6 +358,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_questions_cards_v1', 'mjb_theme_site_kb_questions_cards' );
 	mjb_theme_site_once( 'mjb_theme_kb_questions_range_v1', 'mjb_theme_site_kb_questions_range' );
 	mjb_theme_site_once( 'mjb_theme_kb_bubble_v1', 'mjb_theme_site_kb_bubble' );
+	mjb_theme_site_once( 'mjb_theme_kb_bubble_tags_v1', 'mjb_theme_site_kb_bubble_tags' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -572,6 +573,56 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, Job Buddy: tags in the pop-up and welcome messages (Modern Job Board
+ * Pro 0.1.0-alpha.47), as in inc/kb/job-buddy.html. Runs after
+ * mjb_theme_site_kb_bubble(); each sentence is replaced only where the live
+ * article still has the old one.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_bubble_tags() {
+	$post = get_page_by_path( 'job-buddy', OBJECT, 'mjb_kb' );
+
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-article';
+	}
+
+	$pairs = array(
+		array(
+			'<td>The message that pops up above the floating button a few seconds after a visitor arrives. It stays until they close it or open the chat, and doesn\'t come back that visit. Leave it empty for the default: "Hi! I\'m Job Buddy. Looking for a job, or need help applying or registering? Ask me." Up to 160 characters.</td>',
+			'<td>The message that pops up above the floating button a few seconds after a visitor arrives. It stays until they close it or open the chat, and doesn\'t come back that visit. Leave it empty for the default: "Hi there! I\'m Job Buddy. Looking for a job, or need help applying or registering? Ask me.", which says "Hi Thandi!" to someone signed in. Up to 160 characters. Takes the same tags as the welcome message.</td>',
+		),
+		array(
+			'<tr><td>Welcome message</td><td>The first message in the chat.</td></tr>',
+			'<tr><td>Welcome message</td><td>The first message in the chat. Like the pop-up message, it can use the tags from your email notifications: {first_name}, {last_name}, {full_name} and {site_name}. Add what visitors who aren\'t signed in should see after a bar, such as "Hi {first_name|there}!", which shows "Hi Thandi!" or "Hi there!".</td></tr>',
+		),
+	);
+
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+	$done    = 0;
+
+	foreach ( $pairs as $pair ) {
+		if ( 1 === substr_count( $content, $pair[0] ) ) {
+			$content = str_replace( $pair[0], $pair[1], $content );
+			++$done;
+		}
+	}
+
+	if ( ! $done ) {
+		return 'unchanged';
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+
+	return 'updated:' . $done;
 }
 
 /**

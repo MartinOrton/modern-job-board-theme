@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.138] - 2026-12-17
+
+### Changed
+- **Docs, Job Buddy:** tags in the pop-up and welcome messages, and the default pop-up's "Hi there!" or "Hi Thandi!" (Modern Job Board Pro 0.1.0-alpha.47). One-time set-up step `mjb_theme_kb_bubble_tags_v1` updates the live article.
+
 ## [0.9.0-beta.137] - 2026-12-17
 
 ### Changed
