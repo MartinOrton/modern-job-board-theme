@@ -603,7 +603,7 @@ function mjb_theme_site_kb_php_hooks() {
 <pre class="wp-block-code"><code>add_filter( \'mjb_admin_tabs\', function ( $tabs ) {
 	$tabs&#91;\'my-report\'] = array(
 		\'label\' =&gt; \'My report\',
-		\'icon\'  =&gt; \'chart-column\',
+		\'icon\'  =&gt; \'bar-chart-3\',
 		\'paged\' =&gt; false,
 	);
 	return $tabs;
