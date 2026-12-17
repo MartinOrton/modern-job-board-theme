@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.142] - 2026-12-17
+
+### Changed
+- **Docs and the accounts feature page: private notes on applications** (Modern Job Board 0.9.0-beta.271, Pro 0.1.0-alpha.51). Application stages and ratings has a Private notes section, the recruiter AI assistant's tool list says its notes are the dashboard's, and the feature page mentions notes. One-time set-up step `mjb_theme_application_notes_v1` updates the live pages.
+
 ## [0.9.0-beta.141] - 2026-12-17
 
 ### Changed

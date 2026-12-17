@@ -362,6 +362,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_job_buddy_pages_v1', 'mjb_theme_site_job_buddy_pages' );
 	mjb_theme_site_once( 'mjb_theme_kb_php_hooks_v1', 'mjb_theme_site_kb_php_hooks' );
 	mjb_theme_site_once( 'mjb_theme_application_progress_v1', 'mjb_theme_site_application_progress' );
+	mjb_theme_site_once( 'mjb_theme_application_notes_v1', 'mjb_theme_site_application_notes' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -576,6 +577,65 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs and feature page: private notes on applications (Modern Job Board
+ * 0.9.0-beta.271, Pro 0.1.0-alpha.51), as in
+ * inc/kb/application-stages-and-ratings.html, inc/kb/recruiter-mcp.html and
+ * inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_application_notes() {
+	$out      = array();
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+
+	$out[] = 'stages ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'application-stages-and-ratings', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<p>Board staff see and change ratings in the wp-admin Applications tab, where the Rating column can be sorted, and on each candidate\'s profile. Only the job\'s recruiter and board staff can see a rating: candidates never do. Ratings are included when you export a candidate\'s data and removed when you erase it.</p>
+<!-- /wp:paragraph -->',
+				'<p>Board staff see and change ratings in the wp-admin Applications tab, where the Rating column can be sorted, and on each candidate\'s profile. Only the job\'s recruiter and board staff can see a rating: candidates never do. Ratings are included when you export a candidate\'s data and removed when you erase it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"private-notes"} -->
+<h2 id="private-notes" class="wp-block-heading">Private notes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Recruiters keep notes on an application from the <strong>Notes</strong> column in a job\'s applications: it shows how many notes there are, and selecting it opens them under the row, newest first, with who wrote each one and when. Type in the box and select <strong>Add Note</strong>, or press Ctrl or Cmd + Enter. Each note can be up to 2,000 characters, and its writer can delete it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Notes are for the recruiter and their team: on Business, teammates on the company account see and add them too. Candidates never see them. Notes added through the recruiter AI assistant appear in the same list. They are removed when you erase a candidate\'s data.</p>
+<!-- /wp:paragraph -->',
+			),
+		)
+	);
+
+	$out[] = 'mcp ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'recruiter-mcp', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'Notes on an application that can only be added to. They do not change the application, its stage or your staff notes.',
+				'The private notes on an application, the same ones as in the Notes column of the recruiter dashboard. The assistant can add notes but not delete them, and they do not change the application, its stage or your staff notes.',
+			),
+		)
+	);
+
+	$out[] = 'feature ' . mjb_theme_site_replace_in(
+		$features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null,
+		array(
+			array(
+				'Each application moves through your stages, from New to Hired or Rejected, and can get a star rating.',
+				'Each application moves through your stages, from New to Hired or Rejected, and can get a star rating and private notes for the team.',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
 
 /**
