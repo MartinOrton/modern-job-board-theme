@@ -2270,7 +2270,7 @@
     "t": "text",
     "h": "What is Job Buddy?",
     "p": [
-     "Job Buddy is an AI assistant for the people who visit your job board. A candidate taps the sparkles button and asks, in their own words, &#8220;Are there any remote developer jobs?&#8221;, &#8220;Who is hiring in Durban?&#8221; or &#8220;How do I apply?&#8221;. Job Buddy answers in a sentence or two, shows the matching jobs as cards they can open, and adds buttons to the right pages: the job search, registration, posting a job or signing in.",
+     "Job Buddy is an AI assistant for the people who visit your job board. A candidate taps the smiling orange button and asks, in their own words, &#8220;Are there any remote developer jobs?&#8221;, &#8220;Who is hiring in Durban?&#8221; or &#8220;How do I apply?&#8221;. Job Buddy answers in a sentence or two, shows the matching jobs as cards they can open, and adds buttons to the right pages: the job search, registration, posting a job or signing in.",
      "Employers get answers too, such as how to register and post a job. Anything you want it to know beyond your listings, such as what posting costs or how long jobs stay up, goes in one &#8220;About this board&#8221; box in the settings."
     ]
    },
@@ -2289,7 +2289,7 @@
     "items": [
      [
       "A visitor asks a question",
-      "They open Job Buddy from the floating sparkles button, a link in your menu, or a Job Buddy button on any page, and type in any language."
+      "They open Job Buddy from the floating smiley button, a link in your menu, or a Job Buddy button on any page, and type in any language."
      ],
      [
       "Your board finds the material",
@@ -2332,7 +2332,7 @@
      [
       "smartphone",
       "Made for phones",
-      "The chat fills the screen on a phone. The pulsing orange button sits where your scroll-to-top button is and moves up when that appears."
+      "The chat fills the screen on a phone. The orange button is a smiley that grins every 10 seconds, with a short greeting above it when a visitor arrives. It sits where your scroll-to-top button is and moves up when that appears."
      ],
      [
       "rotate-ccw",
@@ -2384,17 +2384,17 @@
      [
       "chart-column",
       "What visitors look for",
-      "On Business, Job Buddy can keep the questions visitors ask and show the totals for the last 30 days and the words that come up most."
+      "On Business, Job Buddy can keep the questions visitors ask and show the totals for the last 7, 30 or 90 days, or all time, and the words that come up most."
      ],
      [
       "lightbulb",
       "Demand you can't meet yet",
-      "See the jobs, skills and places people ask for that found no matching jobs, so you know what to tell employers or import."
+      "See the jobs, skills and places people ask for that found no matching jobs, so you know what to tell employers or import. Recruiters see the words most asked for on their dashboard, never the questions."
      ],
      [
       "list-checks",
       "Every question, filtered",
-      "Browse the questions with how each was answered, filter them, download a CSV or delete them."
+      "Browse the questions with how each was answered: search, filter and sort them, copy one to look it up elsewhere, download a CSV or delete them."
      ],
      [
       "user-round-x",
@@ -2452,7 +2452,7 @@
      ],
      [
       "Can I rename it?",
-      "Yes. Set its name and welcome message in Settings, and show it on every page or on job board pages only."
+      "Yes. Set its name, the greeting above its button and its welcome message in Settings, with the visitor’s first name in them if you like, and show it on every page or on job board pages only."
      ],
      [
       "Does it help with POPIA and GDPR?",

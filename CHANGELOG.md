@@ -2,6 +2,13 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.139] - 2026-12-17
+
+### Changed
+- **Job Buddy feature page** brought up to Modern Job Board Pro 0.1.0-alpha.49: the smiling orange button that grins every 10 seconds, with its greeting, instead of the "sparkles" and "pulsing" button; the Questions tab's 7, 30 and 90 days or all time, search, sorting and copy button; recruiters seeing the words most asked for; and the greeting and welcome message with the visitor's first name. Both screenshots show the smiley in the chat header, and the phone one the new welcome, "Hi there! …". The Job Buddy illustration has the orange smiley as the assistant and the button.
+- **Docs:** the Settings reference names the pop-up message and candidate demand, and the Admin console lists the Job Buddy Questions tab (Business).
+- One-time set-up step `mjb_theme_job_buddy_pages_v1` updates the live feature page and both docs articles, through the new `mjb_theme_site_replace_in()`; `inc/feature-content.json` has the same copy for new sites.
+
 ## [0.9.0-beta.138] - 2026-12-17
 
 ### Changed

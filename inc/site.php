@@ -359,6 +359,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_questions_range_v1', 'mjb_theme_site_kb_questions_range' );
 	mjb_theme_site_once( 'mjb_theme_kb_bubble_v1', 'mjb_theme_site_kb_bubble' );
 	mjb_theme_site_once( 'mjb_theme_kb_bubble_tags_v1', 'mjb_theme_site_kb_bubble_tags' );
+	mjb_theme_site_once( 'mjb_theme_job_buddy_pages_v1', 'mjb_theme_site_job_buddy_pages' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -573,6 +574,122 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Replaces each old sentence with its new one in a post's content, only where
+ * the content still has the old one exactly once. {{home}} in either is the
+ * site's address, as in the docs files.
+ *
+ * @param WP_Post|null $post
+ * @param array[]      $pairs Old and new text.
+ * @return string What happened, for the set-up log.
+ */
+function mjb_theme_site_replace_in( $post, array $pairs ) {
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-post';
+	}
+
+	$home    = array( '{{home}}' => untrailingslashit( home_url() ) );
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+	$done    = 0;
+
+	foreach ( $pairs as $pair ) {
+		$old = strtr( $pair[0], $home );
+
+		if ( 1 === substr_count( $content, $old ) ) {
+			$content = str_replace( $old, strtr( $pair[1], $home ), $content );
+			++$done;
+		}
+	}
+
+	if ( ! $done ) {
+		return 'unchanged';
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+
+	return 'updated:' . $done;
+}
+
+/**
+ * Feature page and docs, Job Buddy: the smiling button and its greeting, the
+ * Questions tab's range, sorting and copy button, candidate demand, and the
+ * Job Buddy Questions tab in the admin console (Modern Job Board Pro
+ * 0.1.0-alpha.36 to alpha.49), as in inc/feature-content.json,
+ * inc/kb/settings-reference.html and inc/kb/admin-console.html.
+ *
+ * @return string
+ */
+function mjb_theme_site_job_buddy_pages() {
+	$out      = array();
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/job-buddy-pro' ) : null;
+
+	$out[] = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'A candidate taps the sparkles button and asks',
+				'A candidate taps the smiling orange button and asks',
+			),
+			array(
+				'They open Job Buddy from the floating sparkles button,',
+				'They open Job Buddy from the floating smiley button,',
+			),
+			array(
+				'The pulsing orange button sits where your scroll-to-top button is and moves up when that appears.',
+				'The orange button is a smiley that grins every 10 seconds, with a short greeting above it when a visitor arrives. It sits where your scroll-to-top button is and moves up when that appears.',
+			),
+			array(
+				'show the totals for the last 30 days and the words that come up most.',
+				'show the totals for the last 7, 30 or 90 days, or all time, and the words that come up most.',
+			),
+			array(
+				'so you know what to tell employers or import.',
+				'so you know what to tell employers or import. Recruiters see the words most asked for on their dashboard, never the questions.',
+			),
+			array(
+				'Browse the questions with how each was answered, filter them, download a CSV or delete them.',
+				'Browse the questions with how each was answered: search, filter and sort them, copy one to look it up elsewhere, download a CSV or delete them.',
+			),
+			array(
+				'Yes. Set its name and welcome message in Settings,',
+				'Yes. Set its name, the greeting above its button and its welcome message in Settings, with the visitor’s first name in them if you like,',
+			),
+		)
+	);
+
+	$out[] = 'settings ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'settings-reference', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'set its name, welcome message, what it should know about your board',
+				'set its name, the pop-up message above its button, its welcome message, what it should know about your board',
+			),
+			array(
+				'with Job Buddy Advanced. See ',
+				'with Job Buddy Advanced, and show recruiters what candidates look for. See ',
+			),
+		)
+	);
+
+	$out[] = 'console ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'admin-console', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td>[mjb_doc plural]</td><td>Every candidate [mjb_doc lower], with paging.</td></tr>',
+				'<tr><td>[mjb_doc plural]</td><td>Every candidate [mjb_doc lower], with paging.</td></tr><tr><td>Job Buddy Questions</td><td>The questions visitors ask Job Buddy: totals for the range you choose, the words they use most, what your board has no jobs for yet, and the questions themselves. Shown while questions are kept. See <a href="{{home}}/docs/job-buddy/">Job Buddy</a>. (Business)</td></tr>',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
 
 /**
