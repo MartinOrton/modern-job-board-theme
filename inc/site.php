@@ -357,6 +357,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_candidate_demand_v1', 'mjb_theme_site_kb_candidate_demand' );
 	mjb_theme_site_once( 'mjb_theme_kb_questions_cards_v1', 'mjb_theme_site_kb_questions_cards' );
 	mjb_theme_site_once( 'mjb_theme_kb_questions_range_v1', 'mjb_theme_site_kb_questions_range' );
+	mjb_theme_site_once( 'mjb_theme_kb_bubble_v1', 'mjb_theme_site_kb_bubble' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -571,6 +572,55 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Docs, Job Buddy: the Pop-up message setting and the smiling button (Modern
+ * Job Board Pro 0.1.0-alpha.46), as in inc/kb/job-buddy.html. Each sentence
+ * is replaced only where the live article still has the old one.
+ *
+ * @return string
+ */
+function mjb_theme_site_kb_bubble() {
+	$post = get_page_by_path( 'job-buddy', OBJECT, 'mjb_kb' );
+
+	if ( ! $post instanceof WP_Post ) {
+		return 'no-article';
+	}
+
+	$pairs = array(
+		array(
+			'<tr><td>Name</td><td>What visitors see, such as "Job Buddy" or "Ask Acme Jobs". Up to 40 characters.</td></tr><tr><td>Welcome message</td>',
+			'<tr><td>Name</td><td>What visitors see, such as "Job Buddy" or "Ask Acme Jobs". Up to 40 characters.</td></tr><tr><td>Pop-up message</td><td>The message that pops up above the floating button a few seconds after a visitor arrives. It stays until they close it or open the chat, and doesn\'t come back that visit. Leave it empty for the default: "Hi! I\'m Job Buddy. Looking for a job, or need help applying or registering? Ask me." Up to 160 characters.</td></tr><tr><td>Welcome message</td>',
+		),
+		array(
+			'The button is orange and gently pulses so visitors notice it.',
+			'The button is orange with a smiling face that grins every 10 seconds, with a ring that pulses as it grins, so visitors notice it.',
+		),
+	);
+
+	$content = str_replace( "\r\n", "\n", $post->post_content );
+	$done    = 0;
+
+	foreach ( $pairs as $pair ) {
+		if ( 1 === substr_count( $content, $pair[0] ) ) {
+			$content = str_replace( $pair[0], $pair[1], $content );
+			++$done;
+		}
+	}
+
+	if ( ! $done ) {
+		return 'unchanged';
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post->ID,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+
+	return 'updated:' . $done;
 }
 
 /**
