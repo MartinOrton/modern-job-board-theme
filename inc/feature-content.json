@@ -336,7 +336,7 @@
      ],
      [
       "The recruiter sorts it",
-      "Each application moves through your stages, from New to Hired or Rejected, and can get a star rating and private notes for the team."
+      "Each application moves through your stages, from New to Hired or Rejected, and can get a star rating and private notes for the team. Invite a candidate to an interview with a link to book a time."
      ],
      [
       "The candidate can follow it",
@@ -466,6 +466,11 @@
       "chart-no-axes-column",
       "Analytics per job",
       "Recruiters see views, applications and conversion for each listing."
+     ],
+     [
+      "calendar",
+      "Interview invitations",
+      "Invite a candidate from their application, with a message and your booking link, so they choose a time themselves."
      ]
     ]
    },

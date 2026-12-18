@@ -367,6 +367,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_kb_screening_filter_v1', 'mjb_theme_site_kb_screening_filter' );
 	mjb_theme_site_once( 'mjb_theme_pay_filter_v1', 'mjb_theme_site_pay_filter' );
 	mjb_theme_site_once( 'mjb_theme_demo_pay_v1', 'mjb_theme_site_demo_pay' );
+	mjb_theme_site_once( 'mjb_theme_interview_invites_v1', 'mjb_theme_site_interview_invites' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1800,3 +1801,60 @@ function mjb_theme_share_plugin_font() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'mjb_theme_share_plugin_font', 100 );
+
+/**
+ * Docs and feature page: Invite to Interview with a booking link (Modern Job
+ * Board 0.9.0-beta.277), as in inc/kb/recruiter-accounts.html,
+ * inc/kb/email-notifications.html and inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_interview_invites() {
+	$out   = array();
+	$out[] = 'accounts ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'recruiter-accounts', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<p>From an application, recruiters can open the candidate\'s [mjb_doc lower] and send one of the ready-made emails: <strong>Interview Invitation</strong>, <strong>Application Declined</strong> or <strong>Application Status</strong>, with a personal note. Your site\'s wording for these emails is edited under <strong>Modern Job Board → Emails</strong>. When <strong>Recruiter versions</strong> is on (<strong>Settings → Integrations → Email</strong>), recruiters can write their own versions.</p>',
+				'<p>From an application, recruiters can open the candidate\'s [mjb_doc lower]. To invite them to an interview, select <strong>Invite to Interview</strong> under the application\'s stage. Add a message and, if you use one, a booking link from Calendly, Cal.com, Google Calendar or Microsoft Bookings. The candidate gets the <strong>Interview Invitation</strong> email with your message and a <strong>Choose an interview time</strong> button, and the application then shows when they were invited. Your booking link is remembered for next time. Moving an application to another stage sends <strong>Application Status</strong> for stages that notify candidates, and with Pro the AI assistant can also send <strong>Application Declined</strong>. Your site\'s wording for these emails is edited under <strong>Modern Job Board → Emails</strong>. When <strong>Recruiter versions</strong> is on (<strong>Settings → Integrations → Email</strong>), recruiters can write their own versions.</p>',
+			),
+		)
+	);
+	$out[] = 'emails ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'email-notifications', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td><code>{note}</code></td><td>The note the recruiter added</td></tr>',
+				'<tr><td><code>{note}</code></td><td>The note the recruiter added</td></tr><tr><td><code>{booking_url}</code>, <code>{booking_button}</code></td><td>The recruiter\'s interview booking link, and a <strong>Choose an interview time</strong> button for it. In the Interview Invitation email by default; left out when the recruiter adds no link</td></tr>',
+			),
+			array(
+				'<tr><td>Interview Invitation</td><td>Candidate</td><td>A recruiter invites them to an interview</td></tr>',
+				'<tr><td>Interview Invitation</td><td>Candidate</td><td>A recruiter selects Invite to Interview on their application</td></tr>',
+			),
+		)
+	);
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null;
+	$out[]    = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'and can get a star rating and private notes for the team.</li>',
+				'and can get a star rating and private notes for the team. Invite a candidate to an interview with a link to book a time.</li>',
+			),
+			array(
+				'<li class="mjb-i-chart-no-axes-column"><strong>Analytics per job</strong> Recruiters see views, applications and conversion for each listing.</li>
+<!-- /wp:list-item -->',
+				'<li class="mjb-i-chart-no-axes-column"><strong>Analytics per job</strong> Recruiters see views, applications and conversion for each listing.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"mjb-i-calendar"} -->
+<li class="mjb-i-calendar"><strong>Interview invitations</strong> Invite a candidate from their application, with a message and your booking link, so they choose a time themselves.</li>
+<!-- /wp:list-item -->',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
+}

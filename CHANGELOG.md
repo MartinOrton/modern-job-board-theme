@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.147] - 2026-12-18
+
+### Changed
+- Docs and the Employer & Candidate Accounts feature page cover Invite to Interview with a booking link (Modern Job Board 0.9.0-beta.277): the recruiter accounts article, the {booking_url} and {booking_button} tags and when the Interview Invitation is sent, a step line and an Interview invitations card. Applied live once (`mjb_theme_interview_invites_v1`).
+
 ## [0.9.0-beta.146] - 2026-12-17
 
 ### Added
