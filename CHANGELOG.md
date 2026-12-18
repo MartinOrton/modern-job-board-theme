@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.150] - 2026-12-18
+
+### Changed
+- The Predictive Search feature page says pay searches match salaries with salaries and rates with rates (Modern Job Board 0.9.0-beta.280). Applied live once (`mjb_theme_pay_kinds_v1`).
+
 ## [0.9.0-beta.149] - 2026-12-18
 
 ### Changed

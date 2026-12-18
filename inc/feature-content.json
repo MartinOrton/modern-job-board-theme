@@ -290,7 +290,7 @@
      ],
      [
       "Which fields can candidates search by?",
-      "Keyword, location, category, job type, company and pay. Each field suggests matches as the candidate types. Pay matches jobs in that currency whose range reaches the amount, comparing monthly and yearly pay correctly; jobs that show no pay are left out."
+      "Keyword, location, category, job type, company and pay. Each field suggests matches as the candidate types. Pay matches jobs in that currency whose range reaches the amount, comparing monthly and yearly salaries correctly. Hourly, day and weekly rates are only matched with rates, not salaries, and jobs that show no pay are left out."
      ],
      [
       "Does the page reload when a filter changes?",

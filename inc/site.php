@@ -370,6 +370,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_interview_invites_v1', 'mjb_theme_site_interview_invites' );
 	mjb_theme_site_once( 'mjb_theme_hiring_report_v1', 'mjb_theme_site_hiring_report' );
 	mjb_theme_site_once( 'mjb_theme_candidate_details_v1', 'mjb_theme_site_candidate_details' );
+	mjb_theme_site_once( 'mjb_theme_pay_kinds_v1', 'mjb_theme_site_pay_kinds' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1953,4 +1954,25 @@ function mjb_theme_site_candidate_details() {
 	);
 
 	return implode( ', ', $out );
+}
+
+/**
+ * Feature page: pay searches compare salaries with salaries and rates with
+ * rates (Modern Job Board 0.9.0-beta.280), as in inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_pay_kinds() {
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/predictive-search-pretty-urls' ) : null;
+
+	return 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'comparing monthly and yearly pay correctly; jobs that show no pay are left out.',
+				'comparing monthly and yearly salaries correctly. Hourly, day and weekly rates are only matched with rates, not salaries, and jobs that show no pay are left out.',
+			),
+		)
+	);
 }
