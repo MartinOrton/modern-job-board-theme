@@ -369,6 +369,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_demo_pay_v1', 'mjb_theme_site_demo_pay' );
 	mjb_theme_site_once( 'mjb_theme_interview_invites_v1', 'mjb_theme_site_interview_invites' );
 	mjb_theme_site_once( 'mjb_theme_hiring_report_v1', 'mjb_theme_site_hiring_report' );
+	mjb_theme_site_once( 'mjb_theme_candidate_details_v1', 'mjb_theme_site_candidate_details' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1891,6 +1892,62 @@ function mjb_theme_site_hiring_report() {
 			array(
 				'Recruiters see views, applications and conversion for each listing.</li>',
 				'Recruiters see views, applications and conversion for each listing, how many applications reach each stage, how long they wait in each and the time to hire.</li>',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
+}
+
+/**
+ * Docs and feature page: candidate availability, work types, relocation and
+ * expected pay (Modern Job Board 0.9.0-beta.279), as in
+ * inc/kb/candidate-accounts.html and inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_candidate_details() {
+	$out   = array();
+	$out[] = 'docs ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'candidate-accounts', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td>Profile</td><td>Edit their details and headline, and choose whether recruiters can find them in the talent pool</td></tr>',
+				'<tr><td>Profile</td><td>Edit their details and headline, when they can start, the work types they want and their expected pay, and choose whether recruiters can find them in the talent pool</td></tr>',
+			),
+			array(
+				'<!-- /wp:table -->
+
+<!-- wp:heading {"anchor":"applying-for-a-job"} -->',
+				'<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Under <strong>Availability and pay</strong> on the Profile tab, candidates can add when they can start (available now, a notice period or a date), the work types they want (On-site, Hybrid, Remote), whether they are open to relocating, and their expected pay. Recruiters see these under the candidate\'s name on their applications and on their talent pool profile. Expected pay stays private unless the candidate turns on <strong>Show my expected pay to recruiters</strong>. All of it is included when you export a candidate\'s data and removed when you erase it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"applying-for-a-job"} -->',
+			),
+		)
+	);
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null;
+	$out[]    = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'<td>Personal details and an optional photo</td>',
+				'<td>Personal details, an optional photo, availability, work types and expected pay (private unless shared)</td>',
+			),
+			array(
+				'so they choose a time themselves.</li>
+<!-- /wp:list-item -->',
+				'so they choose a time themselves.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"mjb-i-calendar-clock"} -->
+<li class="mjb-i-calendar-clock"><strong>Availability and pay</strong> Candidates add when they can start, the work types they want and whether they would relocate. Expected pay stays private unless they choose to show it.</li>
+<!-- /wp:list-item -->',
 			),
 		)
 	);

@@ -360,7 +360,7 @@
      ],
      [
       "Profile and company",
-      "Personal details and an optional photo",
+      "Personal details, an optional photo, availability, work types and expected pay (private unless shared)",
       "Company name, tagline, description, website, social links and logo"
      ],
      [
@@ -471,6 +471,11 @@
       "calendar",
       "Interview invitations",
       "Invite a candidate from their application, with a message and your booking link, so they choose a time themselves."
+     ],
+     [
+      "calendar-clock",
+      "Availability and pay",
+      "Candidates add when they can start, the work types they want and whether they would relocate. Expected pay stays private unless they choose to show it."
      ]
     ]
    },

@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.149] - 2026-12-18
+
+### Changed
+- Docs and the Employer & Candidate Accounts feature page cover candidate availability, work types, relocation and expected pay (Modern Job Board 0.9.0-beta.279): the candidate accounts article, the dashboard table and an Availability and pay card. Applied live once (`mjb_theme_candidate_details_v1`).
+
 ## [0.9.0-beta.148] - 2026-12-18
 
 ### Changed
