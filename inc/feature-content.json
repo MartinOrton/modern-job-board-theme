@@ -356,7 +356,7 @@
      [
       "Overview",
       "Profile strength, saved jobs, applications and recruiter visibility",
-      "Company profile, active jobs, applications, job views, conversion and credits"
+      "Company profile, active jobs, applications, job views, conversion, credits, the hiring funnel and time in each stage"
      ],
      [
       "Profile and company",
@@ -465,7 +465,7 @@
      [
       "chart-no-axes-column",
       "Analytics per job",
-      "Recruiters see views, applications and conversion for each listing."
+      "Recruiters see views, applications and conversion for each listing, how many applications reach each stage, how long they wait in each and the time to hire."
      ],
      [
       "calendar",

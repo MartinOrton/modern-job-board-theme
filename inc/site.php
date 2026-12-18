@@ -368,6 +368,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_pay_filter_v1', 'mjb_theme_site_pay_filter' );
 	mjb_theme_site_once( 'mjb_theme_demo_pay_v1', 'mjb_theme_site_demo_pay' );
 	mjb_theme_site_once( 'mjb_theme_interview_invites_v1', 'mjb_theme_site_interview_invites' );
+	mjb_theme_site_once( 'mjb_theme_hiring_report_v1', 'mjb_theme_site_hiring_report' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1852,6 +1853,44 @@ function mjb_theme_site_interview_invites() {
 <!-- wp:list-item {"className":"mjb-i-calendar"} -->
 <li class="mjb-i-calendar"><strong>Interview invitations</strong> Invite a candidate from their application, with a message and your booking link, so they choose a time themselves.</li>
 <!-- /wp:list-item -->',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
+}
+
+/**
+ * Docs and feature page: the hiring funnel and time in stage on the
+ * recruiter Overview (Modern Job Board 0.9.0-beta.278), as in
+ * inc/kb/recruiter-accounts.html and inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_hiring_report() {
+	$out   = array();
+	$out[] = 'accounts ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'recruiter-accounts', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<td>See their jobs, new applications and listing views at a glance</td>',
+				'<td>See their jobs, new applications and listing views at a glance, with the hiring funnel and how long applications spend in each stage</td>',
+			),
+		)
+	);
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null;
+	$out[]    = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'<td>Company profile, active jobs, applications, job views, conversion and credits</td>',
+				'<td>Company profile, active jobs, applications, job views, conversion, credits, the hiring funnel and time in each stage</td>',
+			),
+			array(
+				'Recruiters see views, applications and conversion for each listing.</li>',
+				'Recruiters see views, applications and conversion for each listing, how many applications reach each stage, how long they wait in each and the time to hire.</li>',
 			),
 		)
 	);

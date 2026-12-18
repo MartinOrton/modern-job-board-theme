@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.148] - 2026-12-18
+
+### Changed
+- Docs and the Employer & Candidate Accounts feature page mention the hiring funnel and time in stage on the recruiter Overview (Modern Job Board 0.9.0-beta.278). Applied live once (`mjb_theme_hiring_report_v1`).
+
 ## [0.9.0-beta.147] - 2026-12-18
 
 ### Changed
