@@ -429,7 +429,7 @@
     "t": "text",
     "h": "Can several recruiters share one company account?",
     "p": [
-     "Yes, on the Business plan. A recruiter invites colleagues by email from the Team tab of their dashboard. Teammates post and edit every company job, work through all its applications and use its listing credits, and the Jobs tab shows who posted each job.",
+     "Yes, on the Business plan. A recruiter invites colleagues by email from the Team tab of their dashboard. Teammates post and edit every company job, work through all its applications and use its listing credits, and the Jobs tab shows who posted each job. In an application's private notes they can @mention each other, and the person mentioned gets an email.",
      "Only the account owner edits the company profile, buys packages and manages the team. New-application emails go to whoever posted the job. You set how many teammates each recruiter can have, 5 by default."
     ]
    },

@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.151] - 2026-12-18
+
+### Changed
+- Docs and the Employer & Candidate Accounts feature page cover @mentions in private notes (Modern Job Board 0.9.0-beta.281, Pro 0.1.0-alpha.52): the stages and notes article, recruiter teams, and the Mentioned in a note email. Applied live once (`mjb_theme_note_mentions_v1`).
+
 ## [0.9.0-beta.150] - 2026-12-18
 
 ### Changed

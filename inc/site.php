@@ -371,6 +371,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_hiring_report_v1', 'mjb_theme_site_hiring_report' );
 	mjb_theme_site_once( 'mjb_theme_candidate_details_v1', 'mjb_theme_site_candidate_details' );
 	mjb_theme_site_once( 'mjb_theme_pay_kinds_v1', 'mjb_theme_site_pay_kinds' );
+	mjb_theme_site_once( 'mjb_theme_note_mentions_v1', 'mjb_theme_site_note_mentions' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1975,4 +1976,60 @@ function mjb_theme_site_pay_kinds() {
 			),
 		)
 	);
+}
+
+/**
+ * Docs and feature page: @mentions in private notes (Modern Job Board
+ * 0.9.0-beta.281, Pro 0.1.0-alpha.52), as in inc/kb/*.html and
+ * inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_note_mentions() {
+	$out   = array();
+	$out[] = 'notes ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'application-stages-and-ratings', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'on Business, teammates on the company account see and add them too.',
+				'on Business, teammates on the company account see and add them too, and can @mention each other: type @ in the note box and choose a teammate, and they get a <strong>Mentioned in a note</strong> email.',
+			),
+		)
+	);
+	$out[] = 'teams ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'recruiter-teams', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<td>Every application to the company\'s jobs: stages, ratings, messages and [mjb_doc plural lower]</td>',
+				'<td>Every application to the company\'s jobs: stages, ratings, private notes with @mentions, messages and [mjb_doc plural lower]</td>',
+			),
+			array(
+				'with the <code>{inviter_name}</code> and <code>{team_name}</code> placeholders.</p>',
+				'with the <code>{inviter_name}</code> and <code>{team_name}</code> placeholders, and so can the <strong>Mentioned in a note</strong> email. Teams fill the <code>mjb_note_mentionable_users</code> filter, and the <code>mjb_application_note_mentions</code> action runs when a note mentions someone.</p>',
+			),
+		)
+	);
+	$out[] = 'emails ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'email-notifications', OBJECT, 'mjb_kb' ),
+		array(
+			array(
+				'<tr><td>Outreach Draft</td><td>-</td><td>A draft for recruiters to copy into their own email. It is never sent by the board.</td></tr></tbody>',
+				'<tr><td>Outreach Draft</td><td>-</td><td>A draft for recruiters to copy into their own email. It is never sent by the board.</td></tr><tr><td>Mentioned in a note</td><td>A recruiter on a team (Business)</td><td>A teammate @mentions them in an application\'s private notes</td></tr></tbody>',
+			),
+		)
+	);
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null;
+	$out[]    = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'and the Jobs tab shows who posted each job.',
+				'and the Jobs tab shows who posted each job. In an application\'s private notes they can @mention each other, and the person mentioned gets an email.',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
