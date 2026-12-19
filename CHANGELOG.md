@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.154] - 2026-12-19
+
+### Fixed
+- **Home page icons.** The one-time steps in beta.152 and beta.153 saved the home page on a visitor's request with WordPress HTML filtering on, which removed its inline SVG icons (the hero and every feature card), and beta.153 put the two new cards after the features grid instead of in it. `mjb_theme_home_restore_v1` takes the newest revision that still has the icons, adds the beta.152 wording, puts Pay Transparency after Predictive Search and Hiring Pipeline after Employer & Candidate Accounts in the grid, and saves the page as built. Nothing changes if no such revision exists.
+- Set-up steps now save content without HTML filtering (`mjb_theme_site_save_content()`), as the page set-up already did. The docs and feature pages they changed hold no markup the filter removes.
+
 ## [0.9.0-beta.153] - 2026-12-19
 
 ### Added

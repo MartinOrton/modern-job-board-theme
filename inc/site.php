@@ -374,6 +374,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_note_mentions_v1', 'mjb_theme_site_note_mentions' );
 	mjb_theme_site_once( 'mjb_theme_home_new_features_v1', 'mjb_theme_site_home_new_features' );
 	mjb_theme_site_once( 'mjb_theme_new_feature_pages_v1', 'mjb_theme_site_new_feature_pages' );
+	mjb_theme_site_once( 'mjb_theme_home_restore_v1', 'mjb_theme_site_home_restore' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1046,6 +1047,25 @@ add_action( \'mjb_admin_tab_my-report\', function ( $page ) {
 }
 
 /**
+ * Save a post's content from a set-up step.
+ *
+ * @param int    $post_id Post ID.
+ * @param string $content Content.
+ */
+function mjb_theme_site_save_content( $post_id, $content ) {
+	// Trusted theme content: save it as built. These steps can run on a
+	// visitor's request, where HTML filtering would strip inline SVG icons.
+	kses_remove_filters();
+	wp_update_post(
+		array(
+			'ID'           => (int) $post_id,
+			'post_content' => wp_slash( $content ),
+		)
+	);
+	kses_init();
+}
+
+/**
  * Replaces each old sentence with its new one in a post's content, only where
  * the content still has the old one exactly once. {{home}} in either is the
  * site's address, as in the docs files.
@@ -1076,12 +1096,7 @@ function mjb_theme_site_replace_in( $post, array $pairs ) {
 		return 'unchanged';
 	}
 
-	wp_update_post(
-		array(
-			'ID'           => $post->ID,
-			'post_content' => wp_slash( $content ),
-		)
-	);
+	mjb_theme_site_save_content( $post->ID, $content );
 
 	return 'updated:' . $done;
 }
@@ -2037,6 +2052,55 @@ function mjb_theme_site_note_mentions() {
 }
 
 /**
+ * The home page wording for this month's features (see below).
+ *
+ * @return array[]
+ */
+function mjb_theme_site_home_feature_pairs() {
+	return array(
+		// Hero.
+		array(
+			'predictive search, recruiter and candidate dashboards, job alerts, maps, and private',
+			'predictive search with a pay filter, recruiter and candidate dashboards, interview invitations, job alerts, maps, and private',
+		),
+		// Feature cards.
+		array(
+			'schedule go-live, republish, and optional Pro custom fields.',
+			'schedule go-live, republish, duplicate a job, an expiry reminder email, and optional Pro custom fields.',
+		),
+		array(
+			'Typeahead AJAX search for title, company, and location, plus filter chips.',
+			'Typeahead AJAX search for title, company, location, and pay, plus filter chips.',
+		),
+		array(
+			'then manage profile, saved jobs, applications, and email preferences. Recruiters move applications through stages you can rename and add to, rate them with stars, keep a company profile, and can add screening questions to any job.',
+			'then manage profile, availability and expected pay, saved jobs, applications with a progress timeline, and email preferences. Recruiters move applications through stages you can rename and add to, rate them with stars, keep private notes, invite candidates to interview with a booking link, see a hiring funnel and time in each stage, keep a company profile, and can add screening questions to any job.',
+		),
+		array(
+			'shows the matching jobs and links the right pages.',
+			'shows the matching jobs and links the right pages. A smiling pop-up greets visitors, by name when they are signed in.',
+		),
+		// Plans.
+		array(
+			'> Predictive search</li>',
+			'> Predictive search with pay filter</li>',
+		),
+		array(
+			'> Dashboards</li>',
+			'> Dashboards, notes and interview invitations</li>',
+		),
+		array(
+			'> Data analytics</li>',
+			'> Data analytics and hiring funnel</li>',
+		),
+		array(
+			'> Recruiter teams</li>',
+			'> Recruiter teams with @mentions</li>',
+		),
+	);
+}
+
+/**
  * Home page: this month's features (Modern Job Board 0.9.0-beta.270 to
  * beta.281, Pro 0.1.0-alpha.46 to alpha.52) in the hero, the feature cards
  * and the plan lists. Only adds words; text that has since been edited in the
@@ -2047,50 +2111,7 @@ function mjb_theme_site_note_mentions() {
 function mjb_theme_site_home_new_features() {
 	$front_id = (int) get_option( 'page_on_front' );
 
-	return 'home ' . mjb_theme_site_replace_in(
-		$front_id ? get_post( $front_id ) : null,
-		array(
-			// Hero.
-			array(
-				'predictive search, recruiter and candidate dashboards, job alerts, maps, and private',
-				'predictive search with a pay filter, recruiter and candidate dashboards, interview invitations, job alerts, maps, and private',
-			),
-			// Feature cards.
-			array(
-				'schedule go-live, republish, and optional Pro custom fields.',
-				'schedule go-live, republish, duplicate a job, an expiry reminder email, and optional Pro custom fields.',
-			),
-			array(
-				'Typeahead AJAX search for title, company, and location, plus filter chips.',
-				'Typeahead AJAX search for title, company, location, and pay, plus filter chips.',
-			),
-			array(
-				'then manage profile, saved jobs, applications, and email preferences. Recruiters move applications through stages you can rename and add to, rate them with stars, keep a company profile, and can add screening questions to any job.',
-				'then manage profile, availability and expected pay, saved jobs, applications with a progress timeline, and email preferences. Recruiters move applications through stages you can rename and add to, rate them with stars, keep private notes, invite candidates to interview with a booking link, see a hiring funnel and time in each stage, keep a company profile, and can add screening questions to any job.',
-			),
-			array(
-				'shows the matching jobs and links the right pages.',
-				'shows the matching jobs and links the right pages. A smiling pop-up greets visitors, by name when they are signed in.',
-			),
-			// Plans.
-			array(
-				'> Predictive search</li>',
-				'> Predictive search with pay filter</li>',
-			),
-			array(
-				'> Dashboards</li>',
-				'> Dashboards, notes and interview invitations</li>',
-			),
-			array(
-				'> Data analytics</li>',
-				'> Data analytics and hiring funnel</li>',
-			),
-			array(
-				'> Recruiter teams</li>',
-				'> Recruiter teams with @mentions</li>',
-			),
-		)
-	);
+	return 'home ' . mjb_theme_site_replace_in( $front_id ? get_post( $front_id ) : null, mjb_theme_site_home_feature_pairs() );
 }
 
 /**
@@ -2159,12 +2180,7 @@ function mjb_theme_site_new_feature_pages() {
 		}
 
 		if ( $added ) {
-			wp_update_post(
-				array(
-					'ID'           => $front->ID,
-					'post_content' => wp_slash( $content ),
-				)
-			);
+			mjb_theme_site_save_content( $front->ID, $content );
 		}
 
 		$out[] = 'home cards:' . $added;
@@ -2186,4 +2202,94 @@ function mjb_theme_site_new_feature_pages() {
 	);
 
 	return implode( ', ', $out );
+}
+
+/**
+ * Home page repair (0.9.0-beta.154). The two steps above saved the home page
+ * on a visitor's request with HTML filtering on, which stripped its inline SVG
+ * icons, and the new cards went after the features grid instead of in it.
+ * This takes the newest revision that still has the icons, adds this month's
+ * wording, puts the Hiring Pipeline and Pay Transparency cards in the grid,
+ * and saves it as built. Nothing changes when no such revision is found.
+ *
+ * @return string
+ */
+function mjb_theme_site_home_restore() {
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+	$marker   = 'class="feature-icon"><svg';
+
+	if ( ! $front instanceof WP_Post ) {
+		return 'no-home';
+	}
+
+	if ( false !== strpos( $front->post_content, $marker ) ) {
+		return 'intact';
+	}
+
+	$base = null;
+
+	foreach ( wp_get_post_revisions( $front_id, array( 'orderby' => 'date ID', 'order' => 'DESC' ) ) as $revision ) {
+		if ( false !== strpos( $revision->post_content, $marker ) ) {
+			$base = $revision;
+			break;
+		}
+	}
+
+	if ( ! $base ) {
+		return 'no-intact-revision';
+	}
+
+	$content = str_replace( "\r\n", "\n", $base->post_content );
+	$done    = 0;
+
+	foreach ( mjb_theme_site_home_feature_pairs() as $pair ) {
+		if ( 1 === substr_count( $content, $pair[0] ) ) {
+			$content = str_replace( $pair[0], $pair[1], $content );
+			++$done;
+		}
+	}
+
+	$cards = array(
+		array(
+			'after' => '#<h3[^>]*>\\s*Predictive Search (?:&amp;|&\\#038;|&) Pretty URLs\\s*</h3>#',
+			'slug'  => 'pay-transparency',
+			'title' => __( 'Pay Transparency', 'modern-job-board-theme' ),
+			'text'  => __( 'Pay on every job card, and an Any Pay filter that compares salaries with salaries and day rates with rates. Candidates add when they can start and the pay they expect, kept private unless they choose to share it.', 'modern-job-board-theme' ),
+			'icon'  => '<rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" />',
+		),
+		array(
+			'after' => '#<h3[^>]*>\\s*Employer (?:&amp;|&\\#038;|&) Candidate Accounts\\s*</h3>#',
+			'slug'  => 'hiring-pipeline',
+			'title' => __( 'Hiring Pipeline', 'modern-job-board-theme' ),
+			'text'  => __( 'Move applications through your own stages, rate them, filter by screening answers and keep private notes, with @mentions for teams. Invite candidates to interview with your booking link, show them their progress, and see a hiring funnel with the time in each stage.', 'modern-job-board-theme' ),
+			'icon'  => '<path d="M6 5v11" /><path d="M12 5v6" /><path d="M18 5v14" />',
+		),
+	);
+	$added = 0;
+
+	foreach ( $cards as $card ) {
+		if ( false !== strpos( $content, '/features/' . $card['slug'] . '/' ) ) {
+			continue;
+		}
+
+		$heading = preg_match( $card['after'], $content, $found, PREG_OFFSET_CAPTURE ) ? $found[0][1] : false;
+		$next    = false !== $heading ? strpos( $content, '<div class="feature-card', $heading ) : false;
+
+		if ( false === $next ) {
+			continue;
+		}
+
+		$html    = '<div class="feature-card reveal"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $card['icon'] . '</svg></div>'
+			. "\n                        <h3>" . esc_html( $card['title'] ) . '</h3>'
+			. "\n                        <p>" . esc_html( $card['text'] ) . '</p>'
+			/* translators: %s: feature name */
+			. '<a aria-label="' . esc_attr( sprintf( __( 'Learn more about %s', 'modern-job-board-theme' ), $card['title'] ) ) . '" class="btn btn-outline btn-sm feature-link" href="' . esc_url( home_url( '/features/' . $card['slug'] . '/' ) ) . '">' . esc_html__( 'Learn More', 'modern-job-board-theme' ) . "</a></div>\n";
+		$content = substr( $content, 0, $next ) . $html . substr( $content, $next );
+		++$added;
+	}
+
+	mjb_theme_site_save_content( $front_id, $content );
+
+	return 'restored from revision ' . $base->ID . ' (' . $base->post_modified_gmt . ' UTC), wording:' . $done . ', cards:' . $added;
 }
