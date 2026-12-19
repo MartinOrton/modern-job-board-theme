@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.160] - 2026-12-19
+
+### Fixed
+- With the full-height page layout (beta.159), a content block centred with `margin: 0 auto` could shrink to its content on a short page. The page's content blocks (main, sections, containers) keep their full width, up to their own maximum, with zero specificity so any width set elsewhere still wins.
+
 ## [0.9.0-beta.159] - 2026-12-19
 
 ### Fixed

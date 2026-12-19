@@ -37,6 +37,14 @@ body:not(.wp-admin):not(.block-editor-iframe__body) > footer {
     flex-grow: 1;
 }
 
+/* In a column of flex items, a block centred with margin: 0 auto shrinks to its
+   content; the page's content blocks keep their full width (up to their own
+   max-width), as before. Zero specificity, so any width set elsewhere wins. */
+:where(body:not(.wp-admin):not(.block-editor-iframe__body)) > :where(main, section, article, .site-main, .container, .mjb-container),
+:where(body:not(.wp-admin):not(.block-editor-iframe__body)) > .mjb-app > :where(main, section, article, .site-main, .container, .mjb-container) {
+    width: 100%;
+}
+
 /* ===== Footer (columns from the Footer menu) ===== */
 /* The hero's aurora, flipped vertically: it rises from the bottom, with the
    accent orange at the bottom right, and fades into the page at the top. */
