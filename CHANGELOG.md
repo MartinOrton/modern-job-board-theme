@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.158] - 2026-12-19
+
+### Changed
+- The loading bar at the top of the page is solid orange (the accent colour) with an orange glow, instead of a teal-to-orange gradient, so it stands out more.
+
 ## [0.9.0-beta.157] - 2026-12-19
 
 ### Fixed
