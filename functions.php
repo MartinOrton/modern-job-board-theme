@@ -5,7 +5,7 @@
  * @package ModernJobBoardTheme
  */
 
-define( 'MJB_THEME_VERSION', '0.9.0-beta.154' );
+define( 'MJB_THEME_VERSION', '0.9.0-beta.155' );
 
 if ( ! function_exists( 'mjb_theme_setup' ) ) {
 	/**
@@ -109,6 +109,15 @@ function mjb_theme_scripts() {
 	wp_enqueue_script(
 		'mjb-main-script',
 		get_template_directory_uri() . '/js/script.js',
+		array(),
+		MJB_THEME_VERSION,
+		true
+	);
+
+	// Category filter above a full grid of feature cards; enqueued by the grid that uses it.
+	wp_register_script(
+		'mjb-feature-filter',
+		get_template_directory_uri() . '/js/feature-filter.js',
 		array(),
 		MJB_THEME_VERSION,
 		true

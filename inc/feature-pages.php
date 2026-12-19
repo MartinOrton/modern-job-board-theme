@@ -152,6 +152,8 @@ function mjb_theme_scan_feature_cards( $html ) {
 			'slug'        => $slug,
 			'icon'        => preg_match( '/<svg\b.*?<\/svg>/is', $inner, $svg ) ? $svg[0] : '',
 			'close'       => $close,
+			'start'       => $start,
+			'open'        => $open[0][0],
 			'has_link'    => false !== strpos( $inner, 'feature-link' ),
 		);
 	}
@@ -272,12 +274,14 @@ function mjb_theme_get_features_page() {
  */
 function mjb_theme_feature_tiles( $cards, $heading = 'h2' ) {
 	$arrow = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
-	$html  = '<div class="mjb-feature-grid">';
+	// The full list (the Features page) gets the category filter; a "More features" row does not.
+	$html = ( count( $cards ) > 6 ? mjb_theme_feature_filter( $cards ) : '' ) . '<div class="mjb-feature-grid">';
 
 	foreach ( $cards as $card ) {
 		$url   = home_url( '/features/' . $card['slug'] . '/' );
+		$meta  = mjb_theme_feature_meta( $card['slug'], $card['title'] );
 		$html .= sprintf(
-			'<article class="mjb-feature-tile"><span class="mjb-feature-tile__icon" aria-hidden="true">%1$s</span><%2$s class="mjb-feature-tile__title"><a href="%3$s">%4$s</a></%2$s>%5$s<a class="btn btn-outline btn-sm mjb-feature-tile__link" href="%3$s" aria-label="%6$s">%7$s%8$s</a></article>',
+			'<article class="mjb-feature-tile mjb-fcard%9$s" data-mjb-cats="%10$s">%11$s<span class="mjb-feature-tile__icon" aria-hidden="true">%1$s</span><%2$s class="mjb-feature-tile__title"><a href="%3$s">%4$s</a></%2$s>%5$s<a class="btn btn-outline btn-sm mjb-feature-tile__link" href="%3$s" aria-label="%6$s">%7$s%8$s</a></article>',
 			mjb_theme_feature_icon( isset( $card['icon'] ) ? $card['icon'] : '' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Checked inline SVG.
 			'h3' === $heading ? 'h3' : 'h2',
 			esc_url( $url ),
@@ -286,7 +290,10 @@ function mjb_theme_feature_tiles( $cards, $heading = 'h2' ) {
 			/* translators: %s: feature name */
 			esc_attr( sprintf( __( 'Learn more about %s', 'modern-job-board-theme' ), $card['title'] ) ),
 			esc_html__( 'Learn More', 'modern-job-board-theme' ),
-			$arrow
+			$arrow,
+			esc_attr( ( $meta['tier'] ? ' mjb-fcard--' . $meta['tier'] : '' ) . ( $meta['new'] ? ' mjb-fcard--new' : '' ) ),
+			esc_attr( implode( ' ', $meta['cats'] ) ),
+			mjb_theme_feature_badges( $meta ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built escaped.
 		);
 	}
 
@@ -410,6 +417,221 @@ function mjb_theme_upgrade_features_page() {
 add_action( 'init', 'mjb_theme_upgrade_features_page', 99 );
 
 /**
+ * Feature categories for the filter above the full grid, in display order.
+ *
+ * @return string[] key => label.
+ */
+function mjb_theme_feature_categories() {
+	return array(
+		'seekers'      => __( 'Job Seekers', 'modern-job-board-theme' ),
+		'employers'    => __( 'Employers & Recruiters', 'modern-job-board-theme' ),
+		'monetization' => __( 'Monetization & AI', 'modern-job-board-theme' ),
+		'developers'   => __( 'Developers & Admin', 'modern-job-board-theme' ),
+	);
+}
+
+/**
+ * A feature's categories, card tag, plan and whether it is new.
+ *
+ * Plans come from the title ("... (Pro)", "... (Business)"); features the
+ * theme does not know get categories from words in their slug.
+ *
+ * @param string $slug  Feature slug.
+ * @param string $title Feature title.
+ * @return array{cats: string[], tag: string, tier: string, new: bool}
+ */
+function mjb_theme_feature_meta( $slug, $title = '' ) {
+	$known = array(
+		'frontend-job-submission'          => array( array( 'employers' ), __( 'Core', 'modern-job-board-theme' ) ),
+		'predictive-search-pretty-urls'    => array( array( 'seekers' ), __( 'Search', 'modern-job-board-theme' ) ),
+		'pay-transparency'                 => array( array( 'seekers', 'employers' ), __( 'Pay', 'modern-job-board-theme' ) ),
+		'employer-candidate-accounts'      => array( array( 'seekers', 'employers' ), __( 'Accounts', 'modern-job-board-theme' ) ),
+		'hiring-pipeline'                  => array( array( 'employers' ), __( 'Hiring', 'modern-job-board-theme' ) ),
+		'private-resumes-cvs'              => array( array( 'employers', 'developers' ), __( 'Privacy', 'modern-job-board-theme' ) ),
+		'woocommerce-monetization-pro'     => array( array( 'monetization' ), __( 'Payments', 'modern-job-board-theme' ) ),
+		'gutenberg-blocks'                 => array( array( 'developers' ), __( 'WordPress', 'modern-job-board-theme' ) ),
+		'seo-ready'                        => array( array( 'developers' ), __( 'SEO', 'modern-job-board-theme' ) ),
+		'custom-fields-imports-pro'        => array( array( 'developers' ), __( 'Data', 'modern-job-board-theme' ) ),
+		'rest-api-feeds-webhooks-business' => array( array( 'developers' ), __( 'API', 'modern-job-board-theme' ) ),
+		'job-alerts-saved-jobs-talent'     => array( array( 'seekers', 'employers' ), __( 'Alerts', 'modern-job-board-theme' ) ),
+		'jobs-map-promotions'              => array( array( 'seekers', 'monetization' ), __( 'Discovery', 'modern-job-board-theme' ) ),
+		'admin-dashboard-jobs-console'     => array( array( 'developers' ), __( 'Admin', 'modern-job-board-theme' ) ),
+		'company-pages-careers-mode'       => array( array( 'employers' ), __( 'Employer brand', 'modern-job-board-theme' ) ),
+		'recruiter-mcp-business'           => array( array( 'employers', 'monetization' ), __( 'AI', 'modern-job-board-theme' ) ),
+		'ai-tools-pro'                     => array( array( 'employers', 'monetization' ), __( 'AI', 'modern-job-board-theme' ) ),
+		'job-buddy-pro'                    => array( array( 'seekers', 'monetization' ), __( 'AI', 'modern-job-board-theme' ) ),
+	);
+
+	if ( isset( $known[ $slug ] ) ) {
+		list( $cats, $tag ) = $known[ $slug ];
+	} else {
+		$cats = array();
+		$map  = array(
+			'seekers'      => '/candidate|seeker|alert|search|apply/',
+			'employers'    => '/employer|recruit|company|hiring|applic/',
+			'monetization' => '/pay|price|monet|woo|ai|credit/',
+			'developers'   => '/api|admin|block|import|field|seo|webhook|feed/',
+		);
+
+		foreach ( $map as $cat => $pattern ) {
+			if ( preg_match( $pattern, $slug ) ) {
+				$cats[] = $cat;
+			}
+		}
+
+		$cats = $cats ? $cats : array( 'employers' );
+		$tag  = __( 'Feature', 'modern-job-board-theme' );
+	}
+
+	$tier = '';
+
+	if ( preg_match( '/\(\s*business\s*\)\s*$/i', $title ) || preg_match( '/-business$/', $slug ) ) {
+		$tier = 'business';
+	} elseif ( preg_match( '/\(\s*pro\s*\)\s*$/i', $title ) || preg_match( '/-pro$/', $slug ) ) {
+		$tier = 'pro';
+	}
+
+	/**
+	 * Feature slugs that get a "New" badge on their cards.
+	 *
+	 * @param string[] $slugs
+	 */
+	$new = (array) apply_filters( 'mjb_theme_new_features', array( 'hiring-pipeline', 'pay-transparency' ) );
+
+	return array(
+		'cats' => $cats,
+		'tag'  => $tag,
+		'tier' => $tier,
+		'new'  => in_array( $slug, $new, true ),
+	);
+}
+
+/**
+ * The badges at the top of a feature card: New, then the plan (Pro or
+ * Business) or else the feature's tag.
+ *
+ * @param array $meta From mjb_theme_feature_meta().
+ * @return string
+ */
+function mjb_theme_feature_badges( $meta ) {
+	$html = '';
+
+	if ( $meta['new'] ) {
+		$html .= '<span class="mjb-fbadge mjb-fbadge--new"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>' . esc_html__( 'New', 'modern-job-board-theme' ) . '</span>';
+	}
+
+	if ( 'business' === $meta['tier'] ) {
+		$html .= '<span class="mjb-fbadge mjb-fbadge--business">' . esc_html__( 'Business', 'modern-job-board-theme' ) . '</span>';
+	} elseif ( 'pro' === $meta['tier'] ) {
+		$html .= '<span class="mjb-fbadge mjb-fbadge--pro">' . esc_html__( 'Pro', 'modern-job-board-theme' ) . '</span>';
+	} else {
+		$html .= '<span class="mjb-fbadge">' . esc_html( $meta['tag'] ) . '</span>';
+	}
+
+	return '<span class="mjb-fbadges">' . $html . '</span>';
+}
+
+/**
+ * A home page card's opening tag with its plan class and categories.
+ *
+ * @param string $open Opening <div> tag.
+ * @param array  $meta From mjb_theme_feature_meta().
+ * @return string
+ */
+function mjb_theme_feature_card_open( $open, $meta ) {
+	$classes = ' mjb-fcard' . ( $meta['tier'] ? ' mjb-fcard--' . $meta['tier'] : '' ) . ( $meta['new'] ? ' mjb-fcard--new' : '' );
+	$open    = preg_replace( '/\bclass\s*=\s*(["\'])(.*?)\1/', 'class=$1$2' . $classes . '$1', $open, 1 );
+
+	return preg_replace( '/>$/', ' data-mjb-cats="' . esc_attr( implode( ' ', $meta['cats'] ) ) . '">', $open, 1 );
+}
+
+/**
+ * Category filter for a full grid of feature cards.
+ *
+ * @param array[] $cards Cards with slug and title.
+ * @return string
+ */
+function mjb_theme_feature_filter( $cards ) {
+	$counts = array();
+
+	foreach ( $cards as $card ) {
+		foreach ( mjb_theme_feature_meta( $card['slug'], $card['title'] )['cats'] as $cat ) {
+			$counts[ $cat ] = isset( $counts[ $cat ] ) ? $counts[ $cat ] + 1 : 1;
+		}
+	}
+
+	wp_enqueue_script( 'mjb-feature-filter' );
+
+	$html = '<div class="mjb-ffilter" role="toolbar" aria-label="' . esc_attr__( 'Filter features', 'modern-job-board-theme' ) . '">'
+		. '<button type="button" class="mjb-ffilter__btn is-active" aria-pressed="true" data-mjb-filter="all">' . esc_html__( 'All Features', 'modern-job-board-theme' ) . '<span class="mjb-ffilter__count">' . count( $cards ) . '</span></button>';
+
+	foreach ( mjb_theme_feature_categories() as $cat => $label ) {
+		if ( empty( $counts[ $cat ] ) ) {
+			continue;
+		}
+
+		$html .= '<button type="button" class="mjb-ffilter__btn" aria-pressed="false" data-mjb-filter="' . esc_attr( $cat ) . '">' . esc_html( $label ) . '<span class="mjb-ffilter__count">' . (int) $counts[ $cat ] . '</span></button>';
+	}
+
+	return $html . '</div><p class="screen-reader-text" role="status" data-mjb-filter-status></p>';
+}
+
+/**
+ * Where the <div> that opens at an offset closes (the offset of its "</div>").
+ *
+ * @param string $html  HTML.
+ * @param int    $start Offset of the opening tag.
+ * @return int|false
+ */
+function mjb_theme_div_end( $html, $start ) {
+	$offset = strpos( $html, '>', $start );
+	$depth  = 1;
+
+	while ( false !== $offset && preg_match( '/<div\b|<\/div\s*>/i', $html, $tag, PREG_OFFSET_CAPTURE, $offset ) ) {
+		$depth += '/' === $tag[0][0][1] ? -1 : 1;
+
+		if ( 0 === $depth ) {
+			return $tag[0][1];
+		}
+
+		$offset = $tag[0][1] + strlen( $tag[0][0] );
+	}
+
+	return false;
+}
+
+/**
+ * Home page: the category filter above the features grid and the plan band
+ * under it.
+ *
+ * @param string  $content Rendered home page content.
+ * @param array[] $cards   Its feature cards.
+ * @return string
+ */
+function mjb_theme_feature_grid_extras( $content, $cards ) {
+	if ( ! preg_match( '/<div\b[^>]*\bclass\s*=\s*"[^"]*\bfeatures-grid\b[^"]*"[^>]*>/i', $content, $grid, PREG_OFFSET_CAPTURE ) ) {
+		return $content;
+	}
+
+	$start = $grid[0][1];
+	$end   = mjb_theme_div_end( $content, $start );
+
+	if ( false === $end ) {
+		return $content;
+	}
+
+	$band = '<div class="mjb-fband"><span class="mjb-fband__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>'
+		. '<div class="mjb-fband__text"><strong>' . esc_html__( 'Every feature is in the free plugin unless it says Pro or Business.', 'modern-job-board-theme' ) . '</strong>'
+		. '<span>' . esc_html__( 'Start free on your own WordPress site, and add Pro or Business when you need them.', 'modern-job-board-theme' ) . '</span></div>'
+		. '<a class="btn btn-primary mjb-fband__btn" href="#pricing">' . esc_html__( 'Compare Plans', 'modern-job-board-theme' ) . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>';
+
+	$close   = strpos( $content, '>', $end ) + 1;
+	$content = substr_replace( $content, $band, $close, 0 );
+
+	return substr_replace( $content, mjb_theme_feature_filter( $cards ), $start, 0 );
+}
+
+/**
  * Plain "Learn More" link for a feature card (used when a card is raw HTML, or
  * before the buttons have been converted to blocks).
  *
@@ -476,12 +698,17 @@ function mjb_theme_feature_card_links( $content ) {
 
 	// Insert from the last card backwards so earlier offsets stay valid.
 	foreach ( array_reverse( $cards ) as $card ) {
-		if ( ! $generate_links || $card['has_link'] ) {
-			continue;
+		if ( $generate_links && ! $card['has_link'] ) {
+			$content = substr_replace( $content, mjb_theme_learn_more_link( $card['slug'], $card['title'] ), $card['close'], 0 );
 		}
 
-		$content = substr_replace( $content, mjb_theme_learn_more_link( $card['slug'], $card['title'] ), $card['close'], 0 );
+		// Tag, plan and New badges first in the card, and the categories for the filter.
+		$meta    = mjb_theme_feature_meta( $card['slug'], $card['title'] );
+		$open    = mjb_theme_feature_card_open( $card['open'], $meta );
+		$content = substr_replace( $content, $open . mjb_theme_feature_badges( $meta ), $card['start'], strlen( $card['open'] ) );
 	}
+
+	$content = mjb_theme_feature_grid_extras( $content, $cards );
 
 	mjb_theme_queue_feature_pages( $features, get_post() );
 

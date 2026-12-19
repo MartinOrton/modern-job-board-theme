@@ -2,6 +2,16 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.155] - 2026-12-19
+
+### Changed
+- **Feature cards redesigned** on the home page, the Features page and the "More features" rows of every feature page (`inc/feature-pages.php`, `css/styles.css`, `css/home.css`):
+  - a category filter above the full grid: All Features, Job Seekers, Employers & Recruiters, Monetization & AI, Developers & Admin, each with its count (`js/feature-filter.js`, arrow keys move between them);
+  - a badge on every card: the plan for Pro and Business features (orange and deep teal), otherwise a short tag such as Search, Privacy or API, and a New badge on Hiring Pipeline and Pay Transparency (filter `mjb_theme_new_features`);
+  - soft icon tiles in the plan's colour that turn solid on hover, and a teal edge and wash on new features;
+  - on the home page, a band under the grid: every feature is in the free plugin unless it says Pro or Business, with Compare Plans.
+  All of it is added when the page is shown; the page content is unchanged.
+
 ## [0.9.0-beta.154] - 2026-12-19
 
 ### Fixed

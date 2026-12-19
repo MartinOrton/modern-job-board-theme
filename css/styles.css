@@ -3162,6 +3162,279 @@ body:has(.mjb-cd-savebar) .back-to-top {
     transform: translateX(3px);
 }
 
+/* -- Feature cards: filter, badges, plan colours, plan band ------------------
+   Shared by the home page cards (.feature-card) and the feature tiles on the
+   Features page and "More features" rows (.mjb-feature-tile). Markup from
+   inc/feature-pages.php; the filter from js/feature-filter.js. */
+.mjb-ffilter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 auto 2rem;
+}
+
+.mjb-ffilter__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem 0.55rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-ffilter__btn:hover {
+    border-color: rgba(15, 118, 110, 0.4);
+    color: var(--primary);
+}
+
+.mjb-ffilter__btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.mjb-ffilter__btn.is-active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 10px 20px -12px rgba(15, 118, 110, 0.9);
+}
+
+.mjb-ffilter__count {
+    min-width: 1.5rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.mjb-ffilter__btn.is-active .mjb-ffilter__count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.mjb-fcard[hidden] {
+    display: none !important;
+}
+
+.mjb-fcard.is-filtered-in {
+    animation: mjb-fcard-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mjb-fcard-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Badges, top right: New, then Pro / Business or the feature's tag. */
+.mjb-fbadges {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.4rem;
+    z-index: 1;
+    display: flex;
+    gap: 0.35rem;
+}
+
+.mjb-fbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid rgba(15, 118, 110, 0.14);
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.mjb-fbadge--pro {
+    border-color: rgba(249, 115, 22, 0.28);
+    background: var(--accent-light);
+    color: #c2410c;
+}
+
+.mjb-fbadge--business {
+    border-color: var(--primary-dark);
+    background: var(--primary-dark);
+    color: #fff;
+}
+
+.mjb-fbadge--new {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 14px -8px rgba(249, 115, 22, 0.9);
+}
+
+/* Icon tiles: soft by default, solid on hover; orange for Pro, deep teal for Business. */
+.mjb-fcard .feature-icon,
+.mjb-fcard .mjb-feature-tile__icon {
+    background: var(--primary-surface);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.12);
+    transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-fcard:hover .feature-icon,
+.mjb-fcard:hover .mjb-feature-tile__icon {
+    background: linear-gradient(135deg, var(--primary), #14b8a6);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 20px -12px rgba(15, 118, 110, 0.85);
+}
+
+.mjb-fcard--pro .feature-icon,
+.mjb-fcard--pro .mjb-feature-tile__icon {
+    background: #fff1e6;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.18);
+}
+
+.mjb-fcard--pro:hover .feature-icon,
+.mjb-fcard--pro:hover .mjb-feature-tile__icon {
+    background: linear-gradient(135deg, var(--accent), #fb923c);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 20px -12px rgba(249, 115, 22, 0.85);
+}
+
+.mjb-fcard--business .feature-icon,
+.mjb-fcard--business .mjb-feature-tile__icon {
+    background: rgba(11, 95, 88, 0.12);
+    color: var(--primary-dark);
+    box-shadow: inset 0 0 0 1px rgba(11, 95, 88, 0.18);
+}
+
+.mjb-fcard--business:hover .feature-icon,
+.mjb-fcard--business:hover .mjb-feature-tile__icon {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+}
+
+/* New features: a teal edge and a soft wash at the top. */
+.mjb-fcard--new {
+    border-color: rgba(20, 184, 166, 0.45);
+    background: linear-gradient(180deg, rgba(224, 242, 241, 0.7) 0%, #fff 42%);
+}
+
+/* Plan band under the home page grid. */
+.mjb-fband {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding: 1.4rem 1.75rem;
+    border: 1px solid rgba(15, 118, 110, 0.15);
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, var(--primary-surface) 0%, #f0fdfa 100%);
+}
+
+.mjb-fband__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 10px 20px -14px rgba(15, 118, 110, 0.7);
+}
+
+.mjb-fband__text {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.mjb-fband__text strong {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.mjb-fband__text span {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.mjb-fband .mjb-fband__btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: auto;
+}
+
+.mjb-fband__btn svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-fband__btn:hover svg {
+    transform: translateX(3px);
+}
+
+@media (max-width: 720px) {
+    .mjb-ffilter {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        margin-right: -1.25rem;
+        margin-left: -1.25rem;
+        padding: 0 1.25rem 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .mjb-ffilter::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mjb-ffilter__btn {
+        flex: 0 0 auto;
+    }
+
+    .mjb-fband {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mjb-fband .mjb-fband__btn {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mjb-fcard.is-filtered-in {
+        animation: none;
+    }
+}
+
 /*
  * "More features" section. In the page content this is a Group block holding a
  * Heading, a link Paragraph and a Feature Grid block. On classic themes core
