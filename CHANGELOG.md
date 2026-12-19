@@ -2,6 +2,14 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.153] - 2026-12-19
+
+### Added
+- **Hiring Pipeline feature page** (`hiring-pipeline` in `inc/feature-content.json`, hero copy in `inc/blocks.php`): stages, star ratings, the screening filter, private notes, interview invitations with a booking link, Application Progress for candidates, the hiring funnel and time in stage, @mentions for recruiter teams, the plan and common questions.
+- **Pay Transparency feature page** (`pay-transparency`): pay on every job, the Any Pay filter (salaries compared with salaries, rates with rates), pretty pay URLs and alerts, candidates' availability, work types and expected pay (private unless shared), the plan and common questions.
+- **Two animated illustrations** (`inc/feature-art.php`): `pipeline` (funnel bars, an interview calendar, a note with an @mention and an email) and `pay` (an Any Pay search, suggestions with job counts, a job card with a pay pill and falling coins).
+- Their cards are added to the home page features grid once (`mjb_theme_new_feature_pages_v1`), after Employer & Candidate Accounts and Predictive Search, and the pages are made from the copy as for any new card. The Features page plan table names the new features.
+
 ## [0.9.0-beta.152] - 2026-12-19
 
 ### Changed

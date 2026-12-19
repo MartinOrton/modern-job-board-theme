@@ -303,6 +303,117 @@
     ]
    }
   ],
+  "pay-transparency": [
+   {
+    "t": "text",
+    "h": "What does pay transparency mean here?",
+    "p": [
+     "Pay shows on every job card and job page, and candidates can search by the least they would accept: per year, per month, per day or per hour. Pay searches have their own addresses, so they can be shared, and candidates can get an email when a new job pays enough.",
+     "Candidates can also tell recruiters when they can start, the work they want and the pay they expect. Expected pay stays private unless the candidate chooses to show it."
+    ]
+   },
+   {
+    "t": "steps",
+    "h": "How does the pay filter work?",
+    "items": [
+     [
+      "Employers add pay",
+      "A range, a currency and a period on the job form. Pay is optional, and jobs without it are left out of pay searches."
+     ],
+     [
+      "Candidates choose a minimum",
+      "The Any Pay field suggests amounts taken from your own jobs, such as USD 100,000+ per year, with how many jobs each one finds. Typing a number offers the periods that fit it."
+     ],
+     [
+      "Like is compared with like",
+      "Yearly and monthly salaries are compared with each other, and hourly, day and weekly rates with each other. A day rate never counts as a salary."
+     ],
+     [
+      "The search can be shared and saved",
+      "Each pay search has its own address, such as /jobs/pay/usd-100000-year/, a filter chip and a job alert with the same minimum."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What do candidates see?",
+    "items": [
+     [
+      "banknote",
+      "Pay on every job",
+      "The pay range and period on job cards and on the job page."
+     ],
+     [
+      "search",
+      "An Any Pay filter",
+      "Beside title, company and location, with suggestions from the pay your jobs offer."
+     ],
+     [
+      "bell",
+      "Alerts with a minimum",
+      "Save a search with a minimum and get only the new jobs that pay at least that."
+     ],
+     [
+      "link",
+      "Results to share",
+      "Every pay search has an address that can be bookmarked or sent to a friend."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What can candidates tell recruiters?",
+    "items": [
+     [
+      "wallet",
+      "Expected pay",
+      "An amount, currency and period on their profile. Recruiters see it only when the candidate turns on Show my expected pay to recruiters."
+     ],
+     [
+      "calendar-clock",
+      "When they can start",
+      "Available now, a notice period from one week to three months or more, or a date."
+     ],
+     [
+      "map-pin",
+      "Work types and relocation",
+      "On-site, Hybrid or Remote, and whether they would move for the right role."
+     ],
+     [
+      "eye",
+      "Where recruiters see it",
+      "Under the candidate's name on their applications, and on their talent pool profile."
+     ]
+    ]
+   },
+   {
+    "t": "plan",
+    "h": "Which plan includes pay transparency?",
+    "p": "All of it is in the Free plan: pay on listings, the pay filter and pay alerts, and candidates' availability and expected pay. It works alongside <a href=\"{f:predictive-search-pretty-urls}\">predictive search</a> and <a href=\"{f:job-alerts-saved-jobs-talent}\">job alerts</a>. <a href=\"{pricing}\">See pricing</a>."
+   },
+   {
+    "t": "faq",
+    "h": "Pay questions",
+    "items": [
+     [
+      "Do employers have to show pay?",
+      "No. Pay is optional on the job form. Jobs without pay still appear in other searches, but not in a pay search, because the board can't tell whether they meet it."
+     ],
+     [
+      "Why doesn't a day rate show up in a yearly search?",
+      "A day rate times 260 working days looks like a high salary, but contractors don't get paid leave, benefits or work every day. So salaries are compared with salaries, and rates with rates."
+     ],
+     [
+      "Which currencies work?",
+      "Any currency an employer chooses. A pay search covers one currency, and the suggestions come from the currencies your jobs use."
+     ],
+     [
+      "Who can see a candidate's expected pay?",
+      "Only the candidate, until they turn on Show my expected pay to recruiters. Then recruiters see it on that candidate's applications and talent pool profile. It is included when the candidate's data is exported and removed when it is erased."
+     ]
+    ]
+   }
+  ],
   "employer-candidate-accounts": [
    {
     "t": "text",
@@ -515,6 +626,147 @@
      [
       "Can a company have more than one recruiter?",
       "Yes, on the Business plan. The recruiter invites colleagues from the Team tab, and they all share the company's jobs, applications and listing credits. The board admin sets the team size."
+     ]
+    ]
+   }
+  ],
+  "hiring-pipeline": [
+   {
+    "t": "text",
+    "h": "What is the hiring pipeline?",
+    "p": [
+     "It is where recruiters work through the applications to their jobs. Every application moves through stages you name, from New to Hired, and recruiters rate it, check its screening answers, keep private notes and invite the candidate to an interview, without leaving their dashboard.",
+     "Candidates see where they stand on every application, and you see where hiring slows down: how many applications reach each stage, how long they wait in each one and how long a hire takes."
+    ]
+   },
+   {
+    "t": "steps",
+    "h": "How does an application move through it?",
+    "items": [
+     [
+      "A candidate applies",
+      "Their answers to your screening questions are checked as they arrive, so the list shows who meets all your must-haves and who missed one."
+     ],
+     [
+      "The recruiter reviews it",
+      "They open the [mjb_doc lower], give it one to five stars, move it to the next stage and leave notes for the team."
+     ],
+     [
+      "They invite the candidate to interview",
+      "One button sends the Interview invitation with a message and the recruiter's booking link, so the candidate chooses a time themselves."
+     ],
+     [
+      "It ends in Hired or Rejected",
+      "The candidate gets an email for each stage you choose, and their Application Progress shows each step with its date."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What do recruiters get?",
+    "items": [
+     [
+      "list-checks",
+      "Stages you name",
+      "New, Reviewed, Shortlisted, Rejected and Hired to start. Rename them, add your own such as Phone screen, and choose which ones email the candidate."
+     ],
+     [
+      "star",
+      "Star ratings",
+      "Rate each application from one to five stars, and sort a job's applications by rating."
+     ],
+     [
+      "filter",
+      "A screening filter",
+      "Show only the applications that meet all your must-have answers, or only those that missed one. Nothing is rejected automatically."
+     ],
+     [
+      "pen-line",
+      "Private notes",
+      "Notes on each application, newest first, with who wrote them and when. Candidates never see them."
+     ],
+     [
+      "calendar-clock",
+      "Interview invitations",
+      "Send the invitation with your message and a booking link from Calendly, Cal.com, Google Calendar or Microsoft Bookings. The link is remembered for next time."
+     ],
+     [
+      "chart-column",
+      "A hiring funnel",
+      "On the Overview: how many applications reach each stage, the median time in each one, and the median time to hire."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What do candidates see?",
+    "items": [
+     [
+      "route",
+      "Application Progress",
+      "A timeline on every application in their dashboard, from Applied to Hired, with the date each step was reached."
+     ],
+     [
+      "mail-check",
+      "An email at each step",
+      "An email when their application reaches a stage you chose to share, and when they are invited to an interview."
+     ],
+     [
+      "calendar",
+      "A time that suits them",
+      "The interview email has a Choose an interview time button that opens the recruiter's booking page."
+     ],
+     [
+      "eye-off",
+      "Nothing private",
+      "Notes, ratings and internal stages stay with the recruiter. An internal stage shows as the last step the candidate can see."
+     ]
+    ]
+   },
+   {
+    "t": "cards",
+    "h": "What do recruiter teams add?",
+    "items": [
+     [
+      "users",
+      "One shared pipeline",
+      "On Business, everyone on a company account works the same jobs and applications, and sees each other's notes."
+     ],
+     [
+      "message-circle",
+      "@mentions in notes",
+      "Type @ in a note and choose a teammate. They get an email with the note, the candidate and a link to the applications."
+     ]
+    ]
+   },
+   {
+    "t": "plan",
+    "h": "Which plan includes the hiring pipeline?",
+    "p": "Stages, star ratings, the screening filter, private notes, interview invitations, Application Progress and the hiring funnel are all in the Free plan. <a href=\"{f:employer-candidate-accounts}\">Recruiter teams</a>, with @mentions in notes, are in Business. <a href=\"{pricing}\">See pricing</a>."
+   },
+   {
+    "t": "faq",
+    "h": "Hiring pipeline questions",
+    "items": [
+     [
+      "Does the funnel need setting up?",
+      "No. Each application's stage changes are recorded as they happen, and the funnel and times are worked out from them. Applications from before the update count from the stage they are in now."
+     ],
+     [
+      "Which booking tools work?",
+      "Any booking page with a link: Calendly, Cal.com, Google Calendar appointment pages, Microsoft Bookings, HubSpot meetings and others. The invitation still works without one."
+     ],
+     [
+      "Can I change the interview email?",
+      "Yes, under Modern Job Board → Emails, with the {booking_button} and {booking_url} placeholders. With Recruiter versions on, recruiters can write their own."
+     ],
+     [
+      "Can candidates see notes or star ratings?",
+      "No. Only the recruiter and their team see them. Notes are removed when you erase a candidate's data."
+     ],
+     [
+      "Is anyone rejected automatically?",
+      "No. The screening filter shows who meets your must-haves, and a person decides what happens to every application."
      ]
     ]
    }
@@ -2496,7 +2748,7 @@
    [
     "Free",
     "$0",
-    "The core board: posting, predictive search, accounts and dashboards, custom application stages and star ratings, screening questions, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard, with no limit on jobs."
+    "The core board: posting, predictive search, accounts and dashboards, custom application stages and star ratings, screening questions, private notes, interview invitations, a hiring funnel, a pay filter, private [mjb_doc plural lower] with search inside them, alerts, maps, company pages, blocks, SEO and the admin dashboard, with no limit on jobs."
    ],
    [
     "Pro",
@@ -2506,7 +2758,7 @@
    [
     "Business",
     "$299 a year",
-    "Everything in Pro, plus recruiter teams, Job Buddy Advanced (the questions visitors ask, kept for you), the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
+    "Everything in Pro, plus recruiter teams (with @mentions in notes), Job Buddy Advanced (the questions visitors ask, kept for you), the REST API, XML job feed, webhooks and the AI assistant for recruiters, so recruiters can manage hiring from ChatGPT, Claude or Gemini."
    ],
    [
     "Complete Site",

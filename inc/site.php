@@ -373,6 +373,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_pay_kinds_v1', 'mjb_theme_site_pay_kinds' );
 	mjb_theme_site_once( 'mjb_theme_note_mentions_v1', 'mjb_theme_site_note_mentions' );
 	mjb_theme_site_once( 'mjb_theme_home_new_features_v1', 'mjb_theme_site_home_new_features' );
+	mjb_theme_site_once( 'mjb_theme_new_feature_pages_v1', 'mjb_theme_site_new_feature_pages' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2090,4 +2091,99 @@ function mjb_theme_site_home_new_features() {
 			),
 		)
 	);
+}
+
+/**
+ * A home page feature card (the "Feature card" pattern, inc/blocks.php) with
+ * its own icon.
+ *
+ * @param string $slug        Feature page slug.
+ * @param string $title       Card title.
+ * @param string $description Card text.
+ * @param string $icon        Inner SVG markup (24×24, Lucide style).
+ * @return string
+ */
+function mjb_theme_site_feature_card( $slug, $title, $description, $icon ) {
+	return "<!-- wp:group {\"className\":\"feature-card reveal\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group feature-card reveal\"><!-- wp:html -->\n<div class=\"feature-icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">" . $icon . "</svg></div>\n<!-- /wp:html -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html( $title ) . "</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>" . esc_html( $description ) . "</p>\n<!-- /wp:paragraph -->\n\n" . mjb_theme_learn_more_block( $slug ) . "</div>\n<!-- /wp:group -->";
+}
+
+/**
+ * Home page and Features page: the Hiring Pipeline and Pay Transparency
+ * features (Modern Job Board 0.9.0-beta.270 to beta.281). Adds their cards to
+ * the home page grid, after Employer & Candidate Accounts and Predictive
+ * Search; their pages are then made from inc/feature-content.json, as for any
+ * new card. Also names the new features in the Features page plan table.
+ *
+ * @return string
+ */
+function mjb_theme_site_new_feature_pages() {
+	$out      = array();
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+
+	if ( $front instanceof WP_Post ) {
+		$content = str_replace( "\r\n", "\n", $front->post_content );
+		$cards   = array(
+			array(
+				'after' => 'employer-candidate-accounts',
+				'slug'  => 'hiring-pipeline',
+				'title' => __( 'Hiring Pipeline', 'modern-job-board-theme' ),
+				'text'  => __( 'Move applications through your own stages, rate them, filter by screening answers and keep private notes, with @mentions for teams. Invite candidates to interview with your booking link, show them their progress, and see a hiring funnel with the time in each stage.', 'modern-job-board-theme' ),
+				'icon'  => '<path d="M6 5v11"/><path d="M12 5v6"/><path d="M18 5v14"/>',
+			),
+			array(
+				'after' => 'predictive-search-pretty-urls',
+				'slug'  => 'pay-transparency',
+				'title' => __( 'Pay Transparency', 'modern-job-board-theme' ),
+				'text'  => __( 'Pay on every job card, and an Any Pay filter that compares salaries with salaries and day rates with rates. Candidates add when they can start and the pay they expect, kept private unless they choose to share it.', 'modern-job-board-theme' ),
+				'icon'  => '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+			),
+		);
+		$added   = 0;
+
+		foreach ( $cards as $card ) {
+			if ( false !== strpos( $content, '/features/' . $card['slug'] . '/' ) ) {
+				continue;
+			}
+
+			$link  = strpos( $content, '/features/' . $card['after'] . '/' );
+			$close = false !== $link ? strpos( $content, '<!-- /wp:group -->', $link ) : false;
+
+			if ( false === $close ) {
+				continue;
+			}
+
+			$at      = $close + strlen( '<!-- /wp:group -->' );
+			$content = substr( $content, 0, $at ) . "\n\n" . mjb_theme_site_feature_card( $card['slug'], $card['title'], $card['text'], $card['icon'] ) . substr( $content, $at );
+			++$added;
+		}
+
+		if ( $added ) {
+			wp_update_post(
+				array(
+					'ID'           => $front->ID,
+					'post_content' => wp_slash( $content ),
+				)
+			);
+		}
+
+		$out[] = 'home cards:' . $added;
+	}
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$out[]    = 'features ' . mjb_theme_site_replace_in(
+		$features instanceof WP_Post ? $features : null,
+		array(
+			array(
+				'custom application stages and star ratings, screening questions,',
+				'custom application stages and star ratings, screening questions, private notes, interview invitations, a hiring funnel, a pay filter,',
+			),
+			array(
+				'Everything in Pro, plus recruiter teams,',
+				'Everything in Pro, plus recruiter teams (with @mentions in notes),',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }

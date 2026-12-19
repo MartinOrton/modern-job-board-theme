@@ -220,6 +220,40 @@ function mjb_theme_feature_arts() {
 <g class="mjb-a-pop" style="--d:3s"><circle cx="250" cy="202" r="8" fill="#0F766E"/><path d="m246 202 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="264" y="199" width="84" height="6" rx="3" fill="#94a3b8"/></g>
 <g class="mjb-a-pop" style="--d:3.4s"><circle cx="250" cy="228" r="8" fill="#0F766E"/><path d="m246 228 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="264" y="225" width="64" height="6" rx="3" fill="#94a3b8"/></g></g>',
 		),
+		'pipeline'  => array(
+			'label' => __( 'Hiring pipeline', 'modern-job-board-theme' ),
+			'match' => array( 'hiring-pipeline', 'pipeline', 'interview', 'funnel' ),
+			'svg'   => $panel . '
+<rect x="72" y="80" width="120" height="7" rx="3.5" fill="#1f2937"/>
+<rect class="mjb-a-grow" style="--d:.2s" x="72" y="98" width="132" height="14" rx="7" fill="#0F766E"/>
+<rect class="mjb-a-grow" style="--d:.5s" x="72" y="118" width="100" height="14" rx="7" fill="#14b8a6"/>
+<rect class="mjb-a-grow" style="--d:.8s" x="72" y="138" width="66" height="14" rx="7" fill="#a9d1cf"/>
+<rect class="mjb-a-grow" style="--d:1.1s" x="72" y="158" width="36" height="14" rx="7" fill="#F97316"/>
+<g class="mjb-a-rowin" style="--d:1.4s"><rect x="222" y="78" width="106" height="98" rx="12" fill="#fff" stroke="#cfe3e1"/><rect x="222" y="78" width="106" height="24" rx="12" fill="#F97316"/><rect x="222" y="90" width="106" height="12" fill="#F97316"/><rect x="236" y="87" width="40" height="6" rx="3" fill="#fff"/>
+<circle cx="242" cy="118" r="4" fill="#cfe3e1"/><circle cx="262" cy="118" r="4" fill="#cfe3e1"/><circle cx="282" cy="118" r="4" fill="#cfe3e1"/><circle cx="302" cy="118" r="4" fill="#cfe3e1"/>
+<circle cx="242" cy="138" r="4" fill="#cfe3e1"/><circle cx="262" cy="138" r="4" fill="#cfe3e1"/><circle cx="302" cy="138" r="4" fill="#cfe3e1"/>
+<circle cx="242" cy="158" r="4" fill="#cfe3e1"/><circle cx="262" cy="158" r="4" fill="#cfe3e1"/><circle cx="282" cy="158" r="4" fill="#cfe3e1"/><circle cx="302" cy="158" r="4" fill="#cfe3e1"/></g>
+<g class="mjb-a-pop" style="--d:2s"><circle cx="282" cy="138" r="10" fill="#0F766E"/><path d="m277 138 3.5 3.5 6.5-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="mjb-a-rowin" style="--d:2.6s"><rect x="72" y="192" width="256" height="50" rx="12" fill="#f5faf9" stroke="#cfe3e1"/><circle cx="94" cy="217" r="11" fill="#E0F2F1"/><circle cx="94" cy="213" r="4" fill="#0F766E"/><path d="M86 224a8 6 0 0 1 16 0z" fill="#0F766E"/>
+<rect x="116" y="204" width="54" height="14" rx="7" fill="#E0F2F1"/><rect x="124" y="208.5" width="38" height="5" rx="2.5" fill="#0F766E"/>
+<rect class="mjb-a-grow" style="--d:3s" x="176" y="208" width="120" height="6" rx="3" fill="#a9d1cf"/><rect class="mjb-a-grow" style="--d:3.3s" x="116" y="226" width="150" height="6" rx="3" fill="#a9d1cf"/></g>
+<g class="mjb-a-pop" style="--d:3.8s"><circle cx="340" cy="232" r="18" fill="#0F766E"/><rect x="331" y="225" width="18" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="m331.5 226.5 8.5 6.5 8.5-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>',
+		),
+		'pay'       => array(
+			'label' => __( 'Pay', 'modern-job-board-theme' ),
+			'match' => array( 'pay-transparency', 'salary', 'pay' ),
+			'svg'   => $panel . '
+<rect x="72" y="80" width="256" height="34" rx="17" fill="#f5faf9" stroke="#0F766E" stroke-width="2"/><rect x="86" y="90" width="22" height="14" rx="3" fill="none" stroke="#0F766E" stroke-width="2"/><circle cx="97" cy="97" r="3" fill="#0F766E"/>
+<rect class="mjb-a-grow" x="118" y="93" width="96" height="8" rx="4" fill="#1f2937"/><rect class="mjb-a-blink" x="220" y="89" width="2.5" height="16" fill="#F97316"/>
+<g class="mjb-a-rowin" style="--d:.8s"><rect x="72" y="122" width="256" height="84" rx="12" fill="#fff" stroke="#cfe3e1"/>
+<rect x="80" y="129" width="240" height="22" rx="7" fill="#E0F2F1"/><rect x="92" y="137" width="112" height="6" rx="3" fill="#0F766E"/><rect x="276" y="137" width="34" height="6" rx="3" fill="#14b8a6"/>
+<rect x="92" y="162" width="124" height="6" rx="3" fill="#94a3b8"/><rect x="282" y="162" width="28" height="6" rx="3" fill="#cfe3e1"/>
+<rect x="92" y="186" width="134" height="6" rx="3" fill="#94a3b8"/><rect x="286" y="186" width="24" height="6" rx="3" fill="#cfe3e1"/></g>
+<g class="mjb-a-rowin" style="--d:1.8s"><rect x="72" y="214" width="256" height="36" rx="10" fill="#f5faf9"/><rect x="82" y="223" width="18" height="18" rx="5" fill="#0F766E"/><rect x="110" y="224" width="96" height="6" rx="3" fill="#1f2937"/><rect x="110" y="235" width="62" height="5" rx="2.5" fill="#a9d1cf"/>
+<rect x="234" y="222" width="84" height="20" rx="10" fill="#fff1e6"/><rect x="244" y="229" width="64" height="6" rx="3" fill="#F97316"/></g>
+<g class="mjb-a-coin" style="--d:2.4s"><circle cx="366" cy="104" r="15" fill="#F97316"/><circle cx="366" cy="104" r="10" fill="none" stroke="#fff" stroke-width="2"/><rect x="363" y="98" width="6" height="12" rx="2" fill="#fff"/></g>
+<g class="mjb-a-coin" style="--d:2.9s"><circle cx="372" cy="146" r="12" fill="#14b8a6"/><circle cx="372" cy="146" r="7.5" fill="none" stroke="#fff" stroke-width="2"/></g>',
+		),
 		'board'     => array(
 			'label' => __( 'Job board', 'modern-job-board-theme' ),
 			'match' => array(),

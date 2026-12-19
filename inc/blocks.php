@@ -504,6 +504,16 @@ function mjb_theme_feature_hero_copy( $slug, $title = '', $description = '' ) {
 			__( 'Recruiters can ask an AI assistant such as ChatGPT, Claude or Gemini to list and edit their jobs, review applications and check remaining credits, in plain English. MCP is the open standard that connects the assistant to the board, and it only ever reaches that employer\'s own records.', 'modern-job-board-theme' ),
 			'assistant',
 		),
+		'hiring-pipeline'                  => array(
+			__( 'Hire from one tidy pipeline', 'modern-job-board-theme' ),
+			__( 'Every application moves through stages you name, with star ratings, screening results and private notes for the team. Invite candidates to interview with your booking link, show them where they stand, and see where hiring slows down.', 'modern-job-board-theme' ),
+			'pipeline',
+		),
+		'pay-transparency'                 => array(
+			__( 'Put pay where candidates can see it', 'modern-job-board-theme' ),
+			__( 'Pay shows on every job, and candidates search by the least they would accept, per year, month, day or hour. They can add the pay they expect too, kept private unless they choose to show recruiters.', 'modern-job-board-theme' ),
+			'pay',
+		),
 		'job-buddy-pro'                    => array(
 			__( 'An AI assistant that knows your jobs', 'modern-job-board-theme' ),
 			__( 'Job Buddy answers visitors\' questions about your open jobs and how your board works, and points them to the right jobs and pages. It runs on your own AI account, including free models, and only ever sees what your board already shows the public.', 'modern-job-board-theme' ),
