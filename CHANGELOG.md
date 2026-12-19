@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.159] - 2026-12-19
+
+### Fixed
+- **Short pages: no gap under the footer.** The page is now at least the window's height and the footer grows into any space the content leaves, so its gradient reaches the bottom of the window (`css/site.css`). The footer itself is unchanged: no extra block. wp-admin and the block editor, which also load this file, are left out, and signed-in pages allow for the admin bar.
+
 ## [0.9.0-beta.158] - 2026-12-19
 
 ### Changed

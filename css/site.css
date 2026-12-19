@@ -3,6 +3,40 @@
  * Loaded after styles.css on every page, and in the block editor.
  */
 
+/* ===== Short pages: the footer fills the rest of the window ===== */
+/* The page is at least the window's height, and the footer grows into any
+   space the content leaves, so its gradient runs to the bottom of the window
+   instead of leaving a plain gap under it. Fixed and hidden elements in the
+   body are unaffected; the content wrapper (.mjb-app) is display: contents.
+   This file also loads in wp-admin and the block editor, so those are left out. */
+body:not(.wp-admin):not(.block-editor-iframe__body) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+body.admin-bar:not(.wp-admin):not(.block-editor-iframe__body) {
+    min-height: calc(100vh - 32px);
+    min-height: calc(100dvh - 32px);
+}
+
+@media (max-width: 782px) {
+    body.admin-bar:not(.wp-admin):not(.block-editor-iframe__body) {
+        min-height: calc(100vh - 46px);
+        min-height: calc(100dvh - 46px);
+    }
+}
+
+body:not(.wp-admin):not(.block-editor-iframe__body) > * {
+    flex-shrink: 0;
+}
+
+body:not(.wp-admin):not(.block-editor-iframe__body) > .site-footer,
+body:not(.wp-admin):not(.block-editor-iframe__body) > footer {
+    flex-grow: 1;
+}
+
 /* ===== Footer (columns from the Footer menu) ===== */
 /* The hero's aurora, flipped vertically: it rises from the bottom, with the
    accent orange at the bottom right, and fades into the page at the top. */
