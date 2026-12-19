@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.157] - 2026-12-19
+
+### Fixed
+- The Private CVs card kept its old description: its heading holds the `[mjb_doc plural]` label, which the card step did not match. The step now matches the label and runs once more (`mjb_theme_card_points_v2`); its copy uses the label, so it says CVs or Resumes as the board does.
+
 ## [0.9.0-beta.156] - 2026-12-19
 
 ### Changed

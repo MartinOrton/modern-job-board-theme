@@ -376,6 +376,8 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_new_feature_pages_v1', 'mjb_theme_site_new_feature_pages' );
 	mjb_theme_site_once( 'mjb_theme_home_restore_v1', 'mjb_theme_site_home_restore' );
 	mjb_theme_site_once( 'mjb_theme_card_points_v1', 'mjb_theme_site_card_points' );
+	// Again for Private CVs, whose heading holds the [mjb_doc plural] label; done cards are skipped.
+	mjb_theme_site_once( 'mjb_theme_card_points_v2', 'mjb_theme_site_card_points' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2308,7 +2310,7 @@ function mjb_theme_site_card_copy() {
 		'Pay Transparency'                       => array( __( 'Pay on every job, and a pay filter candidates actually use.', 'modern-job-board-theme' ), array( __( 'Any Pay filter with job counts', 'modern-job-board-theme' ), __( 'Salaries matched to salaries, rates to rates', 'modern-job-board-theme' ), __( 'Expected pay, private unless shared', 'modern-job-board-theme' ) ) ),
 		'Employer & Candidate Accounts'          => array( __( 'Sign-up and dashboards for both sides of the board.', 'modern-job-board-theme' ), array( __( 'Candidates: CV, availability and expected pay', 'modern-job-board-theme' ), __( 'Recruiters: company profile and applications', 'modern-job-board-theme' ), __( 'Saved jobs, progress and email preferences', 'modern-job-board-theme' ) ) ),
 		'Hiring Pipeline'                        => array( __( 'Take every applicant from New to Hired in one place.', 'modern-job-board-theme' ), array( __( 'Stages, star ratings and private notes', 'modern-job-board-theme' ), __( 'Interview invites with a booking link', 'modern-job-board-theme' ), __( 'Hiring funnel and time in each stage', 'modern-job-board-theme' ) ) ),
-		'Private CVs'                            => array( __( 'CVs stay private on your server, never in the Media Library.', 'modern-job-board-theme' ), array( __( 'Downloads for signed-in users only', 'modern-job-board-theme' ), __( 'Search inside every CV', 'modern-job-board-theme' ), __( 'Privacy export, erasure and surname hiding', 'modern-job-board-theme' ) ) ),
+		'Private CVs'                            => array( __( '[mjb_doc plural] stay private on your server, never in the Media Library.', 'modern-job-board-theme' ), array( __( 'Downloads for signed-in users only', 'modern-job-board-theme' ), __( 'Search inside every [mjb_doc]', 'modern-job-board-theme' ), __( 'Privacy export, erasure and surname hiding', 'modern-job-board-theme' ) ) ),
 		'WooCommerce Monetization (Pro)'         => array( __( 'Charge for listings and keep all of the revenue.', 'modern-job-board-theme' ), array( __( 'Pay-per-post and credit packages', 'modern-job-board-theme' ), __( 'Paid CV unlocks and featured jobs', 'modern-job-board-theme' ), __( 'Any WooCommerce payment gateway', 'modern-job-board-theme' ) ) ),
 		'Gutenberg Blocks'                       => array( __( 'Build every board page in the block editor.', 'modern-job-board-theme' ), array( __( 'Blocks for jobs, forms and dashboards', 'modern-job-board-theme' ), __( 'Login and registration blocks', 'modern-job-board-theme' ), __( 'Shortcodes for maps, alerts and more', 'modern-job-board-theme' ) ) ),
 		'SEO Ready'                              => array( __( 'Get your jobs seen in Google for Jobs.', 'modern-job-board-theme' ), array( __( 'Automatic JobPosting markup', 'modern-job-board-theme' ), __( 'Google for Jobs field mapper', 'modern-job-board-theme' ), __( 'Related jobs on every listing', 'modern-job-board-theme' ) ) ),
@@ -2343,7 +2345,9 @@ function mjb_theme_site_card_points() {
 	$done    = 0;
 
 	foreach ( mjb_theme_site_card_copy() as $title => $copy ) {
-		$pattern = '#<h3\b[^>]*>\s*' . str_replace( '&', '(?:&amp;|&\#038;|&)', preg_quote( $title, '#' ) ) . '\s*</h3>#';
+		// "&" may be stored as an entity, and "CVs" as the [mjb_doc plural] label.
+		$quoted  = str_replace( array( '&', 'CVs' ), array( '(?:&amp;|&\#038;|&)', '(?:CVs|\[mjb_doc[^\]]*\])' ), preg_quote( $title, '#' ) );
+		$pattern = '#<h3\b[^>]*>\s*' . $quoted . '\s*</h3>#';
 
 		if ( ! preg_match( $pattern, $content, $heading, PREG_OFFSET_CAPTURE ) ) {
 			continue;
