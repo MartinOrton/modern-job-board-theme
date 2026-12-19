@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.156] - 2026-12-19
+
+### Changed
+- **Feature cards: a summary and three points.** Each home page card's description is now one short sentence and three ticked points (`mjb_theme_card_points_v1`, copy in `mjb_theme_site_card_copy()`), saved without HTML filtering. The ticks take the plan's colour and pop on hover. The Features page and "More features" tiles show the same points (`points` in the recorded cards), and the Features menu keeps using the summary.
+
 ## [0.9.0-beta.155] - 2026-12-19
 
 ### Changed

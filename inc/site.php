@@ -375,6 +375,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_home_new_features_v1', 'mjb_theme_site_home_new_features' );
 	mjb_theme_site_once( 'mjb_theme_new_feature_pages_v1', 'mjb_theme_site_new_feature_pages' );
 	mjb_theme_site_once( 'mjb_theme_home_restore_v1', 'mjb_theme_site_home_restore' );
+	mjb_theme_site_once( 'mjb_theme_card_points_v1', 'mjb_theme_site_card_points' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2292,4 +2293,85 @@ function mjb_theme_site_home_restore() {
 	mjb_theme_site_save_content( $front_id, $content );
 
 	return 'restored from revision ' . $base->ID . ' (' . $base->post_modified_gmt . ' UTC), wording:' . $done . ', cards:' . $added;
+}
+
+/**
+ * The home page feature cards as a one-line summary and three short points
+ * (0.9.0-beta.156), keyed by card title.
+ *
+ * @return array[] title => [summary, points].
+ */
+function mjb_theme_site_card_copy() {
+	return array(
+		'Frontend Job Submission'                => array( __( 'Employers post and manage their own jobs from the frontend.', 'modern-job-board-theme' ), array( __( 'Featured listings and go-live dates', 'modern-job-board-theme' ), __( 'Auto-expiry, reminders and republish', 'modern-job-board-theme' ), __( 'Duplicate a job in one click', 'modern-job-board-theme' ) ) ),
+		'Predictive Search & Pretty URLs'        => array( __( 'Typeahead search that gets candidates to the right job fast.', 'modern-job-board-theme' ), array( __( 'Title, company, location and pay', 'modern-job-board-theme' ), __( 'Filter chips and shareable /jobs/ links', 'modern-job-board-theme' ), __( 'Turn any search into an alert', 'modern-job-board-theme' ) ) ),
+		'Pay Transparency'                       => array( __( 'Pay on every job, and a pay filter candidates actually use.', 'modern-job-board-theme' ), array( __( 'Any Pay filter with job counts', 'modern-job-board-theme' ), __( 'Salaries matched to salaries, rates to rates', 'modern-job-board-theme' ), __( 'Expected pay, private unless shared', 'modern-job-board-theme' ) ) ),
+		'Employer & Candidate Accounts'          => array( __( 'Sign-up and dashboards for both sides of the board.', 'modern-job-board-theme' ), array( __( 'Candidates: CV, availability and expected pay', 'modern-job-board-theme' ), __( 'Recruiters: company profile and applications', 'modern-job-board-theme' ), __( 'Saved jobs, progress and email preferences', 'modern-job-board-theme' ) ) ),
+		'Hiring Pipeline'                        => array( __( 'Take every applicant from New to Hired in one place.', 'modern-job-board-theme' ), array( __( 'Stages, star ratings and private notes', 'modern-job-board-theme' ), __( 'Interview invites with a booking link', 'modern-job-board-theme' ), __( 'Hiring funnel and time in each stage', 'modern-job-board-theme' ) ) ),
+		'Private CVs'                            => array( __( 'CVs stay private on your server, never in the Media Library.', 'modern-job-board-theme' ), array( __( 'Downloads for signed-in users only', 'modern-job-board-theme' ), __( 'Search inside every CV', 'modern-job-board-theme' ), __( 'Privacy export, erasure and surname hiding', 'modern-job-board-theme' ) ) ),
+		'WooCommerce Monetization (Pro)'         => array( __( 'Charge for listings and keep all of the revenue.', 'modern-job-board-theme' ), array( __( 'Pay-per-post and credit packages', 'modern-job-board-theme' ), __( 'Paid CV unlocks and featured jobs', 'modern-job-board-theme' ), __( 'Any WooCommerce payment gateway', 'modern-job-board-theme' ) ) ),
+		'Gutenberg Blocks'                       => array( __( 'Build every board page in the block editor.', 'modern-job-board-theme' ), array( __( 'Blocks for jobs, forms and dashboards', 'modern-job-board-theme' ), __( 'Login and registration blocks', 'modern-job-board-theme' ), __( 'Shortcodes for maps, alerts and more', 'modern-job-board-theme' ) ) ),
+		'SEO Ready'                              => array( __( 'Get your jobs seen in Google for Jobs.', 'modern-job-board-theme' ), array( __( 'Automatic JobPosting markup', 'modern-job-board-theme' ), __( 'Google for Jobs field mapper', 'modern-job-board-theme' ), __( 'Related jobs on every listing', 'modern-job-board-theme' ) ) ),
+		'Custom Fields & Imports (Pro)'          => array( __( 'Shape your listings and move job data in and out.', 'modern-job-board-theme' ), array( __( 'Custom job and application fields', 'modern-job-board-theme' ), __( 'CSV and XML import and export', 'modern-job-board-theme' ), __( 'Scheduled feed imports and full backups', 'modern-job-board-theme' ) ) ),
+		'REST API, Feeds & Webhooks (Business)'  => array( __( 'Connect your board to the systems around it.', 'modern-job-board-theme' ), array( __( 'Public and authenticated REST API', 'modern-job-board-theme' ), __( 'XML job feeds for syndication', 'modern-job-board-theme' ), __( 'Signed webhooks with a retry queue', 'modern-job-board-theme' ) ) ),
+		'Job Alerts, Saved Jobs & Talent'        => array( __( 'Bring candidates back, and help recruiters find them.', 'modern-job-board-theme' ), array( __( 'Daily or weekly job alerts', 'modern-job-board-theme' ), __( 'Saved jobs for candidates', 'modern-job-board-theme' ), __( 'A talent pool of public profiles', 'modern-job-board-theme' ) ) ),
+		'Jobs Map & Promotions'                  => array( __( 'Put jobs on the map and sponsors in the spotlight.', 'modern-job-board-theme' ), array( __( 'A map with every open job', 'modern-job-board-theme' ), __( 'Featured companies and ad banners', 'modern-job-board-theme' ), __( 'WhatsApp apply and social sharing', 'modern-job-board-theme' ) ) ),
+		'Admin Dashboard & Jobs Console'         => array( __( 'Run the whole board from a modern wp-admin.', 'modern-job-board-theme' ), array( __( 'Board health and open items', 'modern-job-board-theme' ), __( 'Search, filter and bulk-edit jobs', 'modern-job-board-theme' ), __( 'CSV export and all-time views', 'modern-job-board-theme' ) ) ),
+		'Company Pages & Careers Mode'           => array( __( 'A page for every employer, or a careers site for one.', 'modern-job-board-theme' ), array( __( 'Company directory and profiles', 'modern-job-board-theme' ), __( 'Company previews on job cards', 'modern-job-board-theme' ), __( 'Single-company careers mode', 'modern-job-board-theme' ) ) ),
+		'AI Assistant for Recruiters (Business)' => array( __( 'Recruiters manage hiring by chatting with their AI.', 'modern-job-board-theme' ), array( __( 'Works with ChatGPT, Claude or Gemini', 'modern-job-board-theme' ), __( 'Only their own jobs and applications', 'modern-job-board-theme' ), __( 'Connects through MCP, the open standard', 'modern-job-board-theme' ) ) ),
+		'AI Tools (Pro)'                         => array( __( 'Know which CVs to read first.', 'modern-job-board-theme' ), array( __( 'AI summary and match score per CV', 'modern-job-board-theme' ), __( 'Best match first sorting', 'modern-job-board-theme' ), __( 'A job description writer', 'modern-job-board-theme' ) ) ),
+		'Job Buddy (Pro)'                        => array( __( 'An AI assistant that answers your visitors\' questions.', 'modern-job-board-theme' ), array( __( 'Shows matching jobs and the right pages', 'modern-job-board-theme' ), __( 'A friendly greeting, by name', 'modern-job-board-theme' ), __( 'Your own AI key, free models too', 'modern-job-board-theme' ) ) ),
+	);
+}
+
+/**
+ * Home page: each feature card's description becomes a summary sentence and
+ * three points (mjb_theme_site_card_copy()). Cards are found by their
+ * heading; a card that already has points, or one not listed, is left alone.
+ *
+ * @return string
+ */
+function mjb_theme_site_card_points() {
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+
+	if ( ! $front instanceof WP_Post ) {
+		return 'no-home';
+	}
+
+	$content = str_replace( "\r\n", "\n", $front->post_content );
+	$done    = 0;
+
+	foreach ( mjb_theme_site_card_copy() as $title => $copy ) {
+		$pattern = '#<h3\b[^>]*>\s*' . str_replace( '&', '(?:&amp;|&\#038;|&)', preg_quote( $title, '#' ) ) . '\s*</h3>#';
+
+		if ( ! preg_match( $pattern, $content, $heading, PREG_OFFSET_CAPTURE ) ) {
+			continue;
+		}
+
+		$from = $heading[0][1] + strlen( $heading[0][0] );
+		$next = strpos( $content, '<div class="feature-card', $from );
+		$card = false === $next ? substr( $content, $from ) : substr( $content, $from, $next - $from );
+
+		if ( false !== strpos( $card, 'feature-points' ) || ! preg_match( '#<p\b[^>]*>.*?</p>#s', $card, $paragraph, PREG_OFFSET_CAPTURE ) ) {
+			continue;
+		}
+
+		$html = '<p class="feature-summary">' . esc_html( $copy[0] ) . '</p><ul class="feature-points">';
+
+		foreach ( $copy[1] as $point ) {
+			$html .= '<li>' . esc_html( $point ) . '</li>';
+		}
+
+		$html   .= '</ul>';
+		$at      = $from + $paragraph[0][1];
+		$content = substr( $content, 0, $at ) . $html . substr( $content, $at + strlen( $paragraph[0][0] ) );
+		++$done;
+	}
+
+	if ( $done ) {
+		mjb_theme_site_save_content( $front_id, $content );
+	}
+
+	return 'home cards:' . $done;
 }

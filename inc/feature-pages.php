@@ -145,10 +145,17 @@ function mjb_theme_scan_feature_cards( $html ) {
 		}
 
 		$description = preg_match( '/<p\b[^>]*>(.*?)<\/p\s*>/is', $inner, $paragraph ) ? mjb_theme_feature_plain_text( $paragraph[1] ) : '';
+		$points      = array();
+
+		// Optional short bullet points under the summary (<ul class="feature-points">).
+		if ( preg_match( '/<ul\b[^>]*\bfeature-points\b[^>]*>(.*?)<\/ul\s*>/is', $inner, $list ) && preg_match_all( '/<li\b[^>]*>(.*?)<\/li\s*>/is', $list[1], $items ) ) {
+			$points = array_values( array_filter( array_map( 'mjb_theme_feature_plain_text', $items[1] ) ) );
+		}
 
 		$cards[] = array(
 			'title'       => $title,
 			'description' => $description,
+			'points'      => $points,
 			'slug'        => $slug,
 			'icon'        => preg_match( '/<svg\b.*?<\/svg>/is', $inner, $svg ) ? $svg[0] : '',
 			'close'       => $close,
@@ -224,6 +231,10 @@ function mjb_theme_feature_cards_text( $cards ) {
 				$cards[ $index ][ $key ] = mjb_theme_doc_text( $card[ $key ] );
 			}
 		}
+
+		if ( ! empty( $card['points'] ) && is_array( $card['points'] ) ) {
+			$cards[ $index ]['points'] = array_map( 'mjb_theme_doc_text', $card['points'] );
+		}
 	}
 
 	return $cards;
@@ -286,7 +297,7 @@ function mjb_theme_feature_tiles( $cards, $heading = 'h2' ) {
 			'h3' === $heading ? 'h3' : 'h2',
 			esc_url( $url ),
 			esc_html( $card['title'] ),
-			! empty( $card['description'] ) ? '<p class="mjb-feature-tile__text">' . esc_html( $card['description'] ) . '</p>' : '',
+			( ! empty( $card['description'] ) ? '<p class="mjb-feature-tile__text">' . esc_html( $card['description'] ) . '</p>' : '' ) . mjb_theme_feature_points_html( isset( $card['points'] ) ? $card['points'] : array(), 'mjb-feature-tile__points' ),
 			/* translators: %s: feature name */
 			esc_attr( sprintf( __( 'Learn more about %s', 'modern-job-board-theme' ), $card['title'] ) ),
 			esc_html__( 'Learn More', 'modern-job-board-theme' ),
@@ -415,6 +426,25 @@ function mjb_theme_upgrade_features_page() {
 	wp_update_post( wp_slash( $update ) );
 }
 add_action( 'init', 'mjb_theme_upgrade_features_page', 99 );
+
+/**
+ * A card's bullet points.
+ *
+ * @param string[] $points Point texts.
+ * @param string   $class  List class.
+ * @return string
+ */
+function mjb_theme_feature_points_html( $points, $class ) {
+	$points = array_filter( array_map( 'strval', (array) $points ) );
+
+	if ( ! $points ) {
+		return '';
+	}
+
+	return '<ul class="' . esc_attr( $class ) . '">' . implode( '', array_map( static function ( $point ) {
+		return '<li>' . esc_html( $point ) . '</li>';
+	}, $points ) ) . '</ul>';
+}
 
 /**
  * Feature categories for the filter above the full grid, in display order.
@@ -682,6 +712,7 @@ function mjb_theme_feature_card_links( $content ) {
 				'slug'        => $card['slug'],
 				'title'       => $card['title'],
 				'description' => $card['description'],
+				'points'      => $card['points'],
 				'icon'        => $card['icon'],
 			);
 		}

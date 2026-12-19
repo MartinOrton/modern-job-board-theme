@@ -3339,6 +3339,73 @@ body:has(.mjb-cd-savebar) .back-to-top {
     background: linear-gradient(180deg, rgba(224, 242, 241, 0.7) 0%, #fff 42%);
 }
 
+/* Summary and points: a sentence, then short ticked points in the plan's colour. */
+.mjb-fcard .feature-summary,
+.mjb-fcard .mjb-feature-tile__text:has(+ .mjb-feature-tile__points) {
+    margin-bottom: 0.9rem !important;
+    color: #334155;
+    font-weight: 500;
+}
+
+.mjb-fcard .feature-points,
+.mjb-fcard .mjb-feature-tile__points {
+    display: grid;
+    gap: 0.55rem;
+    width: 100%;
+    margin: 0 0 1.6rem !important;
+    padding: 0;
+    list-style: none;
+}
+
+.mjb-fcard .feature-points li,
+.mjb-fcard .mjb-feature-tile__points li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.mjb-fcard .feature-points li::before,
+.mjb-fcard .mjb-feature-tile__points li::before {
+    content: "";
+    position: absolute;
+    top: 0.05rem;
+    left: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 0.68rem no-repeat, var(--primary-surface);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-fcard--pro .feature-points li::before,
+.mjb-fcard--pro .mjb-feature-tile__points li::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EA580C' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 0.68rem no-repeat, #fff1e6;
+}
+
+.mjb-fcard--business .feature-points li::before,
+.mjb-fcard--business .mjb-feature-tile__points li::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B5F58' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 0.68rem no-repeat, rgba(11, 95, 88, 0.12);
+}
+
+/* On hover the ticks pop one after another. */
+.mjb-fcard:hover .feature-points li::before,
+.mjb-fcard:hover .mjb-feature-tile__points li::before {
+    transform: scale(1.15);
+}
+
+.mjb-fcard .feature-points li:nth-child(2)::before,
+.mjb-fcard .mjb-feature-tile__points li:nth-child(2)::before {
+    transition-delay: 0.06s;
+}
+
+.mjb-fcard .feature-points li:nth-child(3)::before,
+.mjb-fcard .mjb-feature-tile__points li:nth-child(3)::before {
+    transition-delay: 0.12s;
+}
+
 /* Plan band under the home page grid. */
 .mjb-fband {
     display: flex;
