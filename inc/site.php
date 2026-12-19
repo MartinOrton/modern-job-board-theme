@@ -372,6 +372,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_candidate_details_v1', 'mjb_theme_site_candidate_details' );
 	mjb_theme_site_once( 'mjb_theme_pay_kinds_v1', 'mjb_theme_site_pay_kinds' );
 	mjb_theme_site_once( 'mjb_theme_note_mentions_v1', 'mjb_theme_site_note_mentions' );
+	mjb_theme_site_once( 'mjb_theme_home_new_features_v1', 'mjb_theme_site_home_new_features' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2032,4 +2033,61 @@ function mjb_theme_site_note_mentions() {
 	);
 
 	return implode( ', ', $out );
+}
+
+/**
+ * Home page: this month's features (Modern Job Board 0.9.0-beta.270 to
+ * beta.281, Pro 0.1.0-alpha.46 to alpha.52) in the hero, the feature cards
+ * and the plan lists. Only adds words; text that has since been edited in the
+ * page is left alone.
+ *
+ * @return string
+ */
+function mjb_theme_site_home_new_features() {
+	$front_id = (int) get_option( 'page_on_front' );
+
+	return 'home ' . mjb_theme_site_replace_in(
+		$front_id ? get_post( $front_id ) : null,
+		array(
+			// Hero.
+			array(
+				'predictive search, recruiter and candidate dashboards, job alerts, maps, and private',
+				'predictive search with a pay filter, recruiter and candidate dashboards, interview invitations, job alerts, maps, and private',
+			),
+			// Feature cards.
+			array(
+				'schedule go-live, republish, and optional Pro custom fields.',
+				'schedule go-live, republish, duplicate a job, an expiry reminder email, and optional Pro custom fields.',
+			),
+			array(
+				'Typeahead AJAX search for title, company, and location, plus filter chips.',
+				'Typeahead AJAX search for title, company, location, and pay, plus filter chips.',
+			),
+			array(
+				'then manage profile, saved jobs, applications, and email preferences. Recruiters move applications through stages you can rename and add to, rate them with stars, keep a company profile, and can add screening questions to any job.',
+				'then manage profile, availability and expected pay, saved jobs, applications with a progress timeline, and email preferences. Recruiters move applications through stages you can rename and add to, rate them with stars, keep private notes, invite candidates to interview with a booking link, see a hiring funnel and time in each stage, keep a company profile, and can add screening questions to any job.',
+			),
+			array(
+				'shows the matching jobs and links the right pages.',
+				'shows the matching jobs and links the right pages. A smiling pop-up greets visitors, by name when they are signed in.',
+			),
+			// Plans.
+			array(
+				'> Predictive search</li>',
+				'> Predictive search with pay filter</li>',
+			),
+			array(
+				'> Dashboards</li>',
+				'> Dashboards, notes and interview invitations</li>',
+			),
+			array(
+				'> Data analytics</li>',
+				'> Data analytics and hiring funnel</li>',
+			),
+			array(
+				'> Recruiter teams</li>',
+				'> Recruiter teams with @mentions</li>',
+			),
+		)
+	);
 }

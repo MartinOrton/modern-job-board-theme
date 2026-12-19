@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.152] - 2026-12-19
+
+### Changed
+- Home page: the hero, the feature cards (Frontend Job Submission, Predictive Search, Employer & Candidate Accounts, Job Buddy) and the plan lists mention this month's features: the pay filter, duplicate a job and expiry reminders, availability and expected pay, Application Progress, private notes, interview invitations with a booking link, the hiring funnel, the Job Buddy greeting and @mentions for recruiter teams. Applied live once (`mjb_theme_home_new_features_v1`); only adds words.
+
 ## [0.9.0-beta.151] - 2026-12-18
 
 ### Changed
