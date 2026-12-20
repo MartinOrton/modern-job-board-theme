@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.162] - 2026-12-20
+
+### Changed
+- **Plan band under the home page features** stands out: a deep teal gradient with drifting orange and teal light and a fine dot grid, an orange trophy tile that floats with a pulsing ring, the words Pro and Business shown as the card badges, and an orange Compare Plans button with a light sweep and a lift on hover. Motion stops for visitors who prefer reduced motion.
+
 ## [0.9.0-beta.161] - 2026-12-20
 
 ### Changed

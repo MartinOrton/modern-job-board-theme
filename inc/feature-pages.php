@@ -650,10 +650,15 @@ function mjb_theme_feature_grid_extras( $content, $cards ) {
 		return $content;
 	}
 
-	$band = '<div class="mjb-fband"><span class="mjb-fband__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>'
-		. '<div class="mjb-fband__text"><strong>' . esc_html__( 'Every feature is in the free plugin unless it says Pro or Business.', 'modern-job-board-theme' ) . '</strong>'
-		. '<span>' . esc_html__( 'Start free on your own WordPress site, and add Pro or Business when you need them.', 'modern-job-board-theme' ) . '</span></div>'
-		. '<a class="btn btn-primary mjb-fband__btn" href="#pricing">' . esc_html__( 'Compare Plans', 'modern-job-board-theme' ) . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>';
+	$band = '<div class="mjb-fband"><span class="mjb-fband__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>'
+		. '<div class="mjb-fband__text"><strong>' . sprintf(
+			/* translators: 1: "Pro" badge, 2: "Business" badge */
+			esc_html__( 'Every feature is in the free plugin unless it says %1$s or %2$s.', 'modern-job-board-theme' ),
+			'<span class="mjb-fbadge mjb-fbadge--pro">' . esc_html__( 'Pro', 'modern-job-board-theme' ) . '</span>',
+			'<span class="mjb-fbadge mjb-fbadge--business">' . esc_html__( 'Business', 'modern-job-board-theme' ) . '</span>'
+		) . '</strong>'
+		. '<span class="mjb-fband__sub">' . esc_html__( 'Start free on your own WordPress site, and add Pro or Business when you need them.', 'modern-job-board-theme' ) . '</span></div>'
+		. '<a class="btn mjb-fband__btn" href="#pricing">' . esc_html__( 'Compare Plans', 'modern-job-board-theme' ) . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>';
 
 	$close   = strpos( $content, '>', $end ) + 1;
 	$content = substr_replace( $content, $band, $close, 0 );
