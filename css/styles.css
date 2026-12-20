@@ -3420,8 +3420,8 @@ body:has(.mjb-cd-savebar) .back-to-top {
     transition-delay: 0.12s;
 }
 
-/* Plan band under the home page grid: deep teal turning orange over the right
-   quarter, an orange trophy, the plan badges inline and a white call to action
+/* Plan band under the home page grid: deep teal lightening to a light teal and
+   light orange, then orange over the right quarter, an orange trophy, the plan badges inline and a white call to action
    with orange text, so it stands out against the orange. */
 .mjb-fband {
     position: relative;
@@ -3432,12 +3432,12 @@ body:has(.mjb-cd-savebar) .back-to-top {
     gap: 1.5rem;
     margin-top: 2.5rem;
     padding: 1.75rem 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 0;
     border-radius: 1.5rem;
-    /* A lighter orange between the teal and the accent keeps the blend clean
-       (teal mixed straight into orange turns brown). */
-    background: linear-gradient(105deg, var(--primary-dark) 0%, var(--primary) 45%, #0d9488 62%, #fb923c 82%, var(--accent) 100%);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 28px 56px -30px rgba(11, 95, 88, 0.75);
+    /* A light teal and a light orange between the teal and the accent keep
+       the blend clean (teal mixed straight into orange turns brown). */
+    background: linear-gradient(105deg, var(--primary-dark) 0%, var(--primary) 40%, #0d9488 58%, #5eead4 70%, #fed7aa 79%, #fb923c 90%, var(--accent) 100%);
+    box-shadow: 0 28px 56px -30px rgba(11, 95, 88, 0.75);
 }
 
 /* Teal and warm light drifting behind the content. */
@@ -3452,19 +3452,6 @@ body:has(.mjb-cd-savebar) .back-to-top {
         radial-gradient(22% 50% at 45% 110%, rgba(255, 255, 255, 0.14), transparent 70%);
     filter: blur(28px);
     animation: mjb-aurora-drift 18s ease-in-out infinite alternate;
-    pointer-events: none;
-}
-
-/* A fine dot grid across the middle, where the teal meets the orange. */
-.mjb-fband::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
-    background-size: 18px 18px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 60%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 30%, #000 60%, transparent 100%);
     pointer-events: none;
 }
 
@@ -3637,7 +3624,7 @@ body:has(.mjb-cd-savebar) .back-to-top {
     .mjb-fband {
         flex-direction: column;
         align-items: flex-start;
-        background: linear-gradient(170deg, var(--primary-dark) 0%, var(--primary) 45%, #0d9488 62%, #fb923c 85%, var(--accent) 100%);
+        background: linear-gradient(172deg, var(--primary-dark) 0%, var(--primary) 45%, #0d9488 68%, #5eead4 77%, #fed7aa 84%, #fb923c 92%, var(--accent) 100%);
     }
 
     .mjb-fband .mjb-fband__btn {

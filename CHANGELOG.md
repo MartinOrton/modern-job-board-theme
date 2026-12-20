@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.164] - 2026-12-20
+
+### Changed
+- Plan band: a light teal and a light orange now lead into the orange on the right (on phones lower down, so the text stays on teal); the dot pattern is gone; and the faint border and 1px edge shadow are removed, which showed as a thin dark rim against the orange.
+
 ## [0.9.0-beta.163] - 2026-12-20
 
 ### Changed
