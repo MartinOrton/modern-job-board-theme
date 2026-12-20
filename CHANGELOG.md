@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.161] - 2026-12-20
+
+### Changed
+- Pro feature cards (the orange icons) hover in orange: the top border, the pointer spotlight, the edge and the shadow, on the home page, the Features page and the "More features" rows. Other cards keep their teal hover.
+
 ## [0.9.0-beta.160] - 2026-12-19
 
 ### Fixed

@@ -563,6 +563,20 @@ body.home .feature-card.mjb-fcard--pro:hover .feature-icon {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 20px -12px rgba(249, 115, 22, 0.85);
 }
 
+/* Pro cards hover in orange: the top border, the pointer spotlight, the edge and the shadow. */
+body.home .feature-card.mjb-fcard--pro::before {
+    background: linear-gradient(120deg, var(--accent), #fb923c);
+}
+
+body.home .feature-card.mjb-fcard--pro::after {
+    background: radial-gradient(20rem circle at var(--mjb-mx, 85%) var(--mjb-my, 0%), rgba(249, 115, 22, 0.14), transparent 62%);
+}
+
+body.home .feature-card.mjb-fcard--pro:hover {
+    border-color: rgba(249, 115, 22, 0.35);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 32px 64px -32px rgba(194, 65, 12, 0.38);
+}
+
 body.home .feature-card.mjb-fcard--business .feature-icon {
     background: rgba(11, 95, 88, 0.12);
     color: var(--primary-dark);

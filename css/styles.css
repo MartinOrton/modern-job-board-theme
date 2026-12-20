@@ -3339,6 +3339,20 @@ body:has(.mjb-cd-savebar) .back-to-top {
     background: linear-gradient(180deg, rgba(224, 242, 241, 0.7) 0%, #fff 42%);
 }
 
+/* Pro cards hover in orange: the top border, the pointer spotlight, the edge and the shadow. */
+.mjb-feature-tile.mjb-fcard--pro::before {
+    background: linear-gradient(120deg, var(--accent), #fb923c);
+}
+
+.mjb-feature-tile.mjb-fcard--pro::after {
+    background: radial-gradient(20rem circle at var(--mjb-mx, 85%) var(--mjb-my, 0%), rgba(249, 115, 22, 0.14), transparent 62%);
+}
+
+.mjb-feature-tile.mjb-fcard--pro:hover {
+    border-color: rgba(249, 115, 22, 0.35);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 32px 64px -32px rgba(194, 65, 12, 0.38);
+}
+
 /* Summary and points: a sentence, then short ticked points in the plan's colour. */
 .mjb-fcard .feature-summary,
 .mjb-fcard .mjb-feature-tile__text:has(+ .mjb-feature-tile__points) {
