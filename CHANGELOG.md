@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.163] - 2026-12-20
+
+### Changed
+- Plan band: the background turns orange over the right quarter (through a lighter orange, so the blend stays clean), and on phones over the bottom, where the button sits. Compare Plans is now white with orange text and an orange light sweep, so it stands out against the orange.
+
 ## [0.9.0-beta.162] - 2026-12-20
 
 ### Changed

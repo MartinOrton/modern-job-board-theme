@@ -3420,8 +3420,9 @@ body:has(.mjb-cd-savebar) .back-to-top {
     transition-delay: 0.12s;
 }
 
-/* Plan band under the home page grid: deep teal with an orange glow, an
-   orange trophy, the plan badges inline and an orange call to action. */
+/* Plan band under the home page grid: deep teal turning orange over the right
+   quarter, an orange trophy, the plan badges inline and a white call to action
+   with orange text, so it stands out against the orange. */
 .mjb-fband {
     position: relative;
     isolation: isolate;
@@ -3433,26 +3434,28 @@ body:has(.mjb-cd-savebar) .back-to-top {
     padding: 1.75rem 2rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1.5rem;
-    background: linear-gradient(115deg, var(--primary-dark) 0%, var(--primary) 58%, #0d9488 100%);
+    /* A lighter orange between the teal and the accent keeps the blend clean
+       (teal mixed straight into orange turns brown). */
+    background: linear-gradient(105deg, var(--primary-dark) 0%, var(--primary) 45%, #0d9488 62%, #fb923c 82%, var(--accent) 100%);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 28px 56px -30px rgba(11, 95, 88, 0.75);
 }
 
-/* Orange and teal light drifting behind the content. */
+/* Teal and warm light drifting behind the content. */
 .mjb-fband::before {
     content: "";
     position: absolute;
     inset: -40% -10%;
     z-index: -2;
     background:
-        radial-gradient(32% 70% at 88% 50%, rgba(249, 115, 22, 0.55), transparent 70%),
         radial-gradient(26% 60% at 8% 0%, rgba(20, 184, 166, 0.55), transparent 70%),
-        radial-gradient(22% 50% at 55% 110%, rgba(255, 255, 255, 0.14), transparent 70%);
+        radial-gradient(28% 70% at 92% 30%, rgba(255, 237, 213, 0.35), transparent 70%),
+        radial-gradient(22% 50% at 45% 110%, rgba(255, 255, 255, 0.14), transparent 70%);
     filter: blur(28px);
     animation: mjb-aurora-drift 18s ease-in-out infinite alternate;
     pointer-events: none;
 }
 
-/* A fine dot grid, fading in towards the button. */
+/* A fine dot grid across the middle, where the teal meets the orange. */
 .mjb-fband::after {
     content: "";
     position: absolute;
@@ -3460,8 +3463,8 @@ body:has(.mjb-cd-savebar) .back-to-top {
     z-index: -1;
     background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
     background-size: 18px 18px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 60%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 30%, #000 60%, transparent 100%);
     pointer-events: none;
 }
 
@@ -3541,11 +3544,11 @@ body:has(.mjb-cd-savebar) .back-to-top {
     padding: 0.95rem 1.6rem;
     border: 0;
     border-radius: 0.9rem;
-    background: linear-gradient(135deg, var(--accent) 0%, #fb923c 100%);
-    color: #fff;
+    background: #fff;
+    color: #c2410c;
     font-size: 1rem;
     font-weight: 600;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 30px -12px rgba(249, 115, 22, 0.85);
+    box-shadow: inset 0 -2px 0 rgba(249, 115, 22, 0.15), 0 16px 30px -12px rgba(124, 45, 18, 0.6);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
 }
 
@@ -3557,7 +3560,7 @@ body:has(.mjb-cd-savebar) .back-to-top {
     bottom: 0;
     left: -60%;
     width: 45%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(100deg, transparent, rgba(249, 115, 22, 0.22), transparent);
     transform: skewX(-18deg);
     animation: mjb-fband-shine 4.5s ease-in-out infinite;
     pointer-events: none;
@@ -3565,10 +3568,9 @@ body:has(.mjb-cd-savebar) .back-to-top {
 
 .mjb-fband .mjb-fband__btn:hover,
 .mjb-fband .mjb-fband__btn:focus-visible {
-    color: #fff;
-    filter: brightness(1.05);
+    color: var(--accent);
     transform: translateY(-2px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 22px 36px -14px rgba(249, 115, 22, 0.95);
+    box-shadow: inset 0 -2px 0 rgba(249, 115, 22, 0.2), 0 22px 36px -14px rgba(124, 45, 18, 0.7);
 }
 
 .mjb-fband .mjb-fband__btn:focus-visible {
@@ -3635,6 +3637,7 @@ body:has(.mjb-cd-savebar) .back-to-top {
     .mjb-fband {
         flex-direction: column;
         align-items: flex-start;
+        background: linear-gradient(170deg, var(--primary-dark) 0%, var(--primary) 45%, #0d9488 62%, #fb923c 85%, var(--accent) 100%);
     }
 
     .mjb-fband .mjb-fband__btn {
