@@ -1075,13 +1075,10 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
     border: 1px solid var(--border);
     border-radius: 1rem;
     background: #fff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.mjb-kb-topic:hover {
-    border-color: rgba(15, 118, 110, 0.35);
-    box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.35);
-}
+/* Hover: see the article cards below (the same wash and border). */
 
 .mjb-kb-topic__head {
     display: flex;
@@ -1211,10 +1208,29 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.mjb-kb-card__link,
+.mjb-kb-list__link {
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+/* These are whole-card links: no text-link line. The plugin's line
+   (mjb-shared.css) reaches any link inside an "mjb-" class, and is meant
+   to be switched off like this. */
+.mjb-kb-card__link::after,
+.mjb-kb-list__link::after {
+    content: none;
+}
+
+/* Hover: a light teal wash (as the docs search suggestions) and a teal
+   border (as the feature cards); no shadow. The topic cards match. */
 .mjb-kb-card__link:hover,
-.mjb-kb-list__link:hover {
-    border-color: rgba(15, 118, 110, 0.35);
-    box-shadow: 0 12px 28px -20px rgba(15, 23, 42, 0.35);
+.mjb-kb-card__link:focus-visible,
+.mjb-kb-list__link:hover,
+.mjb-kb-list__link:focus-visible,
+.mjb-kb-topic:hover {
+    border-color: rgba(15, 118, 110, 0.45);
+    background: linear-gradient(var(--primary-light), var(--primary-light)), #fff;
+    box-shadow: none;
 }
 
 .mjb-kb-card__topic {

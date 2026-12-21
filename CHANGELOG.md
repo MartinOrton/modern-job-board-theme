@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.168] - 2026-12-22
+
+### Fixed
+- Docs: hovering an article card (docs home, topic pages) drew a dark line under it. It was the plugin's text-link line (Modern Job Board's mjb-shared.css reaches any link inside an "mjb-" class), now off for these whole-card links. Hover is now a light teal wash and a teal border with no shadow, on the article cards, the topic article lists and the topic cards.
+
 ## [0.9.0-beta.167] - 2026-12-21
 
 ### Changed
