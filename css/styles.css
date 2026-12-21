@@ -3520,49 +3520,21 @@ body:has(.mjb-cd-savebar) .back-to-top {
     line-height: 1.5;
 }
 
+/* The site's .btn-white, with orange text to suit the band's orange end.
+   Hover is the standard .btn-white one: a border and darker text, no lift. */
 .mjb-fband .mjb-fband__btn {
-    position: relative;
-    overflow: hidden;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     margin-left: auto;
-    padding: 0.95rem 1.6rem;
-    border: 0;
-    border-radius: 0.9rem;
-    background: #fff;
     color: #c2410c;
-    font-size: 1rem;
-    font-weight: 600;
-    box-shadow: inset 0 -2px 0 rgba(249, 115, 22, 0.15), 0 16px 30px -12px rgba(124, 45, 18, 0.6);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
-}
-
-/* A light sweep across the button every few seconds, and on hover. */
-.mjb-fband .mjb-fband__btn::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -60%;
-    width: 45%;
-    background: linear-gradient(100deg, transparent, rgba(249, 115, 22, 0.22), transparent);
-    transform: skewX(-18deg);
-    animation: mjb-fband-shine 4.5s ease-in-out infinite;
-    pointer-events: none;
 }
 
 .mjb-fband .mjb-fband__btn:hover,
 .mjb-fband .mjb-fband__btn:focus-visible {
-    color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: inset 0 -2px 0 rgba(249, 115, 22, 0.2), 0 22px 36px -14px rgba(124, 45, 18, 0.7);
-}
-
-.mjb-fband .mjb-fband__btn:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
+    border-color: #9a3412;
+    color: #9a3412;
 }
 
 .mjb-fband__btn svg {
@@ -3589,16 +3561,6 @@ body:has(.mjb-cd-savebar) .back-to-top {
     70%, 100% {
         opacity: 0;
         transform: scale(1.25);
-    }
-}
-
-@keyframes mjb-fband-shine {
-    0%, 60% {
-        left: -60%;
-    }
-
-    85%, 100% {
-        left: 130%;
     }
 }
 
@@ -3636,13 +3598,11 @@ body:has(.mjb-cd-savebar) .back-to-top {
     .mjb-fcard.is-filtered-in,
     .mjb-fband::before,
     .mjb-fband__icon,
-    .mjb-fband__icon::after,
-    .mjb-fband .mjb-fband__btn::before {
+    .mjb-fband__icon::after {
         animation: none;
     }
 
-    .mjb-fband__icon::after,
-    .mjb-fband .mjb-fband__btn::before {
+    .mjb-fband__icon::after {
         display: none;
     }
 }

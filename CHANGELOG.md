@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.165] - 2026-12-21
+
+### Changed
+- Plan band: Compare Plans is the site's white button (`.btn-white`) with orange text, and uses its standard hover (a darker orange border and text). The lift, glow and light sweep are gone.
+
 ## [0.9.0-beta.164] - 2026-12-20
 
 ### Changed

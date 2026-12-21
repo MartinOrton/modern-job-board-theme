@@ -658,7 +658,7 @@ function mjb_theme_feature_grid_extras( $content, $cards ) {
 			'<span class="mjb-fbadge mjb-fbadge--business">' . esc_html__( 'Business', 'modern-job-board-theme' ) . '</span>'
 		) . '</strong>'
 		. '<span class="mjb-fband__sub">' . esc_html__( 'Start free on your own WordPress site, and add Pro or Business when you need them.', 'modern-job-board-theme' ) . '</span></div>'
-		. '<a class="btn mjb-fband__btn" href="#pricing">' . esc_html__( 'Compare Plans', 'modern-job-board-theme' ) . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>';
+		. '<a class="btn btn-white mjb-fband__btn" href="#pricing">' . esc_html__( 'Compare Plans', 'modern-job-board-theme' ) . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>';
 
 	$close   = strpos( $content, '>', $end ) + 1;
 	$content = substr_replace( $content, $band, $close, 0 );
