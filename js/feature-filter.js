@@ -49,11 +49,55 @@
         }
     }
 
+    function gridFor(bar) {
+        var grid = bar.nextElementSibling;
+        while (grid && !grid.matches('.features-grid, .mjb-feature-grid')) {
+            grid = grid.nextElementSibling;
+        }
+        return grid;
+    }
+
+    /*
+     * Same as a dashboard tab whose content is already loaded: the button
+     * changes at once, a spinner shows for 420 ms, then the cards.
+     */
+    function applyHeld(bar, filter) {
+        var grid = gridFor(bar);
+        if (!grid) {
+            apply(bar, filter);
+            return;
+        }
+        Array.prototype.forEach.call(bar.querySelectorAll('[data-mjb-filter]'), function (button) {
+            var active = button.getAttribute('data-mjb-filter') === filter;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        var hold = grid.previousElementSibling && grid.previousElementSibling.classList.contains('mjb-fhold') ? grid.previousElementSibling : null;
+        if (!hold) {
+            hold = document.createElement('div');
+            hold.className = 'mjb-fhold';
+            hold.setAttribute('role', 'status');
+            hold.innerHTML = '<span class="mjb-fhold__spin" aria-hidden="true"></span><span class="screen-reader-text">Loading…</span>';
+            grid.parentNode.insertBefore(hold, grid);
+        }
+        if (bar._mjbHoldTimer) {
+            window.clearTimeout(bar._mjbHoldTimer);
+        }
+        hold.hidden = false;
+        grid.hidden = true;
+        bar._mjbHoldTimer = window.setTimeout(function () {
+            bar._mjbHoldTimer = null;
+            hold.hidden = true;
+            grid.hidden = false;
+            apply(bar, filter);
+        }, 420);
+    }
+
     document.addEventListener('click', function (event) {
         var button = event.target && event.target.closest ? event.target.closest('[data-mjb-filter]') : null;
         var bar = button ? button.closest('.mjb-ffilter') : null;
-        if (bar) {
-            apply(bar, button.getAttribute('data-mjb-filter'));
+        if (bar && button.getAttribute('aria-pressed') !== 'true') {
+            applyHeld(bar, button.getAttribute('data-mjb-filter'));
         }
     });
 

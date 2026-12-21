@@ -5754,3 +5754,34 @@ body:not(.mjb-demo) a.btn:hover > svg:last-child,
         height: 1.15rem;
     }
 }
+
+/* Feature filter: the plugin dashboard's spinner (mjb-page-hold) while the
+   cards change, in the theme's colours (js/feature-filter.js). */
+.mjb-fhold {
+    display: grid;
+    place-items: center;
+    min-height: 16rem;
+}
+
+.mjb-fhold[hidden],
+.features-grid[hidden],
+.mjb-feature-grid[hidden] {
+    display: none;
+}
+
+.mjb-fhold__spin {
+    display: block;
+    width: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    border: 3px solid color-mix(in srgb, var(--primary) 18%, transparent);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: mjb-fhold-spin 0.65s linear infinite;
+}
+
+@keyframes mjb-fhold-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.166] - 2026-12-21
+
+### Changed
+- Feature filter (home page and Features page): choosing a category shows the dashboard's spinner briefly, then the cards, as a dashboard tab does.
+
 ## [0.9.0-beta.165] - 2026-12-21
 
 ### Changed
