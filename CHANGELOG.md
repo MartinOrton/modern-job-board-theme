@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.167] - 2026-12-21
+
+### Changed
+- Docs (Screening questions) and the Employer & candidate accounts feature page: follow-up questions and the 20-question limit (Modern Job Board 0.9.0-beta.287). One-time step `mjb_theme_site_screening_followups` updates the existing pages.
+
 ## [0.9.0-beta.166] - 2026-12-21
 
 ### Changed

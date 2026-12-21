@@ -21,7 +21,27 @@
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
-<p>A job can have up to 10 questions, and a multiple-choice question up to 10 choices. Deleting a question asks for confirmation first.</p>
+<p>A job can have up to 20 questions, and a multiple-choice question up to 10 choices. Deleting a question asks for confirmation first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"follow-up-questions"} -->
+<h2 id="follow-up-questions" class="wp-block-heading">Follow-up questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A follow-up is asked only after a given answer to an earlier Yes / No or multiple-choice question. For example, ask <em>How many years of React experience do you have?</em> only when the candidate answers Yes to <em>Do you know React?</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>On the question, select <strong>Add Follow-up</strong>. The new question is added below it, already linked.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Or, on any later question, choose the question under <strong>Ask this question</strong>, then the answer under <strong>When the answer is</strong>. For a multiple-choice question, tick every answer that should ask it.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>A follow-up can have follow-ups of its own, and it is indented under its question so the link is easy to see. If you move a follow-up above its question, or delete the question, it is asked always and a note says so.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"answer-types"} -->
@@ -41,7 +61,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>When a candidate applies to a job with questions, a short form asks them before the application is sent. Required questions must be answered; the others can be skipped. Their answers are stored with the application, so changing the questions later does not change what earlier candidates said.</p>
+<p>When a candidate applies to a job with questions, a short form asks them before the application is sent. Required questions must be answered; the others can be skipped. A follow-up appears as soon as the answer that asks it is chosen, and goes away if that answer changes: one that wasn't asked is never required or sent. Their answers are stored with the application, so changing the questions later does not change what earlier candidates said.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"reading-the-answers"} -->
@@ -57,7 +77,7 @@
 <!-- /wp:table -->
 
 <!-- wp:paragraph -->
-<p>Select the label to see every question and answer, with each missed must-have marked. The same answers, with the summary, are in the <strong>New Application</strong> email the recruiter gets. Screening answers are included when you export a candidate's data and removed when you erase it.</p>
+<p>Select the label to see every question and answer, with each missed must-have marked and each follow-up's answer indented under its question. A follow-up's must-have answer counts only when the candidate was asked it. The same answers, with the summary, are in the <strong>New Application</strong> email the recruiter gets. Screening answers are included when you export a candidate's data and removed when you erase it.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

@@ -378,6 +378,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_card_points_v1', 'mjb_theme_site_card_points' );
 	// Again for Private CVs, whose heading holds the [mjb_doc plural] label; done cards are skipped.
 	mjb_theme_site_once( 'mjb_theme_card_points_v2', 'mjb_theme_site_card_points' );
+	mjb_theme_site_once( 'mjb_theme_screening_followups_v1', 'mjb_theme_site_screening_followups' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -789,6 +790,84 @@ function mjb_theme_site_pay_filter() {
 			),
 		)
 	);
+}
+
+/**
+ * Docs and feature page: follow-up screening questions and the 20-question
+ * limit (Modern Job Board 0.9.0-beta.287), as in inc/kb/screening-questions.html,
+ * inc/kb/manifest.json and inc/feature-content.json.
+ *
+ * @return string
+ */
+function mjb_theme_site_screening_followups() {
+	$out  = array();
+	$docs = get_page_by_path( 'screening-questions', OBJECT, 'mjb_kb' );
+	$out[] = 'docs ' . mjb_theme_site_replace_in(
+		$docs,
+		array(
+			array(
+				'<p>A job can have up to 10 questions, and a multiple-choice question up to 10 choices. Deleting a question asks for confirmation first.</p>
+<!-- /wp:paragraph -->',
+				'<p>A job can have up to 20 questions, and a multiple-choice question up to 10 choices. Deleting a question asks for confirmation first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"follow-up-questions"} -->
+<h2 id="follow-up-questions" class="wp-block-heading">Follow-up questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A follow-up is asked only after a given answer to an earlier Yes / No or multiple-choice question. For example, ask <em>How many years of React experience do you have?</em> only when the candidate answers Yes to <em>Do you know React?</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>On the question, select <strong>Add Follow-up</strong>. The new question is added below it, already linked.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Or, on any later question, choose the question under <strong>Ask this question</strong>, then the answer under <strong>When the answer is</strong>. For a multiple-choice question, tick every answer that should ask it.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>A follow-up can have follow-ups of its own, and it is indented under its question so the link is easy to see. If you move a follow-up above its question, or delete the question, it is asked always and a note says so.</p>
+<!-- /wp:paragraph -->',
+			),
+			array(
+				'Required questions must be answered; the others can be skipped. Their answers',
+				'Required questions must be answered; the others can be skipped. A follow-up appears as soon as the answer that asks it is chosen, and goes away if that answer changes: one that wasn\'t asked is never required or sent. Their answers',
+			),
+			array(
+				'<p>Select the label to see every question and answer, with each missed must-have marked.',
+				'<p>Select the label to see every question and answer, with each missed must-have marked and each follow-up\'s answer indented under its question. A follow-up\'s must-have answer counts only when the candidate was asked it.',
+			),
+		)
+	);
+
+	// The docs card text (excerpt).
+	if ( $docs instanceof WP_Post && 'Ask candidates up to 10 questions when they apply, flag must-have answers, and read the answers with each application.' === $docs->post_excerpt ) {
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $docs->ID,
+					'post_excerpt' => 'Ask candidates up to 20 questions when they apply, with follow-ups after a given answer, flag must-have answers, and read the answers with each application.',
+				)
+			)
+		);
+		$out[] = 'excerpt updated';
+	}
+
+	$features = function_exists( 'mjb_theme_get_features_page' ) ? mjb_theme_get_features_page() : null;
+	$feature  = $features instanceof WP_Post ? get_page_by_path( get_page_uri( $features ) . '/employer-candidate-accounts' ) : null;
+	$out[]    = 'feature ' . mjb_theme_site_replace_in(
+		$feature,
+		array(
+			array(
+				'Recruiters add up to 10 questions to a job in the Post a Job form, and candidates answer them when they apply.',
+				'Recruiters add up to 20 questions to a job in the Post a Job form, including follow-ups asked only after a given answer, and candidates answer them when they apply.',
+			),
+		)
+	);
+
+	return implode( ', ', $out );
 }
 
 /**
