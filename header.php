@@ -109,7 +109,7 @@ $logo_url      = home_url( '/' );
                     <a href="<?php echo esc_url( $home_developers ); ?>">Developers</a>
                     <a href="<?php echo esc_url( $home_pricing ); ?>">Pricing</a>
                     <a href="<?php echo esc_url( home_url( '/jobs/' ) ); ?>" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Live Demo</a>
-                    <a href="<?php echo esc_url( home_url( '/#pricing' ) ); ?>" class="btn btn-primary btn-sm">Get Started Free</a>
+                    <a href="<?php echo esc_url( mjb_theme_get_started_url() ); ?>" class="btn btn-primary btn-sm">Get Started Free</a>
                 </div>
             <?php endif; ?>
 
@@ -206,7 +206,7 @@ $logo_url      = home_url( '/' );
                 <a href="<?php echo esc_url( $home_developers ); ?>" class="mobile-link">Developers</a>
                 <a href="<?php echo esc_url( $home_pricing ); ?>" class="mobile-link">Pricing</a>
                 <a href="<?php echo esc_url( home_url( '/jobs/' ) ); ?>" class="mobile-link" target="_blank" rel="noopener noreferrer">Live Demo</a>
-                <a href="<?php echo esc_url( home_url( '/#pricing' ) ); ?>" class="btn btn-primary mobile-btn">Get Started Free</a>
+                <a href="<?php echo esc_url( mjb_theme_get_started_url() ); ?>" class="btn btn-primary mobile-btn">Get Started Free</a>
             <?php endif; ?>
         </div>
     </nav>

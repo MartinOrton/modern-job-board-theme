@@ -1483,3 +1483,242 @@ body.home .faq-answer {
         transform: none;
     }
 }
+
+/* =====================================================================
+   0.9.0-beta.169: screenshot hero, product tour, steps, short features grid
+   ===================================================================== */
+body.home section.section:not(.hero):not(.stats-section) {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+}
+
+body.home .stats-section + .section:not(.hero) {
+    padding-top: 6.5rem !important;
+}
+
+body.home .mjb-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+body.home .mjb-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+body.home .mjb-trust svg,
+body.home .mjb-tour__ticks svg {
+    flex: none;
+    color: var(--primary);
+}
+
+/* The screenshot takes the place of the drawn card, so its chip goes too. */
+body.home .hero-visual.mjb-hero-shot::after {
+    display: none;
+}
+
+.mjb-shot {
+    overflow: hidden;
+    border: 1px solid rgba(15, 118, 110, 0.18);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 34px 70px -34px rgba(11, 95, 88, 0.55);
+}
+
+.mjb-shot__bar {
+    display: flex;
+    gap: 6px;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+}
+
+.mjb-shot__bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.mjb-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mjb-hero-note {
+    position: absolute;
+    right: -1.25rem;
+    bottom: -2.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.45);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.mjb-hero-note strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+body.home .mjb-hero-note .feature-icon {
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 0;
+}
+
+.mjb-tour__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 2.6rem;
+    align-items: center;
+}
+
+.mjb-tour__panel[hidden] {
+    display: none;
+}
+
+.mjb-tour__text h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.mjb-tour__text p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+}
+
+.mjb-tour__ticks {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+}
+
+.mjb-tour__ticks li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.mjb-tour__tabs .mjb-ffilter__btn {
+    padding: 0.6rem 1.25rem;
+}
+
+.mjb-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mjb-steps .feature-card {
+    min-height: 0;
+}
+
+.mjb-steps .feature-summary {
+    margin-bottom: 0;
+}
+
+.features-grid.is-short .mjb-fcard--extra {
+    display: none;
+}
+
+.mjb-fmore {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.mjb-fmore .btn {
+    font-family: inherit;
+}
+
+.mjb-fmore svg {
+    transition: transform 0.3s ease;
+}
+
+.mjb-fmore button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.mjb-home-cta .mjb-fband {
+    margin: 0;
+}
+
+@media (max-width: 1023px) {
+    /* The hero's text is centred here. */
+    body.home .mjb-trust {
+        justify-content: center;
+    }
+
+    .mjb-hero-note {
+        right: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .mjb-tour__panel,
+    .mjb-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mjb-tour__panel {
+        gap: 1.6rem;
+    }
+}
+
+@media (max-width: 767px) {
+    body.home section.section:not(.hero):not(.stats-section) {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    body.home .stats-section + .section:not(.hero) {
+        padding-top: 5rem !important;
+    }
+
+    /* Three short tabs fit without scrolling. */
+    .mjb-tour__tabs {
+        justify-content: center;
+        gap: 0.4rem;
+        margin-right: 0;
+        margin-left: 0;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .mjb-tour__tabs .mjb-ffilter__btn {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mjb-fmore svg {
+        transition: none;
+    }
+}

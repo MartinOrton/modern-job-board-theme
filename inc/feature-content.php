@@ -616,22 +616,44 @@ add_action( 'wp_head', 'mjb_theme_faq_schema', 21 );
  * unless an SEO plugin is active and already writes one.
  */
 function mjb_theme_meta_description() {
-	if ( ! is_singular() || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || class_exists( 'The_SEO_Framework\Load' ) ) {
+	if ( ! is_singular() || mjb_theme_has_seo_plugin() ) {
 		return;
 	}
 
-	$post = get_queried_object();
+	$text = mjb_theme_meta_text( get_queried_object() );
 
+	if ( '' !== $text ) {
+		echo '<meta name="description" content="' . esc_attr( $text ) . '">' . "\n";
+	}
+}
+add_action( 'wp_head', 'mjb_theme_meta_description', 1 );
+
+/**
+ * Whether an SEO plugin writes the page's meta tags.
+ *
+ * @return bool
+ */
+function mjb_theme_has_seo_plugin() {
+	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || class_exists( 'The_SEO_Framework\Load' );
+}
+
+/**
+ * A page's description for search engines and shared links: its excerpt, cut
+ * to about 160 characters.
+ *
+ * @param WP_Post|mixed $post Post.
+ * @return string '' without an excerpt.
+ */
+function mjb_theme_meta_text( $post ) {
 	if ( ! $post instanceof WP_Post || '' === trim( (string) $post->post_excerpt ) ) {
-		return;
+		return '';
 	}
 
 	$text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( mjb_theme_doc_text( $post->post_excerpt ) ) ) );
 
 	if ( function_exists( 'mb_strlen' ) && mb_strlen( $text ) > 160 ) {
-		$text = rtrim( mb_substr( $text, 0, 157 ), " ,.;:" ) . '…';
+		$text = rtrim( mb_substr( $text, 0, 157 ), ' ,.;:' ) . '…';
 	}
 
-	echo '<meta name="description" content="' . esc_attr( $text ) . '">' . "\n";
+	return $text;
 }
-add_action( 'wp_head', 'mjb_theme_meta_description', 1 );

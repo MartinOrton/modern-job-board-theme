@@ -188,7 +188,7 @@ function mjb_theme_register_blocks() {
 				array(
 					array(
 						'text'  => __( 'Get Started Free', 'modern-job-board-theme' ),
-						'url'   => home_url( '/#pricing' ),
+						'url'   => mjb_theme_get_started_url(),
 						'class' => 'mjb-btn mjb-btn-primary',
 					),
 					array(
@@ -339,7 +339,7 @@ function mjb_theme_cta_blocks() {
 		array(
 			array(
 				'text'  => __( 'Get Started Free', 'modern-job-board-theme' ),
-				'url'   => home_url( '/#pricing' ),
+				'url'   => mjb_theme_get_started_url(),
 				'class' => 'mjb-btn mjb-btn-primary',
 			),
 			array(
@@ -571,7 +571,7 @@ function mjb_theme_feature_hero_blocks( $slug, $title = '', $description = '' ) 
 		array(
 			array(
 				'text'  => $copy['primary'],
-				'url'   => home_url( '/#pricing' ),
+				'url'   => __( 'Get Started Free', 'modern-job-board-theme' ) === $copy['primary'] ? mjb_theme_get_started_url() : home_url( '/#pricing' ),
 				'class' => 'mjb-btn mjb-btn-primary mjb-btn-lg',
 			),
 			array(

@@ -96,8 +96,47 @@
     document.addEventListener('click', function (event) {
         var button = event.target && event.target.closest ? event.target.closest('[data-mjb-filter]') : null;
         var bar = button ? button.closest('.mjb-ffilter') : null;
-        if (bar && button.getAttribute('aria-pressed') !== 'true') {
+        var short = bar ? gridFor(bar) : null;
+        short = short && short.classList.contains('is-short') ? short : null;
+        if (bar && (short || button.getAttribute('aria-pressed') !== 'true')) {
+            // A category, or All Features, means every card it holds.
+            if (short) {
+                setMore(short, true);
+            }
             applyHeld(bar, button.getAttribute('data-mjb-filter'));
+        }
+    });
+
+    /* Home page: the essentials, then "Show All Features". */
+    function setMore(grid, open) {
+        var wrap = grid.nextElementSibling;
+        var button = wrap && wrap.classList.contains('mjb-fmore') ? wrap.querySelector('button') : null;
+        grid.classList.toggle('is-short', !open);
+        if (button) {
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            button.querySelector('span').textContent = button.getAttribute(open ? 'data-mjb-less' : 'data-mjb-more');
+        }
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target && event.target.closest ? event.target.closest('.mjb-fmore button') : null;
+        var grid = button ? button.closest('.mjb-fmore').previousElementSibling : null;
+        if (!grid || grid.hidden) {
+            return;
+        }
+        var open = grid.classList.contains('is-short');
+        var bar = grid.parentNode.querySelector('.mjb-ffilter');
+        setMore(grid, open);
+        if (bar) {
+            // Fewer: back to the start of the list, with no category chosen.
+            apply(bar, 'all');
+        }
+        if (open && !reduce) {
+            Array.prototype.forEach.call(grid.querySelectorAll('.mjb-fcard--extra'), function (card) {
+                card.classList.add('is-filtered-in');
+            });
+        } else if (!open && bar) {
+            bar.scrollIntoView({ block: 'center', behavior: 'auto' });
         }
     });
 

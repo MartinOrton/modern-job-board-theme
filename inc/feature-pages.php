@@ -321,7 +321,7 @@ function mjb_theme_feature_cta() {
 		'<div class="mjb-feature-cta"><div class="mjb-feature-cta__text"><h2 class="mjb-feature-cta__title">%1$s</h2><p>%2$s</p></div><div class="mjb-feature-cta__actions"><a class="btn btn-primary" href="%3$s">%4$s</a><a class="btn btn-outline" href="%5$s" target="_blank" rel="noopener noreferrer">%6$s</a></div></div>',
 		esc_html__( 'Ready to run your own job board?', 'modern-job-board-theme' ),
 		esc_html__( 'Start free on your own WordPress site, or try every feature in the live demo first.', 'modern-job-board-theme' ),
-		esc_url( home_url( '/#pricing' ) ),
+		esc_url( mjb_theme_get_started_url() ),
 		esc_html__( 'Get Started Free', 'modern-job-board-theme' ),
 		esc_url( home_url( '/jobs/' ) ),
 		esc_html__( 'Live Demo', 'modern-job-board-theme' )
@@ -660,8 +660,17 @@ function mjb_theme_feature_grid_extras( $content, $cards ) {
 		. '<span class="mjb-fband__sub">' . esc_html__( 'Start free on your own WordPress site, and add Pro or Business when you need them.', 'modern-job-board-theme' ) . '</span></div>'
 		. '<a class="btn btn-white mjb-fband__btn" href="#pricing">' . esc_html__( 'Compare Plans', 'modern-job-board-theme' ) . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>';
 
-	$close   = strpos( $content, '>', $end ) + 1;
-	$content = substr_replace( $content, $band, $close, 0 );
+	$close = strpos( $content, '>', $end ) + 1;
+	$extra = count( array_filter( array_column( $cards, 'slug' ), 'mjb_theme_home_card_is_extra' ) );
+
+	// The essentials first, and a button for the rest.
+	if ( $extra && $extra < count( $cards ) ) {
+		$band    = mjb_theme_home_more_button( count( $cards ) ) . $band;
+		$content = substr_replace( $content, $band, $close, 0 );
+		$content = substr_replace( $content, preg_replace( '/\bfeatures-grid\b/', 'features-grid is-short', $grid[0][0], 1 ), $start, strlen( $grid[0][0] ) );
+	} else {
+		$content = substr_replace( $content, $band, $close, 0 );
+	}
 
 	return substr_replace( $content, mjb_theme_feature_filter( $cards ), $start, 0 );
 }
@@ -741,6 +750,12 @@ function mjb_theme_feature_card_links( $content ) {
 		// Tag, plan and New badges first in the card, and the categories for the filter.
 		$meta    = mjb_theme_feature_meta( $card['slug'], $card['title'] );
 		$open    = mjb_theme_feature_card_open( $card['open'], $meta );
+
+		// All but the essentials wait behind "Show All Features".
+		if ( mjb_theme_home_card_is_extra( $card['slug'] ) ) {
+			$open = preg_replace( '/\bmjb-fcard\b/', 'mjb-fcard mjb-fcard--extra', $open, 1 );
+		}
+
 		$content = substr_replace( $content, $open . mjb_theme_feature_badges( $meta ), $card['start'], strlen( $card['open'] ) );
 	}
 

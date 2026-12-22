@@ -2,6 +2,19 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.169] - 2026-12-22
+
+### Added
+- Home page: a product tour (Job Seekers, Recruiters, Board Owners) with the dashboard's spinner between tabs, a three-step "How it works" section and a closing call to action. One-time step `mjb_theme_site_home_v2`; the page before it stays in the page's revisions.
+- Open Graph and Twitter card tags on pages and posts (skipped when an SEO plugin is active), with a share image, and a search description for the home page.
+- Job Buddy: on the marketing pages it greets people choosing a plugin, and it knows the plugin's features, plans and prices.
+- Footer: Pay Transparency and Hiring Pipeline in the Features column.
+
+### Changed
+- Home page: the hero shows the real jobs page instead of a drawn card, and the badge no longer shows the beta version; new stats; six features first with "Show All 18 Features"; Pricing comes before Developers; a shorter Developers section with a corrected JSON sample; clearer wording in the comparison and plans.
+- "Get Started Free" goes to the installation article (`mjb_theme_get_started_url()`) instead of the pricing section, in the header, menus and pages.
+- Phones: Job Buddy's message no longer opens over the marketing pages.
+
 ## [0.9.0-beta.168] - 2026-12-22
 
 ### Fixed

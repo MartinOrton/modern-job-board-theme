@@ -327,7 +327,7 @@ function mjb_theme_create_menus() {
 				),
 				array(
 					'title'   => __( 'Get Started Free', 'modern-job-board-theme' ),
-					'url'     => home_url( '/#pricing' ),
+					'url'     => mjb_theme_get_started_url(),
 					'classes' => 'btn btn-primary btn-sm',
 				),
 			),

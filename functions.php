@@ -5,7 +5,7 @@
  * @package ModernJobBoardTheme
  */
 
-define( 'MJB_THEME_VERSION', '0.9.0-beta.168' );
+define( 'MJB_THEME_VERSION', '0.9.0-beta.169' );
 
 if ( ! function_exists( 'mjb_theme_setup' ) ) {
 	/**
@@ -699,6 +699,7 @@ require get_template_directory() . '/inc/blocks.php';
 /**
  * Menus managed under Appearance > Menus (walker, footer location, first-run menus).
  */
+require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/menus.php';
 
 /**

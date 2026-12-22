@@ -379,6 +379,9 @@ function mjb_theme_site_setup() {
 	// Again for Private CVs, whose heading holds the [mjb_doc plural] label; done cards are skipped.
 	mjb_theme_site_once( 'mjb_theme_card_points_v2', 'mjb_theme_site_card_points' );
 	mjb_theme_site_once( 'mjb_theme_screening_followups_v1', 'mjb_theme_site_screening_followups' );
+	mjb_theme_site_once( 'mjb_theme_home_v2_v1', 'mjb_theme_site_home_v2' );
+	mjb_theme_site_once( 'mjb_theme_get_started_links_v1', 'mjb_theme_site_get_started_links' );
+	mjb_theme_site_once( 'mjb_theme_footer_new_features_v1', 'mjb_theme_site_footer_new_features' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2457,4 +2460,152 @@ function mjb_theme_site_card_points() {
 	}
 
 	return 'home cards:' . $done;
+}
+
+/**
+ * Home page: the new section order, hero, product tour, steps and closing
+ * call to action (inc/home.php), and its description for search engines. The
+ * version before stays in the page's revisions.
+ *
+ * @return string
+ */
+function mjb_theme_site_home_v2() {
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+
+	if ( ! $front instanceof WP_Post ) {
+		return 'no-home';
+	}
+
+	$out = 'home:has-tour';
+
+	if ( false === strpos( $front->post_content, 'data-mjb-tour' ) ) {
+		$content = mjb_theme_home_v2_content( str_replace( "\r\n", "\n", trim( $front->post_content ) ) );
+
+		if ( is_wp_error( $content ) ) {
+			return 'home:unchanged (' . $content->get_error_message() . ')';
+		}
+
+		mjb_theme_site_save_content( $front_id, $content );
+		$out = 'home:updated';
+	}
+
+	if ( '' === trim( (string) $front->post_excerpt ) ) {
+		wp_update_post(
+			array(
+				'ID'           => $front_id,
+				'post_excerpt' => __( 'Run a professional job board on your own WordPress site. The free plugin has unlimited jobs, predictive search, dashboards, job alerts and private CVs.', 'modern-job-board-theme' ),
+			)
+		);
+	}
+
+	return $out;
+}
+
+/**
+ * "Get Started Free" buttons saved in pages, and in the main menu, go to
+ * mjb_theme_get_started_url() instead of the pricing section.
+ *
+ * @return string
+ */
+function mjb_theme_site_get_started_links() {
+	$url   = mjb_theme_get_started_url();
+	$pages = 0;
+	$items = 0;
+
+	foreach ( get_posts(
+		array(
+			'post_type'   => 'page',
+			'post_status' => array( 'publish', 'draft', 'private' ),
+			'numberposts' => -1,
+			's'           => 'Get Started Free',
+		)
+	) as $page ) {
+		$content = preg_replace( '~(<a\b[^>]*\bhref=")[^"]*#pricing("[^>]*>\s*(?:<svg\b(?:(?!</svg>).)*</svg>)?\s*Get Started Free\b)~s', '${1}' . esc_url( $url ) . '${2}', $page->post_content, -1, $count );
+
+		// A stray copy of the Private CVs page is left as it is.
+		if ( $count && is_string( $content ) && 'private-cvs' !== $page->post_name ) {
+			mjb_theme_site_save_content( $page->ID, $content );
+			++$pages;
+		}
+	}
+
+	$locations = get_nav_menu_locations();
+
+	foreach ( ! empty( $locations['primary'] ) ? (array) wp_get_nav_menu_items( $locations['primary'] ) : array() as $item ) {
+		if ( 'custom' === $item->type && 'Get Started Free' === $item->title && '#pricing' === substr( (string) $item->url, -8 ) ) {
+			update_post_meta( $item->ID, '_menu_item_url', esc_url_raw( $url ) );
+			++$items;
+		}
+	}
+
+	return 'pages:' . $pages . ' menu:' . $items;
+}
+
+/**
+ * Footer, Features column: Pay Transparency and Hiring Pipeline, after
+ * Private CVs.
+ *
+ * @return string
+ */
+function mjb_theme_site_footer_new_features() {
+	$locations = get_nav_menu_locations();
+	$menu_id   = isset( $locations['footer'] ) ? (int) $locations['footer'] : 0;
+	$items     = $menu_id ? (array) wp_get_nav_menu_items( $menu_id ) : array();
+	$after     = null;
+	$urls      = array();
+
+	foreach ( $items as $item ) {
+		$urls[] = untrailingslashit( (string) $item->url );
+
+		if ( false !== strpos( (string) $item->url, '/features/private-resumes-cvs' ) ) {
+			$after = $item;
+		}
+	}
+
+	if ( ! $after ) {
+		return 'no-column';
+	}
+
+	$new = array();
+
+	foreach ( array( 'pay-transparency', 'hiring-pipeline' ) as $slug ) {
+		$page = get_page_by_path( 'features/' . $slug );
+
+		if ( $page instanceof WP_Post && 'publish' === $page->post_status && ! in_array( untrailingslashit( (string) get_permalink( $page ) ), $urls, true ) ) {
+			$new[] = $page;
+		}
+	}
+
+	if ( ! $new ) {
+		return 'none';
+	}
+
+	$position = (int) $after->menu_order;
+
+	// Make room: the items after it move down.
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_order > $position ) {
+			wp_update_post(
+				array(
+					'ID'         => $item->ID,
+					'menu_order' => (int) $item->menu_order + count( $new ),
+				)
+			);
+		}
+	}
+
+	foreach ( $new as $page ) {
+		mjb_theme_add_menu_item(
+			$menu_id,
+			array(
+				'title' => $page->post_title,
+				'url'   => get_permalink( $page ),
+			),
+			++$position,
+			(int) $after->menu_item_parent
+		);
+	}
+
+	return 'added:' . count( $new );
 }

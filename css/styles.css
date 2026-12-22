@@ -5785,3 +5785,11 @@ body:not(.mjb-demo) a.btn:hover > svg:last-child,
         transform: rotate(360deg);
     }
 }
+
+/* Phones: Job Buddy's message stays closed on the marketing pages, where it
+   covered the buttons. The round button still opens the chat. */
+@media (max-width: 767px) {
+    body:not(.mjb-demo) .mjb-job-buddy-teaser {
+        display: none;
+    }
+}
