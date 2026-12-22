@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/footer.php';
 require_once __DIR__ . '/contact.php';
+require_once __DIR__ . '/get-started.php';
 require_once __DIR__ . '/kb.php';
 
 /**
@@ -36,6 +37,8 @@ function mjb_theme_site_register_editor() {
 			'adminEmail'     => current_user_can( 'manage_options' ) ? get_option( 'admin_email' ) : '',
 		),
 	);
+
+	$data['signup'] = wp_list_pluck( mjb_theme_signup_attributes(), 'default' );
 
 	if ( function_exists( 'mjb_theme_kb_editor_data' ) ) {
 		$data['kb'] = mjb_theme_kb_editor_data();
@@ -154,6 +157,10 @@ function mjb_theme_site_pages() {
 		'contact'               => array(
 			'title'   => __( 'Contact', 'modern-job-board-theme' ),
 			'excerpt' => __( 'Questions about plans, a Complete Site build or a technical problem? Send us a message and we will reply by email.', 'modern-job-board-theme' ),
+		),
+		'get-started'           => array(
+			'title'   => __( 'Get Started Free', 'modern-job-board-theme' ),
+			'excerpt' => __( 'Get the free Modern Job Board plugin for WordPress by email, and have your job board live today.', 'modern-job-board-theme' ),
 		),
 		'privacy-policy'        => array(
 			'title'   => __( 'Privacy Policy', 'modern-job-board-theme' ),
@@ -383,6 +390,15 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_home_v2_icons_v1', 'mjb_theme_site_home_v2_icons' );
 	mjb_theme_site_once( 'mjb_theme_get_started_links_v2', 'mjb_theme_site_get_started_links' );
 	mjb_theme_site_once( 'mjb_theme_footer_new_features_v1', 'mjb_theme_site_footer_new_features' );
+	mjb_theme_site_once(
+		'mjb_theme_page_get_started',
+		static function () {
+			return mjb_theme_site_create_page( 'get-started' );
+		}
+	);
+	mjb_theme_site_once( 'mjb_theme_home_film_v1', 'mjb_theme_site_home_film' );
+	mjb_theme_site_once( 'mjb_theme_get_started_links_v3', 'mjb_theme_site_get_started_links' );
+	mjb_theme_site_once( 'mjb_theme_get_started_docs_v1', 'mjb_theme_site_get_started_docs' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1800,7 +1816,7 @@ function mjb_theme_site_footer_about() {
 function mjb_theme_site_body_class( $classes ) {
 	if ( is_page( array( 'privacy-policy', 'terms-of-use', 'cookie-policy', 'license-refund-policy' ) ) ) {
 		$classes[] = 'mjb-page-legal';
-	} elseif ( is_page( 'contact' ) ) {
+	} elseif ( is_page( array( 'contact', 'get-started' ) ) ) {
 		$classes[] = 'mjb-page-contact';
 	}
 
@@ -2550,7 +2566,7 @@ function mjb_theme_site_get_started_links() {
 			's'           => 'Get Started Free',
 		)
 	) as $page ) {
-		$content = preg_replace( '~(<a\b[^>]*\bhref=")[^"]*#pricing("[^>]*>\s*(?:<svg\b(?:(?!</svg>).)*</svg>)?\s*Get Started Free\b)~s', '${1}' . esc_url( $url ) . '${2}', $page->post_content, -1, $count );
+		$content = preg_replace( '~(<a\b[^>]*\bhref=")[^"]*(?:#pricing|/docs/installation/)("[^>]*>\s*(?:<svg\b(?:(?!</svg>).)*</svg>)?\s*Get Started Free\b)~s', '${1}' . esc_url( $url ) . '${2}', $page->post_content, -1, $count );
 
 		// A stray copy of the Private CVs page is left as it is.
 		if ( $count && is_string( $content ) && 'private-cvs' !== $page->post_name ) {
@@ -2562,7 +2578,7 @@ function mjb_theme_site_get_started_links() {
 	$locations = get_nav_menu_locations();
 
 	foreach ( ! empty( $locations['primary'] ) ? (array) wp_get_nav_menu_items( $locations['primary'] ) : array() as $item ) {
-		if ( 'custom' === $item->type && 'Get Started Free' === $item->title && '#pricing' === substr( (string) $item->url, -8 ) ) {
+		if ( 'custom' === $item->type && 'Get Started Free' === $item->title && preg_match( '~(?:#pricing|/docs/installation/)$~', (string) $item->url ) ) {
 			update_post_meta( $item->ID, '_menu_item_url', esc_url_raw( $url ) );
 			++$items;
 		}
@@ -2637,4 +2653,80 @@ function mjb_theme_site_footer_new_features() {
 	}
 
 	return 'added:' . count( $new );
+}
+
+/**
+ * Home page: the product film in the hero, fresh tour screenshots, and links
+ * to the Get Started and Contact pages.
+ *
+ * @return string
+ */
+function mjb_theme_site_home_film() {
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+
+	if ( ! $front instanceof WP_Post ) {
+		return 'no-home';
+	}
+
+	$content = str_replace( "\r\n", "\n", $front->post_content );
+	$shots   = wp_parse_url( get_template_directory_uri(), PHP_URL_PATH ) . '/images/';
+	$out     = array();
+	$pairs   = array(
+		'film'    => array( '~<div class="hero-visual mjb-hero-shot">.*?(?=\n</div>\n<!-- /wp:html -->)~s', mjb_theme_home_film() ),
+		'enquire' => array( '~href="mailto:[^"]*"(?=[^>]*>\s*Enquire)~', 'href="/contact/?about=complete-site-build"' ),
+		'start'   => array( '~href="[^"]*/docs/installation/"(?=[^>]*>\s*(?:<svg\b(?:(?!</svg>).)*</svg>)?\s*Get Started Free)~s', 'href="/get-started/"' ),
+	);
+
+	foreach ( array(
+		'desktop/alerts'          => 'hero/tour-seekers',
+		'desktop/applications'    => 'hero/tour-recruiters',
+		'desktop/admin-dashboard' => 'hero/tour-owners',
+	) as $old => $new ) {
+		$pairs[ $new ] = array( '~' . preg_quote( $shots . 'features/' . $old . '.webp', '~' ) . '~', $shots . $new . '.webp' );
+	}
+
+	foreach ( $pairs as $name => $pair ) {
+		$updated = preg_replace_callback(
+			$pair[0],
+			static function () use ( $pair ) {
+				return $pair[1];
+			},
+			$content,
+			-1,
+			$count
+		);
+
+		if ( is_string( $updated ) ) {
+			$content = $updated;
+		}
+
+		$out[] = $name . ':' . $count;
+	}
+
+	mjb_theme_site_save_content( $front_id, $content );
+
+	return implode( ' ', $out );
+}
+
+/**
+ * Installation article and Privacy Policy: the free plugin by email.
+ *
+ * @return string
+ */
+function mjb_theme_site_get_started_docs() {
+	$step = '<li>In wp-admin, go to <strong>Plugins → Add New → Upload Plugin</strong>';
+	$row  = '<td>12 months, then deleted automatically</td></tr>';
+
+	return 'docs ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'installation', OBJECT, 'mjb_kb' ),
+		array(
+			array( $step, "<li>Get the free plugin from the <a href=\"{{home}}/get-started/\">Get Started</a> page: we email you a link to the zip file.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n" . $step ),
+		)
+	) . ', privacy ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'privacy-policy' ),
+		array(
+			array( $row, $row . '<tr><td>Free plugin by email: email address, when it was requested and downloaded, and whether you asked for product updates</td><td>To send you the download link, and product updates if you ticked the box</td><td>Your consent, and our legitimate interest in delivering what you asked for</td><td>12 months, then deleted automatically. If you asked for product updates, until you unsubscribe</td></tr>' ),
+		)
+	);
 }

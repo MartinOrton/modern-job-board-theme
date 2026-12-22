@@ -12,14 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Where "Get Started Free" goes: how to install the free plugin. Change it
- * here when there is a public download, and add a step like
- * mjb_theme_site_get_started_links() for links saved in pages and menus.
+ * Where "Get Started Free" goes: the page that emails the free plugin
+ * (inc/get-started.php). Links saved in pages and menus are updated by
+ * mjb_theme_site_get_started_links().
  *
  * @return string
  */
 function mjb_theme_get_started_url() {
-	return (string) apply_filters( 'mjb_theme_get_started_url', home_url( '/docs/installation/' ) );
+	return (string) apply_filters( 'mjb_theme_get_started_url', home_url( '/get-started/' ) );
 }
 
 /**
@@ -37,6 +37,12 @@ function mjb_theme_home_icon( $name, $size = 20 ) {
 		'layout-template' => '<rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/>',
 		'briefcase'       => '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
 		'chevron-down'    => '<path d="m6 9 6 6 6-6"/>',
+		'search'          => '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+		'star'            => '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+		'calendar'        => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+		'dashboard'       => '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+		'pause'           => '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
+		'play'            => '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
 		'arrow-right'     => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 	);
 
@@ -83,16 +89,42 @@ function mjb_theme_home_section( $class, $anchor, $header, $html ) {
 /**
  * A product screenshot in a browser frame.
  *
- * @param string $name  File in images/features/desktop, without extension.
+ * @param string $name  File in images/hero, without extension.
  * @param string $alt   What it shows.
  * @param bool   $first Whether it is at the top of the page (loaded at once).
  * @return string
  */
 function mjb_theme_home_shot( $name, $alt, $first = false ) {
 	// From the site root, so the page works the same on staging and a local copy.
-	$src = wp_parse_url( get_template_directory_uri(), PHP_URL_PATH ) . '/images/features/desktop/' . $name . '.webp';
+	$src = wp_parse_url( get_template_directory_uri(), PHP_URL_PATH ) . '/images/hero/' . $name . '.webp';
 
 	return '<div class="mjb-shot"><div class="mjb-shot__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="' . esc_attr( $src ) . '" alt="' . esc_attr( $alt ) . '" width="1920" height="1200" ' . ( $first ? 'fetchpriority="high"' : 'loading="lazy"' ) . ' decoding="async"></div>';
+}
+
+/**
+ * The hero's film: real screens of the product in use, recorded from the
+ * plugin with demo data (images/hero/product.mp4, 21 seconds, no sound). The
+ * card beside it names each part; js/home.js plays it while it is on screen.
+ *
+ * @return string
+ */
+function mjb_theme_home_film() {
+	$dir   = wp_parse_url( get_template_directory_uri(), PHP_URL_PATH ) . '/images/hero/';
+	$parts = array(
+		array( 0, 'search', 'Search as You Type', 'Jobs that match the role and the pay' ),
+		array( 7.57, 'star', 'Rate and Shortlist', 'Every applicant in one list' ),
+		array( 12.23, 'calendar', 'Invite to Interview', 'Candidates pick their own time' ),
+		array( 17.3, 'dashboard', 'See Your Whole Board', 'Jobs, applications and views' ),
+	);
+	$notes = '';
+
+	foreach ( $parts as $i => $part ) {
+		$notes .= '<span class="mjb-hero-note__part' . ( $i ? '' : ' is-on' ) . '" data-mjb-from="' . $part[0] . '"><span class="feature-icon">' . mjb_theme_home_icon( $part[1], 20 ) . '</span><span><strong>' . $part[2] . '</strong>' . $part[3] . '</span></span>';
+	}
+
+	return '<div class="hero-visual mjb-hero-shot" data-mjb-film><div class="reveal delay-2"><div class="mjb-shot"><div class="mjb-shot__bar"><i></i><i></i><i></i><button type="button" class="mjb-film__toggle" aria-label="Play the film" hidden><span class="mjb-film__pause">' . mjb_theme_home_icon( 'pause', 14 ) . '</span><span class="mjb-film__play">' . mjb_theme_home_icon( 'play', 14 ) . '</span></button></div>'
+		. '<video muted loop playsinline preload="none" width="1280" height="800" poster="' . esc_attr( $dir ) . 'product.webp" aria-label="The product in use: a job search by role and pay, a recruiter rating, shortlisting and inviting a candidate, and the board owner\'s dashboard"><source src="' . esc_attr( $dir ) . 'product.mp4" type="video/mp4"></video></div></div>
+<div class="mjb-hero-note reveal delay-3" aria-hidden="true">' . $notes . '</div></div>';
 }
 
 /**
@@ -101,7 +133,7 @@ function mjb_theme_home_shot( $name, $alt, $first = false ) {
  * @return string[]
  */
 function mjb_theme_home_sections() {
-	$start = '/docs/installation/';
+	$start = '/get-started/';
 	$tick  = mjb_theme_home_icon( 'circle-check', 18 );
 	$arrow = mjb_theme_home_icon( 'arrow-right', 16 );
 	$out   = array();
@@ -118,8 +150,7 @@ function mjb_theme_home_sections() {
 <div class="reveal delay-3"><div class="hero-actions"><a href="' . $start . '" class="btn btn-primary btn-lg">' . mjb_theme_home_icon( 'download', 18 ) . ' Get Started Free</a><a href="/jobs/" class="btn btn-outline btn-lg" target="_blank" rel="noopener noreferrer">See the Live Demo ' . $arrow . '</a></div>
 <ul class="mjb-trust"><li>' . $tick . 'Unlimited jobs</li><li>' . $tick . 'GPL licensed</li><li>' . $tick . 'No monthly fee</li></ul></div>
 </div>
-<div class="hero-visual mjb-hero-shot"><div class="reveal delay-2">' . mjb_theme_home_shot( 'search', 'The jobs page: predictive search suggesting job titles beside a list of jobs', true ) . '</div>
-<div class="mjb-hero-note reveal delay-3" aria-hidden="true"><span class="feature-icon">' . mjb_theme_home_icon( 'inbox', 20 ) . '</span><span><strong>New application</strong>Thandi Mokoena · Data Analyst</span></div></div>
+' . mjb_theme_home_film() . '
 </div>'
 	);
 
@@ -134,7 +165,7 @@ function mjb_theme_home_sections() {
 	$sides = array(
 		'seekers'    => array(
 			'label' => 'Job Seekers',
-			'shot'  => array( 'alerts', 'Jobs filtered to remote work, with a box to get new matches by email' ),
+			'shot'  => array( 'tour-seekers', 'Jobs filtered by pay, with a box to get new matches by email' ),
 			'title' => 'The Right Job, Without the Digging',
 			'text'  => 'Job seekers search as they type, filter by pay, and let new matches come to them by email.',
 			'ticks' => array( 'Title, company, location and pay search', 'Saved jobs and daily or weekly alerts', 'Every application, and where it is now' ),
@@ -142,7 +173,7 @@ function mjb_theme_home_sections() {
 		),
 		'recruiters' => array(
 			'label' => 'Recruiters',
-			'shot'  => array( 'applications', 'A recruiter\'s applications with the status of each candidate' ),
+			'shot'  => array( 'tour-recruiters', 'A recruiter\'s applications with the status of each candidate' ),
 			'title' => 'From New to Hired in One Place',
 			'text'  => 'Recruiters post jobs and work through applicants from their own dashboard, without ever seeing wp-admin.',
 			'ticks' => array( 'Stages, ratings and private notes', 'Screening questions with follow-ups', 'Interview invites with a booking link' ),
@@ -150,7 +181,7 @@ function mjb_theme_home_sections() {
 		),
 		'owners'     => array(
 			'label' => 'Board Owners',
-			'shot'  => array( 'admin-dashboard', 'The board owner\'s dashboard: jobs, applications, views and board health' ),
+			'shot'  => array( 'tour-owners', 'The board owner\'s dashboard: jobs, applications, views and board health' ),
 			'title' => 'Your Whole Board at a Glance',
 			'text'  => 'See what is live, what needs attention and how jobs perform, all inside your own WordPress admin.',
 			'ticks' => array( 'Jobs, applications and views over time', 'A board health check with next steps', 'Settings, emails and pages in one console' ),
@@ -258,7 +289,7 @@ function mjb_theme_home_v2_content( $content ) {
 			'#I just want a working job board site#'    => 'We build it for you',
 			'#Critical SEO#'                            => 'Google for Jobs markup',
 			'#Powerful security#'                       => 'Spam and upload protection',
-			'#href="/docs/"(\s+class="btn btn-outline btn-block">Get Started Free)#' => 'href="/docs/installation/"$1',
+			'#href="/docs/"(\s+class="btn btn-outline btn-block">Get Started Free)#' => 'href="/get-started/"$1',
 		),
 	);
 
@@ -393,7 +424,7 @@ function mjb_theme_job_buddy_topics( $topics ) {
 			'Business is $299 a year and adds everything in Pro plus REST APIs, an XML feed, webhooks, the AI assistant for recruiters, recruiter teams and priority support.',
 			'Complete Site is a job board built and set up for you, for $1,199 to $1,999, including one year of Business, then $299 a year.',
 			'Modern Job Board takes no commission on paid job posts. Listings, applications and CVs stay on the site owner\'s own server.',
-			'To start, open Docs, then "Requirements and installation". Prices are under Pricing on the home page, and the Contact page is for any other question about buying.',
+			'To get the free plugin, use "Get Started Free" at the top of the page: enter an email address and the download link arrives by email. Prices are under Pricing on the home page, and the Contact page is for any other question about buying.',
 			'These are the plugin\'s own prices. They are not what an employer pays to post a job on the demo board.',
 		),
 	);

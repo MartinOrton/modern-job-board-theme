@@ -228,6 +228,18 @@ function mjb_theme_render_contact_form( $attributes ) {
 	}
 	// phpcs:enable
 
+	// A link can choose the topic: /contact/?about=complete-site-build.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks an option from the list.
+	$about = isset( $_GET['about'] ) ? sanitize_title( wp_unslash( $_GET['about'] ) ) : '';
+
+	if ( '' !== $about && ! isset( $values['topic'] ) ) {
+		foreach ( $topics as $topic ) {
+			if ( sanitize_title( $topic ) === $about ) {
+				$values['topic'] = $topic;
+			}
+		}
+	}
+
 	$value = static function ( $key ) use ( $values ) {
 		return isset( $values[ $key ] ) ? (string) $values[ $key ] : '';
 	};

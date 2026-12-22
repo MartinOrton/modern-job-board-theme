@@ -1548,6 +1548,72 @@ body.home .hero-visual.mjb-hero-shot::after {
     background: #cbd5e1;
 }
 
+.mjb-shot video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: #f4f5f7;
+}
+
+.mjb-shot__bar {
+    align-items: center;
+    min-height: 2.1rem;
+    box-sizing: border-box;
+}
+
+.mjb-film__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.4rem -0.35rem -0.4rem auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mjb-film__toggle[hidden],
+.mjb-film__toggle.is-playing .mjb-film__play,
+.mjb-film__toggle:not(.is-playing) .mjb-film__pause {
+    display: none;
+}
+
+.mjb-film__toggle span {
+    display: inline-flex;
+}
+
+.mjb-film__toggle:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.mjb-film__toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* The film's parts share one place in the card; the current one shows. */
+.mjb-hero-note__part {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-hero-note__part.is-on {
+    opacity: 1;
+    transform: none;
+}
+
 .mjb-shot img {
     display: block;
     width: 100%;
@@ -1558,9 +1624,7 @@ body.home .hero-visual.mjb-hero-shot::after {
     position: absolute;
     right: -1.25rem;
     bottom: -2.4rem;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
+    display: grid;
     padding: 0.8rem 1rem;
     border: 1px solid var(--border);
     border-radius: 0.9rem;
@@ -1718,6 +1782,7 @@ body.home .mjb-hero-note .feature-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .mjb-hero-note__part,
     .mjb-fmore svg {
         transition: none;
     }

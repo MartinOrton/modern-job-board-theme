@@ -109,6 +109,31 @@
 		}
 	} );
 
+	wp.blocks.registerBlockType( 'mjb/get-started-form', {
+		apiVersion: 3,
+		title: __( 'Get Started Form', 'modern-job-board-theme' ),
+		description: __( 'Email sign-up that sends a download link for the free plugin.', 'modern-job-board-theme' ),
+		category: 'mjb',
+		icon: 'download',
+		keywords: [ 'download', 'sign up', 'email', 'plugin' ],
+		attributes: {
+			submitLabel: { type: 'string', 'default': ( data.signup || {} ).submitLabel || '' },
+			successMessage: { type: 'string', 'default': ( data.signup || {} ).successMessage || '' }
+		},
+		supports: { html: false, align: false, multiple: false },
+		edit: serverEdit( 'mjb/get-started-form', function ( props ) {
+			return el(
+				PanelBody,
+				{ title: __( 'Form settings', 'modern-job-board-theme' ), initialOpen: true },
+				text( props, 'submitLabel', __( 'Button text', 'modern-job-board-theme' ) ),
+				textarea( props, 'successMessage', __( 'Message after sending', 'modern-job-board-theme' ) )
+			);
+		} ),
+		save: function () {
+			return null;
+		}
+	} );
+
 	wp.blocks.registerBlockType( 'mjb/customer-portal', {
 		apiVersion: 3,
 		title: __( 'Customer Portal', 'modern-job-board-theme' ),

@@ -127,3 +127,73 @@
         });
     });
 })();
+
+/**
+ * Hero film: plays while it is on screen, with a pause button. It waits for a
+ * click when the visitor prefers less motion or saves data. The card beside it
+ * names the part that is showing.
+ */
+(function () {
+    'use strict';
+
+    var film = document.querySelector('[data-mjb-film]');
+    var video = film ? film.querySelector('video') : null;
+    var button = film ? film.querySelector('.mjb-film__toggle') : null;
+    if (!video || !button) {
+        return;
+    }
+    var parts = Array.prototype.slice.call(film.querySelectorAll('[data-mjb-from]'));
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saves = navigator.connection && navigator.connection.saveData;
+    var wanted = !calm && !saves;
+    var inView = false;
+
+    function paint() {
+        button.classList.toggle('is-playing', !video.paused);
+        button.setAttribute('aria-label', video.paused ? 'Play the film' : 'Pause the film');
+    }
+
+    function update() {
+        if (wanted && inView) {
+            var started = video.play();
+            if (started && started.catch) {
+                // Autoplay refused (battery saver): the button plays it.
+                started.catch(paint);
+            }
+        } else {
+            video.pause();
+        }
+    }
+
+    button.hidden = false;
+    video.muted = true;
+    video.addEventListener('play', paint);
+    video.addEventListener('pause', paint);
+    video.addEventListener('timeupdate', function () {
+        var now = parts[0];
+        parts.forEach(function (part) {
+            if (video.currentTime >= parseFloat(part.getAttribute('data-mjb-from')) - 0.1) {
+                now = part;
+            }
+        });
+        parts.forEach(function (part) {
+            part.classList.toggle('is-on', part === now);
+        });
+    });
+    button.addEventListener('click', function () {
+        wanted = video.paused;
+        inView = true;
+        update();
+    });
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            update();
+        }, { threshold: 0.25 }).observe(video);
+    } else {
+        inView = true;
+        update();
+    }
+    paint();
+})();

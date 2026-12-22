@@ -1,7 +1,8 @@
 /**
  * Contact form (mjb/contact-form): checks the fields in the browser, sends the
  * form with fetch and shows the result inline. Without JavaScript the form
- * posts normally and the page shows the result after the redirect.
+ * posts normally and the page shows the result after the redirect. The Get
+ * Started form (mjb/get-started-form) uses it too.
  */
 ( function () {
 	'use strict';
@@ -395,11 +396,11 @@
 					form.reset();
 					showStatus( data.message || form.getAttribute( 'data-success' ), true );
 				} else {
-					showStatus( ( data && data.message ) || 'Your message could not be sent. Please try again.', false );
+					showStatus( ( data && data.message ) || form.getAttribute( 'data-error' ) || 'Your message could not be sent. Please try again.', false );
 				}
 			} )
 			.catch( function () {
-				showStatus( 'Your message could not be sent. Please check your connection and try again.', false );
+				showStatus( form.getAttribute( 'data-error' ) || 'Your message could not be sent. Please check your connection and try again.', false );
 			} )
 			.then( function () {
 				submit.disabled = false;

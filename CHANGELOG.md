@@ -2,6 +2,18 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.171] - 2026-12-22
+
+### Added
+- Get Started page (`/get-started/`, block `mjb/get-started-form`): an email sign-up that sends a signed 7-day download link for the free plugin. The zip is made from the plugin installed on the site, once per version. Sign-ups are listed under Plugin sign-ups, with a CSV of the people who asked for product updates.
+- Home page hero: a 21-second film of the real product (search, shortlisting, interview invitation, owner's dashboard) with a pause button. It plays while on screen, and waits for a click when the visitor prefers less motion or saves data.
+- Contact form: `?about=<topic>` chooses the topic.
+
+### Changed
+- "Get Started Free" goes to the Get Started page. Enquire on Complete Site goes to the Contact page with its topic chosen.
+- Product tour: new screenshots of the current version.
+- Privacy Policy and the installation article cover the emailed plugin.
+
 ## [0.9.0-beta.170] - 2026-12-22
 
 ### Fixed
