@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.170] - 2026-12-22
+
+### Fixed
+- Home page: the 0.9.0-beta.169 step saved the page twice, and the second save removed the inline SVG icons. `mjb_theme_site_home_v2_icons` puts them back from the revision, and the step now saves once.
+- "Get Started Free" in the synced call-to-action pattern on feature pages goes to the installation article too.
+
 ## [0.9.0-beta.169] - 2026-12-22
 
 ### Added

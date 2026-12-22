@@ -380,7 +380,8 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_card_points_v2', 'mjb_theme_site_card_points' );
 	mjb_theme_site_once( 'mjb_theme_screening_followups_v1', 'mjb_theme_site_screening_followups' );
 	mjb_theme_site_once( 'mjb_theme_home_v2_v1', 'mjb_theme_site_home_v2' );
-	mjb_theme_site_once( 'mjb_theme_get_started_links_v1', 'mjb_theme_site_get_started_links' );
+	mjb_theme_site_once( 'mjb_theme_home_v2_icons_v1', 'mjb_theme_site_home_v2_icons' );
+	mjb_theme_site_once( 'mjb_theme_get_started_links_v2', 'mjb_theme_site_get_started_links' );
 	mjb_theme_site_once( 'mjb_theme_footer_new_features_v1', 'mjb_theme_site_footer_new_features' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
@@ -1136,15 +1137,21 @@ add_action( \'mjb_admin_tab_my-report\', function ( $page ) {
  *
  * @param int    $post_id Post ID.
  * @param string $content Content.
+ * @param array  $fields  Other post fields to save with it. A later
+ *                        wp_update_post() without the content would save the
+ *                        stored content again, filtered.
  */
-function mjb_theme_site_save_content( $post_id, $content ) {
+function mjb_theme_site_save_content( $post_id, $content, $fields = array() ) {
 	// Trusted theme content: save it as built. These steps can run on a
 	// visitor's request, where HTML filtering would strip inline SVG icons.
 	kses_remove_filters();
 	wp_update_post(
-		array(
-			'ID'           => (int) $post_id,
-			'post_content' => wp_slash( $content ),
+		array_merge(
+			wp_slash( $fields ),
+			array(
+				'ID'           => (int) $post_id,
+				'post_content' => wp_slash( $content ),
+			)
 		)
 	);
 	kses_init();
@@ -2477,33 +2484,55 @@ function mjb_theme_site_home_v2() {
 		return 'no-home';
 	}
 
-	$out = 'home:has-tour';
-
-	if ( false === strpos( $front->post_content, 'data-mjb-tour' ) ) {
-		$content = mjb_theme_home_v2_content( str_replace( "\r\n", "\n", trim( $front->post_content ) ) );
-
-		if ( is_wp_error( $content ) ) {
-			return 'home:unchanged (' . $content->get_error_message() . ')';
-		}
-
-		mjb_theme_site_save_content( $front_id, $content );
-		$out = 'home:updated';
+	if ( false !== strpos( $front->post_content, 'data-mjb-tour' ) ) {
+		return 'home:has-tour';
 	}
+
+	$content = mjb_theme_home_v2_content( str_replace( "\r\n", "\n", trim( $front->post_content ) ) );
+
+	if ( is_wp_error( $content ) ) {
+		return 'home:unchanged (' . $content->get_error_message() . ')';
+	}
+
+	$fields = array();
 
 	if ( '' === trim( (string) $front->post_excerpt ) ) {
-		wp_update_post(
-			array(
-				'ID'           => $front_id,
-				'post_excerpt' => __( 'Run a professional job board on your own WordPress site. The free plugin has unlimited jobs, predictive search, dashboards, job alerts and private CVs.', 'modern-job-board-theme' ),
-			)
-		);
+		$fields['post_excerpt'] = __( 'Run a professional job board on your own WordPress site. The free plugin has unlimited jobs, predictive search, dashboards, job alerts and private CVs.', 'modern-job-board-theme' );
 	}
 
-	return $out;
+	mjb_theme_site_save_content( $front_id, $content, $fields );
+
+	return 'home:updated';
 }
 
 /**
- * "Get Started Free" buttons saved in pages, and in the main menu, go to
+ * Home page: put the icons back where 0.9.0-beta.169 saved the page a second
+ * time and WordPress's HTML filter removed them. The revision saved just
+ * before has the full page.
+ *
+ * @return string
+ */
+function mjb_theme_site_home_v2_icons() {
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+
+	if ( ! $front instanceof WP_Post || false === strpos( $front->post_content, 'data-mjb-tour' ) || false !== strpos( $front->post_content, '<svg' ) ) {
+		return 'intact';
+	}
+
+	foreach ( wp_get_post_revisions( $front_id, array( 'orderby' => 'date ID', 'order' => 'DESC' ) ) as $revision ) {
+		if ( false !== strpos( $revision->post_content, 'data-mjb-tour' ) && false !== strpos( $revision->post_content, '<svg' ) ) {
+			mjb_theme_site_save_content( $front_id, $revision->post_content );
+
+			return 'restored';
+		}
+	}
+
+	return 'no-revision';
+}
+
+/**
+ * "Get Started Free" buttons saved in pages and synced patterns, and in the main menu, go to
  * mjb_theme_get_started_url() instead of the pricing section.
  *
  * @return string
@@ -2515,7 +2544,7 @@ function mjb_theme_site_get_started_links() {
 
 	foreach ( get_posts(
 		array(
-			'post_type'   => 'page',
+			'post_type'   => array( 'page', 'wp_block' ),
 			'post_status' => array( 'publish', 'draft', 'private' ),
 			'numberposts' => -1,
 			's'           => 'Get Started Free',
