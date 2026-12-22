@@ -111,7 +111,9 @@ h6 {
 a {
     text-decoration: none;
     color: inherit;
-    transition: color 0.2s ease;
+    /* background-size: the hover line of links in running text (drawn as a
+       background, here and in the plugin's mjb-shared.css) grows from the left. */
+    transition: color 0.2s ease, background-size 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2529,9 +2531,23 @@ body:has(.mjb-cd-savebar) .back-to-top {
 }
 
 .nav-links a:not(.btn) {
+    --mjb-nav-gap: 0.45rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: var(--mjb-nav-gap);
+}
+
+/* The hover line runs under the words only, not the icon or the arrow. */
+.nav-links a:not(.btn):is([href$="#features"], [href*="/docs"], [href$="#comparison"], [href$="#developers"], [href$="#pricing"])::after {
+    left: calc(1.05rem + var(--mjb-nav-gap));
+    width: auto;
+    right: 0;
+}
+
+.nav-links .nav-item--mega > a.nav-item__trigger:not(.btn)::after {
+    width: auto;
+    /* The arrow (0.9rem, pulled in by 0.15rem) and the gap before it. */
+    right: calc(0.75rem + var(--mjb-nav-gap));
 }
 
 .nav-links a:not(.btn)::before,
@@ -2630,8 +2646,8 @@ body:has(.mjb-cd-savebar) .back-to-top {
     }
 
     .navbar:not(.navbar--demo) .nav-links a:not(.btn) {
+        --mjb-nav-gap: 0.35rem;
         font-size: 0.9rem;
-        gap: 0.35rem;
     }
 
     .navbar:not(.navbar--demo) .nav-links .btn-sm {
@@ -2643,6 +2659,11 @@ body:has(.mjb-cd-savebar) .back-to-top {
 @media (min-width: 768px) and (max-width: 1099px) {
     .navbar:not(.navbar--demo) .nav-links a:not(.btn)::before {
         display: none;
+    }
+
+    /* No icon, so the hover line starts at the first word. */
+    .navbar:not(.navbar--demo) .nav-links a:not(.btn)::after {
+        left: 0;
     }
 }
 
@@ -3661,6 +3682,8 @@ body:has(.mjb-cd-savebar) .back-to-top {
     position: relative;
     color: var(--primary);
     text-decoration: none;
+    /* One hover line: the one below, not the plugin's as well. */
+    background-image: none;
 }
 
 .mjb-feature-more a.mjb-feature-more__all::after,

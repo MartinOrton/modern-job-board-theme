@@ -663,14 +663,15 @@ function mjb_theme_kb_render_categories( $attributes ) {
 				<div class="mjb-kb-topic__head">%1$s<h2 class="mjb-kb-topic__title"><a href="%2$s">%3$s</a></h2></div>
 				%4$s
 				<ul class="mjb-kb-topic__list">%5$s</ul>
-				<a class="mjb-kb-topic__more" href="%2$s">%6$s</a>
+				<a class="mjb-kb-topic__more" href="%2$s"><span class="mjb-kb-topic__more-text">%6$s</span>%7$s</a>
 			</section>',
 			mjb_theme_kb_icon( $topic ),
 			esc_url( get_term_link( $topic ) ),
 			esc_html( $topic->name ),
 			'' !== $topic->description ? '<p class="mjb-kb-topic__desc">' . esc_html( mjb_theme_doc_text( $topic->description ) ) . '</p>' : '',
 			$items,
-			esc_html( $more )
+			esc_html( $more ),
+			mjb_theme_home_icon( 'arrow-right', 16 )
 		);
 	}
 

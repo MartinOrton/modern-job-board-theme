@@ -381,6 +381,16 @@ body:not(.wp-admin):not(.block-editor-iframe__body) > footer {
     background-size: 100% 1px, 100% 1px;
 }
 
+/* These draw their own line above, so not the plugin's as well. */
+.mjb-contact-links a::after,
+.mjb-contact-card p a::after,
+.mjb-contact-form .mjb-check a::after,
+.mjb-page-legal .site-main--content .entry-content a:not(.btn):not(.wp-block-button__link)::after,
+.mjb-kb-article .entry-content a:not(.btn):not(.wp-block-button__link)::after,
+.mjb-kb__main .mjb-kb-help a:not(.btn)::after {
+    content: none;
+}
+
 /* ===== Contact form block ===== */
 .mjb-contact-form {
     position: relative;
@@ -915,6 +925,19 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
     font-weight: 500;
 }
 
+/* A pill, so it changes colour instead of getting the text links' line. */
+.mjb-kb-meta__topic::after {
+    content: none;
+}
+
+.mjb-kb-meta__topic {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mjb-kb-meta__topic:is(:hover, :focus-visible) {
+    background: rgba(15, 118, 110, 0.18);
+}
+
 .mjb-kb-meta__topic .mjb-kb-icon {
     width: 1rem;
     height: 1rem;
@@ -1154,9 +1177,12 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
     color: var(--primary);
 }
 
+/* "Open topic": a link as wide as its words and arrow. The hover line is on
+   the words only (.mjb-kb-topic__more-text below); the arrow moves instead. */
 .mjb-kb-topic__more {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     gap: 0.35rem;
     margin-top: 1rem;
     color: var(--primary);
@@ -1165,12 +1191,40 @@ body:not(.mjb-demo) .mjb-contact-form__submit.is-busy::after {
 }
 
 .mjb-kb-topic__more::after {
-    content: "→";
-    transition: transform 0.2s ease;
+    content: none;
 }
 
-.mjb-kb-topic__more:hover::after {
+.mjb-kb-topic__more svg {
+    flex: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-kb-topic__more:hover svg,
+.mjb-kb-topic__more:focus-visible svg {
     transform: translateX(3px);
+}
+
+/* The topic cards' links: the site's hover line, 2px and 3px under the words,
+   growing from the left. Drawn as a background so it follows the words onto a
+   second line. Same measurements as the plugin's links (mjb-shared.css): DM
+   Sans's text box ends 0.31em under the words. */
+.mjb-kb-topic__title a,
+.mjb-kb-topic__list a,
+.mjb-kb-topic__more-text {
+    padding-bottom: max(0px, calc(5px - 0.31em));
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - max(0px, calc(0.31em - 5px))) / 0 2px no-repeat;
+    transition: color 0.2s ease, background-size 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mjb-kb-topic__title a::after,
+.mjb-kb-topic__list a::after {
+    content: none;
+}
+
+.mjb-kb-topic__title a:is(:hover, :focus-visible),
+.mjb-kb-topic__list a:is(:hover, :focus-visible),
+.mjb-kb-topic__more:is(:hover, :focus-visible) .mjb-kb-topic__more-text {
+    background-size: 100% 2px;
 }
 
 /* Article cards (Knowledge Base Articles block). */

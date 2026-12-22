@@ -2,6 +2,14 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.174] - 2026-12-22
+
+### Fixed
+- Docs topic cards: "Open topic" is as wide as its words and arrow, with the hover line on the words only. The arrow shared `::after` with the plugin's hover line, which turned it into a full-width line with the arrow below it. The arrow is now the site's own icon.
+- Text links: the hover line grows from the left everywhere. The theme's `a` transition covered only the colour, so lines drawn as a background appeared at once.
+- One hover line per link: the topic pill on articles has none (it changes colour), and "All features" and links in the contact form no longer get two.
+- Header menu: the hover line runs under the words only, not the icons or the Features arrow.
+
 ## [0.9.0-beta.173] - 2026-12-22
 
 ### Added
