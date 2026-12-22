@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.172] - 2026-12-22
+
+### Fixed
+- The home page, Get Started page, download email and docs no longer tell people to create the board's pages: activating the plugin creates them.
+
 ## [0.9.0-beta.171] - 2026-12-22
 
 ### Added

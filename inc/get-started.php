@@ -327,9 +327,9 @@ function mjb_theme_signup_mail( $id, $email ) {
 	/* translators: %d: number of days */
 	$expiry = sprintf( __( 'The link works for %d days. After that, ask for a new one on the same page.', 'modern-job-board-theme' ), MJB_THEME_SIGNUP_LINK_DAYS );
 	$steps  = array(
-		__( 'In your WordPress admin, go to Plugins → Add New → Upload Plugin and choose the zip file.', 'modern-job-board-theme' ),
-		__( 'Select Activate.', 'modern-job-board-theme' ),
-		__( 'Open Modern Job Board → Shortcodes Setup and select Create Missing Pages.', 'modern-job-board-theme' ),
+		__( 'In your WordPress admin, go to Plugins → Add Plugin → Upload Plugin and choose the zip file.', 'modern-job-board-theme' ),
+		__( 'Select Activate Plugin. The jobs page, job form, dashboards and sign-up pages are created for you.', 'modern-job-board-theme' ),
+		__( 'Open Modern Job Board → Shortcodes Setup to see your pages.', 'modern-job-board-theme' ),
 	);
 	$stop   = get_post_meta( $id, '_mjb_signup_updates', true ) ? mjb_theme_signup_link( 'stop', $id ) : '';
 	$text   = $intro . "\n\n" . __( 'Download the plugin:', 'modern-job-board-theme' ) . ' ' . $link . "\n" . $expiry . "\n\n1. " . $steps[0] . "\n2. " . $steps[1] . "\n3. " . $steps[2] . "\n\n" . __( 'Installation guide:', 'modern-job-board-theme' ) . ' ' . $guide . ( $stop ? "\n\n" . __( 'Unsubscribe from product updates:', 'modern-job-board-theme' ) . ' ' . $stop : '' );

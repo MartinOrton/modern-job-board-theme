@@ -399,6 +399,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_home_film_v1', 'mjb_theme_site_home_film' );
 	mjb_theme_site_once( 'mjb_theme_get_started_links_v3', 'mjb_theme_site_get_started_links' );
 	mjb_theme_site_once( 'mjb_theme_get_started_docs_v1', 'mjb_theme_site_get_started_docs' );
+	mjb_theme_site_once( 'mjb_theme_pages_ready_v1', 'mjb_theme_site_pages_ready' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2727,6 +2728,40 @@ function mjb_theme_site_get_started_docs() {
 		get_page_by_path( 'privacy-policy' ),
 		array(
 			array( $row, $row . '<tr><td>Free plugin by email: email address, when it was requested and downloaded, and whether you asked for product updates</td><td>To send you the download link, and product updates if you ticked the box</td><td>Your consent, and our legitimate interest in delivering what you asked for</td><td>12 months, then deleted automatically. If you asked for product updates, until you unsubscribe</td></tr>' ),
+		)
+	);
+}
+
+/**
+ * Installing: activation creates the board's pages, so no page tells people to
+ * create them.
+ *
+ * @return string
+ */
+function mjb_theme_site_pages_ready() {
+	return 'home ' . mjb_theme_site_replace_in(
+		get_post( (int) get_option( 'page_on_front' ) ),
+		array(
+			array( 'Upload it under Plugins → Add New, then activate it.', 'Upload the zip under Plugins → Add Plugin, then activate it.' ),
+			array( '2. Create Your Pages', '2. Get Your Pages' ),
+			array( 'One click adds the jobs page, job form, dashboards and sign-up.', 'They are ready when you activate: jobs page, job form, dashboards and sign-up.' ),
+		)
+	) . ', start ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'get-started' ),
+		array(
+			array( '<li>In WordPress, go to <strong>Plugins → Add New → Upload Plugin</strong>, choose the file and activate it.</li>', '<li>In WordPress, go to <strong>Plugins → Add Plugin → Upload Plugin</strong>, choose the file and activate it. Your job board pages are created for you.</li>' ),
+			array( '<li>Open <strong>Modern Job Board → Shortcodes Setup</strong> and select <strong>Create Missing Pages</strong>.</li>', '<li>Open <strong>Modern Job Board → Shortcodes Setup</strong> to see them, and post your first job.</li>' ),
+		)
+	) . ', install ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'installation', OBJECT, 'mjb_kb' ),
+		array(
+			array( 'go to <strong>Plugins → Add New → Upload Plugin</strong> and upload', 'go to <strong>Plugins → Add Plugin → Upload Plugin</strong> and upload' ),
+			array( '<li>Open <strong>Modern Job Board → Shortcodes Setup</strong> and select <strong>Create Missing Pages</strong>. This adds the jobs page, the job form, both dashboards, and the login and registration pages, each with the right block already on it.</li>', '<li>Your pages are ready: activation also creates the jobs page, the job form, both dashboards, and the login and registration pages, each with the right block already on it. See them under <strong>Modern Job Board → Shortcodes Setup</strong>. If one is ever missing, <strong>Create Missing Pages</strong> on that screen adds it again.</li>' ),
+		)
+	) . ', pages ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'board-pages', OBJECT, 'mjb_kb' ),
+		array(
+			array( '<p>The Shortcodes Setup screen creates these pages for you.', '<p>The plugin creates these pages when you activate it.' ),
 		)
 	);
 }

@@ -207,7 +207,7 @@ function mjb_theme_home_sections() {
 
 	$steps = '';
 
-	foreach ( array( array( 'download', 'Install the Plugin', 'Upload it under Plugins → Add New, then activate it.' ), array( 'layout-template', 'Create Your Pages', 'One click adds the jobs page, job form, dashboards and sign-up.' ), array( 'briefcase', 'Start Posting', 'Add jobs yourself, or open the board to employers.' ) ) as $i => $step ) {
+	foreach ( array( array( 'download', 'Install the Plugin', 'Upload the zip under Plugins → Add Plugin, then activate it.' ), array( 'layout-template', 'Get Your Pages', 'They are ready when you activate: jobs page, job form, dashboards and sign-up.' ), array( 'briefcase', 'Start Posting', 'Add jobs yourself, or open the board to employers.' ) ) as $i => $step ) {
 		$steps .= '<li class="feature-card reveal' . ( $i ? ' delay-' . $i : '' ) . '"><div class="feature-icon">' . mjb_theme_home_icon( $step[0], 24 ) . '</div><h3>' . ( $i + 1 ) . '. ' . $step[1] . '</h3><p class="feature-summary">' . $step[2] . '</p></li>';
 	}
 
