@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.173] - 2026-12-22
+
+### Added
+- Tutorial video, "Install the plugin and see your job board" (70 seconds, narrated, captions in the picture), in the installation article and on the Get Started page. Its recording scripts are in the plugin repository, `bin/tutorial-video`.
+
 ## [0.9.0-beta.172] - 2026-12-22
 
 ### Fixed

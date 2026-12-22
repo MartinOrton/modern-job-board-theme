@@ -400,6 +400,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_get_started_links_v3', 'mjb_theme_site_get_started_links' );
 	mjb_theme_site_once( 'mjb_theme_get_started_docs_v1', 'mjb_theme_site_get_started_docs' );
 	mjb_theme_site_once( 'mjb_theme_pages_ready_v1', 'mjb_theme_site_pages_ready' );
+	mjb_theme_site_once( 'mjb_theme_install_video_v1', 'mjb_theme_site_install_video' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2762,6 +2763,45 @@ function mjb_theme_site_pages_ready() {
 		get_page_by_path( 'board-pages', OBJECT, 'mjb_kb' ),
 		array(
 			array( '<p>The Shortcodes Setup screen creates these pages for you.', '<p>The plugin creates these pages when you activate it.' ),
+		)
+	);
+}
+
+/**
+ * The installation tutorial video, in its docs article and on the Get Started
+ * page (below the form).
+ *
+ * @return string
+ */
+function mjb_theme_site_install_video() {
+	$heading = '<h2 id="install-the-plugin" class="wp-block-heading">Install the plugin</h2>
+<!-- /wp:heading -->
+';
+	$end     = '<!-- /wp:columns -->';
+	$start   = get_page_by_path( 'get-started' );
+
+	if ( $start instanceof WP_Post && false !== strpos( $start->post_content, 'install-the-plugin.mp4' ) ) {
+		$start = null; // A new site's page has it already.
+	}
+
+	return 'install ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'installation', OBJECT, 'mjb_kb' ),
+		array(
+			array( $heading, $heading . "\n" . '<!-- wp:video {"className":"mjb-video"} -->
+<figure class="wp-block-video mjb-video"><video controls poster="{{home}}/wp-content/themes/modern-job-board-theme/videos/install-the-plugin.webp" preload="none" src="{{home}}/wp-content/themes/modern-job-board-theme/videos/install-the-plugin.mp4" playsinline></video><figcaption class="wp-element-caption">Watch: install the plugin and see your job board (1 minute, with sound and captions).</figcaption></figure>
+<!-- /wp:video -->
+' ),
+		)
+	) . ', start ' . mjb_theme_site_replace_in(
+		$start,
+		array(
+			array( $end, $end . "\n" . '<!-- wp:heading {"anchor":"see-how-it-works"} -->
+<h2 id="see-how-it-works" class="wp-block-heading">See how it works</h2>
+<!-- /wp:heading -->
+<!-- wp:video {"className":"mjb-video"} -->
+<figure class="wp-block-video mjb-video"><video controls poster="{{home}}/wp-content/themes/modern-job-board-theme/videos/install-the-plugin.webp" preload="none" src="{{home}}/wp-content/themes/modern-job-board-theme/videos/install-the-plugin.mp4" playsinline></video><figcaption class="wp-element-caption">From sign-up to a working job board in about a minute (with sound and captions).</figcaption></figure>
+<!-- /wp:video -->
+' ),
 		)
 	);
 }
