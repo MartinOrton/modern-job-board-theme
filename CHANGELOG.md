@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.180] - 2026-12-23
+
+### Changed
+- Home page: the text under the stats is the same size as the hero's subtext.
+
 ## [0.9.0-beta.179] - 2026-12-23
 
 ### Changed

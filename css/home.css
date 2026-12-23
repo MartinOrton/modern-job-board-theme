@@ -197,8 +197,13 @@ body.home .hero-title .italic-highlight::after {
     }
 }
 
+/* The hero's subtext, and the stats card's below it. */
+body.home {
+    --mjb-home-lead: clamp(1.075rem, 1.35vw, 1.225rem);
+}
+
 body.home .hero-text {
-    font-size: clamp(1.075rem, 1.35vw, 1.225rem);
+    font-size: var(--mjb-home-lead);
     line-height: 1.65;
     margin-left: 0 !important;
     margin-right: auto !important;
@@ -416,8 +421,9 @@ body.home .stats-section .stat-block h3 {
 }
 
 body.home .stats-section .stat-block p {
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
+    font-size: var(--mjb-home-lead);
+    line-height: 1.4;
+    text-wrap: balance;
 }
 
 /* The section after the stats card needs room for the overlap */
