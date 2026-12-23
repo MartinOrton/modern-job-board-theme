@@ -223,7 +223,6 @@ function mjb_theme_site_renewal_policy() {
 	return 'policy ' . mjb_theme_site_replace_in(
 		get_page_by_path( 'license-refund-policy' ),
 		array(
-			array( 'Last updated: 19 November 2026', 'Last updated: 23 December 2026' ),
 			array(
 				'Licenses do not renew automatically. Renew before the end of your term to keep receiving updates and support. Renewals are charged at the price shown when you renew.',
 				'Licenses renew automatically each year, using the payment method you bought with. You can turn renewal off at any time from <a href="{{home}}/account/">your account</a>. Your license then keeps working until the end of the term you paid for.',
@@ -240,6 +239,24 @@ function mjb_theme_site_renewal_policy() {
 			array( 'If a license expires, or you deactivate', 'Licenses renew automatically each year unless you turn renewal off. If a license expires, or you deactivate' ),
 		)
 	);
+}
+
+/**
+ * The policy's date, whichever one it had.
+ *
+ * @return string
+ */
+function mjb_theme_site_policy_date() {
+	$page = get_page_by_path( 'license-refund-policy' );
+	$new  = $page instanceof WP_Post ? preg_replace( '/Last updated: \d{1,2} [A-Z][a-z]+ \d{4}/', 'Last updated: 23 December 2026', $page->post_content, 1 ) : '';
+
+	if ( ! $new || $new === $page->post_content ) {
+		return 'unchanged';
+	}
+
+	mjb_theme_site_save_content( $page->ID, $new );
+
+	return 'updated';
 }
 
 /**

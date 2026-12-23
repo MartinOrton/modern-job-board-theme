@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.176] - 2026-12-23
+
+### Fixed
+- License & Refund Policy: "Last updated" shows the date of the renewal change.
+
 ## [0.9.0-beta.175] - 2026-12-23
 
 ### Added
