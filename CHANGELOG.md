@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.182] - 2026-12-23
+
+### Changed
+- Compare page: every Modern Job Board answer has a tick (one-time step `mjb_theme_compare_ticks_v1`).
+
 ## [0.9.0-beta.181] - 2026-12-23
 
 ### Changed
