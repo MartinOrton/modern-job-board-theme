@@ -1153,6 +1153,11 @@ body.home .comparison-table .row .col.feature.mjb-icon-bolt {
         padding-left: 0.8rem;
     }
 
+    /* Wrapped values: everything starts on the first line, the tick too. */
+    body.home .comparison-table .row:not(.header-row) .col {
+        align-items: flex-start;
+    }
+
     body.home .comparison-table .row .col.mjb {
         gap: 0.4rem;
     }
@@ -1162,6 +1167,7 @@ body.home .comparison-table .row .col.feature.mjb-icon-bolt {
         width: 1.05rem;
         height: 1.05rem;
         padding: 0.22rem;
+        margin-top: calc((1lh - 1.05rem) / 2);
     }
 
     body.home .comparison-table .icon-minus {

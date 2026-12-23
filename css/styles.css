@@ -5855,6 +5855,26 @@ body:not(.mjb-demo) a.btn:hover > svg:last-child,
     padding-left: 0;
 }
 
+/* Values in words (Compare page): left-aligned like the home page's table, and
+   level with the first line when one of them wraps, tick included. */
+.comparison-table--three.is-worded .col {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.comparison-table--three.is-worded .mjb-icon {
+    margin-top: 0.25em;
+    margin-top: calc((1lh - 18px) / 2);
+}
+
+/* No tick: the text still lines up with the rows that have one. */
+@media (min-width: 701px) {
+    .comparison-table--three.is-worded .col.highlight:not(:has(.mjb-icon)) {
+        padding-left: calc(1.5rem + 18px + 0.5rem);
+    }
+}
+
 /* Phones: each feature name on its own line above its three values. */
 @media (max-width: 700px) {
     .comparison-table--three .row {
@@ -5884,5 +5904,9 @@ body:not(.mjb-demo) a.btn:hover > svg:last-child,
 
     .comparison-table--three.is-worded .mjb-icon {
         display: none;
+    }
+
+    .comparison-table--three.is-worded .row .col.feature + .col {
+        padding-left: 1rem;
     }
 }

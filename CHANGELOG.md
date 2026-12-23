@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.181] - 2026-12-23
+
+### Changed
+- Compare page: the table is left-aligned, and ticks sit on the first line when the text wraps. Same for the home page's table on phones.
+
 ## [0.9.0-beta.180] - 2026-12-23
 
 ### Changed
