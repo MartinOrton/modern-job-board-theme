@@ -420,6 +420,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_policy_date_v1', 'mjb_theme_site_policy_date' );
 	mjb_theme_site_once( 'mjb_theme_seo_wording_v1', 'mjb_theme_site_seo_wording' );
 	mjb_theme_site_once( 'mjb_theme_remote_places_docs_v1', 'mjb_theme_site_remote_places_docs' );
+	mjb_theme_site_once( 'mjb_theme_demo_remote_places_v1', 'mjb_theme_site_demo_remote_places' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -634,6 +635,66 @@ function mjb_theme_site_build_footer_menu() {
 	}
 
 	return 'columns';
+}
+
+/**
+ * Demo board: where candidates can work from, on every remote demo job that
+ * doesn't say yet (Modern Job Board 0.9.0-beta.296), so the jobs list, the job
+ * page and Google for Jobs show the feature. Chosen by the role in the title.
+ *
+ * @return string
+ */
+function mjb_theme_site_demo_remote_places() {
+	if ( ! class_exists( 'MJB_Remote_Places' ) ) {
+		return 'no-plugin';
+	}
+
+	$places = array(
+		'product manager'     => array( 'United States', 'Canada' ),
+		'frontend'            => array( 'Cape Town, Western Cape, South Africa', 'Kenya', 'Portugal' ),
+		'wordpress'           => array( 'South Africa', 'United Kingdom', 'Netherlands' ),
+		'technical writer'    => array( 'United Kingdom', 'Ireland' ),
+		'account executive'   => array( 'Austin, Travis County, Texas, United States', 'Denver, Denver County, Colorado, United States' ),
+		'ux researcher'       => array( 'Germany', 'Netherlands', 'Denmark' ),
+		'support engineer'    => array( 'India', 'Philippines' ),
+		'implementation'      => array( 'United States', 'Mexico' ),
+		'qa engineer'         => array( 'Poland', 'Romania', 'South Africa' ),
+		'mobile'              => array( 'California, United States', 'Oregon, United States', 'Washington, United States' ),
+		'seo'                 => array( 'London, Greater London, England, United Kingdom', 'Ireland', 'Spain' ),
+		'content'             => array( 'United States', 'Canada', 'United Kingdom' ),
+	);
+
+	$ids = get_posts(
+		array(
+			'post_type'      => 'job_listing',
+			'post_status'    => array( 'publish', 'expired', 'draft', 'pending' ),
+			'posts_per_page' => 500,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	$done = array();
+
+	foreach ( $ids as $id ) {
+		if ( ! MJB_Remote_Places::is_remote( $id ) || MJB_Remote_Places::get( $id ) ) {
+			continue;
+		}
+
+		$title = strtolower( get_the_title( $id ) );
+		$pick  = array( 'United States', 'Canada' );
+
+		foreach ( $places as $role => $list ) {
+			if ( false !== strpos( $title, $role ) ) {
+				$pick = $list;
+				break;
+			}
+		}
+
+		MJB_Remote_Places::save( $id, $pick );
+		$done[] = $id;
+	}
+
+	return 'remote-places:' . implode( ',', $done );
 }
 
 /**
