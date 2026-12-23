@@ -471,6 +471,7 @@ function mjb_theme_feature_categories() {
  * @return array{cats: string[], tag: string, tier: string, new: bool}
  */
 function mjb_theme_feature_meta( $slug, $title = '' ) {
+	$slug  = mjb_theme_seo_page_slug( $slug );
 	$known = array(
 		'frontend-job-submission'          => array( array( 'employers' ), __( 'Core', 'modern-job-board-theme' ) ),
 		'predictive-search-pretty-urls'    => array( array( 'seekers' ), __( 'Search', 'modern-job-board-theme' ) ),
@@ -480,7 +481,7 @@ function mjb_theme_feature_meta( $slug, $title = '' ) {
 		'private-resumes-cvs'              => array( array( 'employers', 'developers' ), __( 'Privacy', 'modern-job-board-theme' ) ),
 		'woocommerce-monetization-pro'     => array( array( 'monetization' ), __( 'Payments', 'modern-job-board-theme' ) ),
 		'gutenberg-blocks'                 => array( array( 'developers' ), __( 'WordPress', 'modern-job-board-theme' ) ),
-		'seo-ready'                        => array( array( 'developers' ), __( 'SEO, AEO & GEO', 'modern-job-board-theme' ) ),
+		MJB_THEME_SEO_PAGE                 => array( array( 'developers' ), __( 'SEO, AEO & GEO', 'modern-job-board-theme' ) ),
 		'custom-fields-imports-pro'        => array( array( 'developers' ), __( 'Data', 'modern-job-board-theme' ) ),
 		'rest-api-feeds-webhooks-business' => array( array( 'developers' ), __( 'API', 'modern-job-board-theme' ) ),
 		'job-alerts-saved-jobs-talent'     => array( array( 'seekers', 'employers' ), __( 'Alerts', 'modern-job-board-theme' ) ),

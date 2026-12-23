@@ -298,7 +298,7 @@ function mjb_theme_spot_key( $slug ) {
 		'private-resumes-cvs'              => 'private',
 		'woocommerce-monetization-pro'     => 'money',
 		'gutenberg-blocks'                 => 'blocks',
-		'seo-ready'                        => 'seo',
+		MJB_THEME_SEO_PAGE                 => 'seo',
 		'custom-fields-imports-pro'        => 'fields',
 		'rest-api-feeds-webhooks-business' => 'api',
 		'job-alerts-saved-jobs-talent'     => 'alerts',

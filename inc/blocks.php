@@ -433,6 +433,7 @@ function mjb_theme_render_feature_art( $attributes ) {
  * @return array{heading:string,text:string,primary:string,secondary:string,demo:string,art:string}
  */
 function mjb_theme_feature_hero_copy( $slug, $title = '', $description = '' ) {
+	$slug = mjb_theme_seo_page_slug( $slug );
 	$copy = array(
 		'frontend-job-submission'          => array(
 			__( 'Let employers post jobs without touching wp-admin', 'modern-job-board-theme' ),
@@ -464,7 +465,7 @@ function mjb_theme_feature_hero_copy( $slug, $title = '', $description = '' ) {
 			__( 'Drop in blocks for job listings, forms, dashboards, login and registration, then arrange them like any other page. Shortcodes cover the rest, from maps and alerts to messaging and related jobs.', 'modern-job-board-theme' ),
 			'blocks',
 		),
-		'seo-ready'                        => array(
+		MJB_THEME_SEO_PAGE                 => array(
 			__( 'Make every listing ready for Google for Jobs', 'modern-job-board-theme' ),
 			__( 'Each job is published with the structured data Google looks for, mapped from your own fields without code. Related jobs on every listing keep visitors browsing once they arrive.', 'modern-job-board-theme' ),
 			'seo',

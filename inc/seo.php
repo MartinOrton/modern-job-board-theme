@@ -213,6 +213,86 @@ function mjb_theme_site_plan_page_links() {
 	return 'menu:' . $menu . ' pages:' . $done;
 }
 
+/** Slug of the "SEO, AEO & GEO Ready" page, under /features/. It was seo-ready. */
+const MJB_THEME_SEO_PAGE = 'seo-aeo-geo-ready';
+
+/**
+ * @param string $slug A feature page's slug.
+ * @return string The same, with the old SEO slug brought up to date.
+ */
+function mjb_theme_seo_page_slug( $slug ) {
+	return 'seo-ready' === $slug ? MJB_THEME_SEO_PAGE : $slug;
+}
+
+/**
+ * Renames the SEO page and updates every link to it: pages, docs, saved menus.
+ *
+ * @return string What happened, for the set-up log.
+ */
+function mjb_theme_site_seo_page_slug() {
+	global $wpdb;
+
+	$page = get_page_by_path( 'features/seo-ready' );
+
+	if ( ! $page instanceof WP_Post ) {
+		return 'no-page';
+	}
+
+	if ( get_page_by_path( 'features/' . MJB_THEME_SEO_PAGE ) ) {
+		return 'taken';
+	}
+
+	wp_update_post(
+		array(
+			'ID'        => $page->ID,
+			'post_name' => MJB_THEME_SEO_PAGE,
+		)
+	);
+
+	$old   = '/features/seo-ready';
+	$new   = '/features/' . MJB_THEME_SEO_PAGE;
+	$like  = '%' . $wpdb->esc_like( $old ) . '%';
+	$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_content LIKE %s AND post_type <> 'revision'", $like ) );
+	$items = $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_value FROM $wpdb->postmeta WHERE meta_key = '_menu_item_url' AND meta_value LIKE %s", $like ) );
+
+	foreach ( $ids as $id ) {
+		mjb_theme_site_save_content( (int) $id, str_replace( $old, $new, get_post( (int) $id )->post_content ) );
+	}
+
+	foreach ( $items as $item ) {
+		update_post_meta( (int) $item->post_id, '_menu_item_url', str_replace( $old, $new, $item->meta_value ) );
+	}
+
+	// The saved list of feature cards, which menus and the features grid use.
+	$cards = get_option( 'mjb_theme_feature_cards' );
+	$state = get_option( 'mjb_theme_feature_pages' );
+
+	if ( is_array( $cards ) ) {
+		foreach ( $cards as $i => $card ) {
+			$cards[ $i ]['slug'] = mjb_theme_seo_page_slug( $card['slug'] );
+		}
+		update_option( 'mjb_theme_feature_cards', $cards );
+	}
+
+	if ( ! empty( $state['slugs'] ) ) {
+		$state['slugs'] = array_map( 'mjb_theme_seo_page_slug', $state['slugs'] );
+		update_option( 'mjb_theme_feature_pages', $state, false );
+	}
+
+	return 'renamed ' . $page->ID . ', links in ' . implode( ',', $ids ) . ', menu ' . count( $items );
+}
+
+/**
+ * The old address goes on working. WordPress only does this for posts.
+ */
+function mjb_theme_seo_page_redirect() {
+	if ( is_404() && isset( $_SERVER['REQUEST_URI'] ) && preg_match( '#/features/seo-ready/?(\?.*)?$#', esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), $m ) ) {
+		wp_safe_redirect( home_url( '/features/' . MJB_THEME_SEO_PAGE . '/' . ( isset( $m[1] ) ? $m[1] : '' ) ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'mjb_theme_seo_page_redirect', 5 );
+
 /**
  * Docs: a remote job names the places candidates can work from
  * (Modern Job Board 0.9.0-beta.296).

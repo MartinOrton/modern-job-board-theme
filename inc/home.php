@@ -317,7 +317,7 @@ function mjb_theme_home_v2_content( $content ) {
  * @return bool
  */
 function mjb_theme_home_card_is_extra( $slug ) {
-	$first = (array) apply_filters( 'mjb_theme_home_first_features', array( 'frontend-job-submission', 'predictive-search-pretty-urls', 'pay-transparency', 'hiring-pipeline', 'private-resumes-cvs', 'seo-ready' ) );
+	$first = (array) apply_filters( 'mjb_theme_home_first_features', array( 'frontend-job-submission', 'predictive-search-pretty-urls', 'pay-transparency', 'hiring-pipeline', 'private-resumes-cvs', MJB_THEME_SEO_PAGE ) );
 
 	return ! in_array( $slug, $first, true );
 }

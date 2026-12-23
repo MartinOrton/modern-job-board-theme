@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.179] - 2026-12-23
+
+### Changed
+- The "SEO, AEO & GEO Ready" page is at `/features/seo-aeo-geo-ready/` (was `/features/seo-ready/`, which redirects). One-time step `mjb_theme_seo_page_slug_v1` renames it and updates links and menus.
+
 ## [0.9.0-beta.178] - 2026-12-23
 
 ### Added

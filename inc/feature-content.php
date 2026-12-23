@@ -331,6 +331,7 @@ function mjb_theme_feature_section_blocks( $section, $first = false ) {
  * @return string
  */
 function mjb_theme_feature_body_blocks( $slug ) {
+	$slug = MJB_THEME_SEO_PAGE === $slug ? 'seo-ready' : $slug; // Its key in feature-content.json.
 	$data = mjb_theme_feature_content_data();
 
 	if ( empty( $data['pages'][ $slug ] ) || ! is_array( $data['pages'][ $slug ] ) ) {
