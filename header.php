@@ -98,9 +98,9 @@ $logo_url      = home_url( '/' );
                 <?php
                 // Section anchors must target the marketing home even when viewing /docs/.
                 $home_features    = is_front_page() ? '#features' : home_url( '/#features' );
-                $home_comparison  = is_front_page() ? '#comparison' : home_url( '/#comparison' );
+                $home_comparison  = home_url( '/compare/' );
                 $home_developers  = is_front_page() ? '#developers' : home_url( '/#developers' );
-                $home_pricing     = is_front_page() ? '#pricing' : home_url( '/#pricing' );
+                $home_pricing     = home_url( '/pricing/' );
                 ?>
                 <div class="nav-links desktop-only">
                     <?php mjb_theme_features_nav_item( $home_features ); ?>
@@ -196,9 +196,9 @@ $logo_url      = home_url( '/' );
             <?php else : ?>
                 <?php
                 $home_features   = is_front_page() ? '#features' : home_url( '/#features' );
-                $home_comparison = is_front_page() ? '#comparison' : home_url( '/#comparison' );
+                $home_comparison = home_url( '/compare/' );
                 $home_developers = is_front_page() ? '#developers' : home_url( '/#developers' );
-                $home_pricing    = is_front_page() ? '#pricing' : home_url( '/#pricing' );
+                $home_pricing    = home_url( '/pricing/' );
                 ?>
                 <?php mjb_theme_features_mobile_item( $home_features ); ?>
                 <a href="<?php echo esc_url( home_url( '/docs/' ) ); ?>" class="mobile-link<?php echo is_page( 'docs' ) ? ' active' : ''; ?>"<?php echo is_page( 'docs' ) ? ' aria-current="page"' : ''; ?>>Docs</a>

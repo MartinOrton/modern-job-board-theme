@@ -2,6 +2,16 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.175] - 2026-12-23
+
+### Added
+- Pricing (`/pricing/`) and Compare (`/compare/`) pages, and the menu, footer and page links to them. The home page keeps its own sections.
+- Product and company structured data on the home, Pricing and Compare pages, FAQ data on the home page, and a description and canonical link on docs topic pages (`inc/seo.php`).
+- "SEO, AEO & GEO Ready": feature name, feature page, cards, menus and docs, with what the board does for AI assistants.
+
+### Fixed
+- License & Refund Policy: licenses renew automatically, and paid features switch off when one expires, as set in Freemius.
+
 ## [0.9.0-beta.174] - 2026-12-22
 
 ### Fixed

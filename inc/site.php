@@ -162,6 +162,14 @@ function mjb_theme_site_pages() {
 			'title'   => __( 'Get Started Free', 'modern-job-board-theme' ),
 			'excerpt' => __( 'Get the free Modern Job Board plugin for WordPress by email, and have your job board live today.', 'modern-job-board-theme' ),
 		),
+		'pricing'               => array(
+			'title'   => __( 'Modern Job Board Pricing', 'modern-job-board-theme' ),
+			'excerpt' => __( 'Start free, and upgrade only when you want to earn from your board or connect it to other systems.', 'modern-job-board-theme' ),
+		),
+		'compare'               => array(
+			'title'   => __( 'Compare Modern Job Board', 'modern-job-board-theme' ),
+			'excerpt' => __( 'A plugin on your own site, a hosted service or a custom build: what each one costs, and who it suits.', 'modern-job-board-theme' ),
+		),
 		'privacy-policy'        => array(
 			'title'   => __( 'Privacy Policy', 'modern-job-board-theme' ),
 			'excerpt' => __( 'What personal information this website collects, why, how long we keep it, and your rights under POPIA and the GDPR.', 'modern-job-board-theme' ),
@@ -401,6 +409,15 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_get_started_docs_v1', 'mjb_theme_site_get_started_docs' );
 	mjb_theme_site_once( 'mjb_theme_pages_ready_v1', 'mjb_theme_site_pages_ready' );
 	mjb_theme_site_once( 'mjb_theme_install_video_v1', 'mjb_theme_site_install_video' );
+	mjb_theme_site_once(
+		'mjb_theme_plan_pages_v1',
+		static function () {
+			return mjb_theme_site_create_page( 'pricing' ) . ',' . mjb_theme_site_create_page( 'compare' );
+		}
+	);
+	mjb_theme_site_once( 'mjb_theme_plan_page_links_v1', 'mjb_theme_site_plan_page_links' );
+	mjb_theme_site_once( 'mjb_theme_renewal_policy_v1', 'mjb_theme_site_renewal_policy' );
+	mjb_theme_site_once( 'mjb_theme_seo_wording_v1', 'mjb_theme_site_seo_wording' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 

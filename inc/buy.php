@@ -96,6 +96,6 @@ function mjb_theme_buy_plan()
     $plan = sanitize_key(wp_unslash($_GET['plan']));
     $url = mjb_theme_freemius_checkout_url($plan);
 
-    wp_safe_redirect($url !== '' ? $url : home_url('/#pricing'));
+    wp_safe_redirect($url !== '' ? $url : home_url('/pricing/'));
     exit;
 }

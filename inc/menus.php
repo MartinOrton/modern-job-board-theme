@@ -309,7 +309,7 @@ function mjb_theme_create_menus() {
 				),
 				array(
 					'title' => __( 'Compare', 'modern-job-board-theme' ),
-					'url'   => home_url( '/#comparison' ),
+					'url'   => home_url( '/compare/' ),
 				),
 				array(
 					'title' => __( 'Developers', 'modern-job-board-theme' ),
@@ -317,7 +317,7 @@ function mjb_theme_create_menus() {
 				),
 				array(
 					'title' => __( 'Pricing', 'modern-job-board-theme' ),
-					'url'   => home_url( '/#pricing' ),
+					'url'   => home_url( '/pricing/' ),
 				),
 				array(
 					'title'   => __( 'Live Demo', 'modern-job-board-theme' ),
@@ -337,7 +337,7 @@ function mjb_theme_create_menus() {
 			'items' => array(
 				array(
 					'title' => __( 'Pricing', 'modern-job-board-theme' ),
-					'url'   => home_url( '/#pricing' ),
+					'url'   => home_url( '/pricing/' ),
 				),
 				array(
 					'title' => __( 'Documentation', 'modern-job-board-theme' ),

@@ -91,7 +91,7 @@ function mjb_theme_body_links( $html ) {
 	return strtr(
 		$html,
 		array(
-			'{pricing}'  => esc_url( home_url( '/#pricing' ) ),
+			'{pricing}'  => esc_url( home_url( '/pricing/' ) ),
 			'{demo}'     => esc_url( home_url( '/jobs/' ) ),
 			'{docs}'     => esc_url( home_url( '/docs/' ) ),
 			'{features}' => esc_url( home_url( '/features/' ) ),
@@ -552,17 +552,32 @@ add_filter( 'the_content', 'mjb_theme_show_quoted_shortcodes', 12 );
  * still read this markup.
  */
 function mjb_theme_faq_schema() {
-	if ( ! is_singular() || is_front_page() ) {
+	if ( ! is_singular() ) {
 		return;
 	}
 
 	$post = get_queried_object();
 
-	if ( ! $post instanceof WP_Post || false === strpos( $post->post_content, 'mjb-fb-faq__item' ) ) {
+	if ( ! $post instanceof WP_Post || ! preg_match( '/mjb-fb-faq__item|faq-question-text/', $post->post_content ) ) {
 		return;
 	}
 
 	$items = array();
+
+	// The home page's accordion is custom HTML rather than Details blocks.
+	if ( preg_match_all( '#<span class="faq-question-text">(.*?)</span>.*?<div class="faq-answer">(.*?)</div>#s', $post->post_content, $found, PREG_SET_ORDER ) ) {
+		foreach ( $found as $pair ) {
+			$items[] = array(
+				'@type'          => 'Question',
+				'name'           => trim( html_entity_decode( wp_strip_all_tags( mjb_theme_doc_text( $pair[1] ) ), ENT_QUOTES, 'UTF-8' ) ),
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( mjb_theme_doc_text( $pair[2] ) ), ENT_QUOTES, 'UTF-8' ) ) ),
+				),
+			);
+		}
+	}
+
 	$walk  = static function ( $blocks ) use ( &$walk, &$items ) {
 		foreach ( $blocks as $block ) {
 			if ( 'core/details' === $block['blockName'] && mjb_theme_block_has_class( $block, 'mjb-fb-faq__item' ) ) {

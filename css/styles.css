@@ -2538,7 +2538,7 @@ body:has(.mjb-cd-savebar) .back-to-top {
 }
 
 /* The hover line runs under the words only, not the icon or the arrow. */
-.nav-links a:not(.btn):is([href$="#features"], [href*="/docs"], [href$="#comparison"], [href$="#developers"], [href$="#pricing"])::after {
+.nav-links a:not(.btn):is([href$="#features"], [href*="/docs"], [href$="/compare/"], [href$="#developers"], [href$="/pricing/"])::after {
     left: calc(1.05rem + var(--mjb-nav-gap));
     width: auto;
     right: 0;
@@ -2600,16 +2600,16 @@ body:has(.mjb-cd-savebar) .back-to-top {
     display: inline-block;
 }
 
-.nav-links a:not(.btn)[href$="#comparison"],
-.mobile-menu a.mobile-link[href$="#comparison"] {
+.nav-links a:not(.btn)[href$="/compare/"],
+.mobile-menu a.mobile-link[href$="/compare/"] {
     --mjb-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M8%203%204%207l4%204'/%3E%3Cpath%20d='M4%207h16'/%3E%3Cpath%20d='m16%2021%204-4-4-4'/%3E%3Cpath%20d='M20%2017H4'/%3E%3C/svg%3E");
 }
 
-.nav-links a:not(.btn)[href$="#comparison"]::before {
+.nav-links a:not(.btn)[href$="/compare/"]::before {
     display: block;
 }
 
-.mobile-menu a.mobile-link[href$="#comparison"]::before {
+.mobile-menu a.mobile-link[href$="/compare/"]::before {
     display: inline-block;
 }
 
@@ -2626,16 +2626,16 @@ body:has(.mjb-cd-savebar) .back-to-top {
     display: inline-block;
 }
 
-.nav-links a:not(.btn)[href$="#pricing"],
-.mobile-menu a.mobile-link[href$="#pricing"] {
+.nav-links a:not(.btn)[href$="/pricing/"],
+.mobile-menu a.mobile-link[href$="/pricing/"] {
     --mjb-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12.586%202.586A2%202%200%200%200%2011.172%202H4a2%202%200%200%200-2%202v7.172a2%202%200%200%200%20.586%201.414l8.704%208.704a2.426%202.426%200%200%200%203.42%200l6.58-6.58a2.426%202.426%200%200%200%200-3.42z'/%3E%3Ccircle%20cx='7.5'%20cy='7.5'%20r='1'/%3E%3C/svg%3E");
 }
 
-.nav-links a:not(.btn)[href$="#pricing"]::before {
+.nav-links a:not(.btn)[href$="/pricing/"]::before {
     display: block;
 }
 
-.mobile-menu a.mobile-link[href$="#pricing"]::before {
+.mobile-menu a.mobile-link[href$="/pricing/"]::before {
     display: inline-block;
 }
 
@@ -5813,6 +5813,76 @@ body:not(.mjb-demo) a.btn:hover > svg:last-child,
    covered the buttons. The round button still opens the chat. */
 @media (max-width: 767px) {
     body:not(.mjb-demo) .mjb-job-buddy-teaser {
+        display: none;
+    }
+}
+
+/* Pricing and Compare pages: the home page's plan cards and comparison table
+   inside a feature-style page, and the table with three columns beside the
+   feature names. */
+.comparison-table--three .row {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+}
+
+.comparison-table--three .col.saas {
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.comparison-table--three .col.feature {
+    color: var(--text-primary);
+}
+
+.comparison-table--three .mjb-icon--circle-check {
+    flex: none;
+    color: var(--primary);
+}
+
+.mjb-feature-body .pricing-grid {
+    margin-block: 2.5rem 4rem;
+}
+
+.site-main--content .entry-content .pricing-card .price-sub {
+    margin-bottom: 0.75rem;
+}
+
+.site-main--content .entry-content .pricing-card .price-note {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.site-main--content .entry-content .pricing-card .price-features {
+    padding-left: 0;
+}
+
+/* Phones: each feature name on its own line above its three values. */
+@media (max-width: 700px) {
+    .comparison-table--three .row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .comparison-table--three .col {
+        justify-content: center;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    .comparison-table--three .row .col.feature {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        padding: 0.875rem 1rem 0.25rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .comparison-table--three .header-row .col.feature {
+        display: none;
+    }
+
+    .comparison-table--three.is-worded .mjb-icon {
         display: none;
     }
 }

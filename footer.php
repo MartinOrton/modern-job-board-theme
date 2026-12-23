@@ -64,7 +64,7 @@
                     );
                     ?>
                 <?php else : ?>
-                    <a href="<?php echo esc_url( home_url( '/#pricing' ) ); ?>">Pricing</a>
+                    <a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Pricing</a>
                     <a href="<?php echo esc_url( home_url( '/docs/' ) ); ?>">Documentation</a>
                     <a href="https://martinorton.com">Author</a>
                 <?php endif; ?>

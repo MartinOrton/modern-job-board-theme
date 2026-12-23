@@ -571,7 +571,7 @@ function mjb_theme_feature_hero_blocks( $slug, $title = '', $description = '' ) 
 		array(
 			array(
 				'text'  => $copy['primary'],
-				'url'   => __( 'Get Started Free', 'modern-job-board-theme' ) === $copy['primary'] ? mjb_theme_get_started_url() : home_url( '/#pricing' ),
+				'url'   => __( 'Get Started Free', 'modern-job-board-theme' ) === $copy['primary'] ? mjb_theme_get_started_url() : home_url( '/pricing/' ),
 				'class' => 'mjb-btn mjb-btn-primary mjb-btn-lg',
 			),
 			array(
