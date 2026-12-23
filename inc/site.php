@@ -419,6 +419,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_renewal_policy_v1', 'mjb_theme_site_renewal_policy' );
 	mjb_theme_site_once( 'mjb_theme_policy_date_v1', 'mjb_theme_site_policy_date' );
 	mjb_theme_site_once( 'mjb_theme_seo_wording_v1', 'mjb_theme_site_seo_wording' );
+	mjb_theme_site_once( 'mjb_theme_remote_places_docs_v1', 'mjb_theme_site_remote_places_docs' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 

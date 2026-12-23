@@ -214,6 +214,32 @@ function mjb_theme_site_plan_page_links() {
 }
 
 /**
+ * Docs: a remote job names the places candidates can work from
+ * (Modern Job Board 0.9.0-beta.296).
+ *
+ * @return string What happened, for the set-up log.
+ */
+function mjb_theme_site_remote_places_docs() {
+	return 'google ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'seo-and-google-for-jobs', OBJECT, MJB_THEME_KB ),
+		array(
+			array(
+				'<li>If you list remote jobs, fill in <strong>Countries remote candidates can work from</strong>. Google needs at least one country for a remote job. A job that has a country of its own uses that instead.</li>',
+				'<li>For a remote job, set <strong>Workplace</strong> to <strong>Remote</strong> and fill in <strong>Where can candidates work from?</strong> with cities, regions or countries. Recruiters see the same field when they post a job. Google needs at least one country for a remote job, or a place in one. A city goes to Google as its region, because Google only takes regions and countries.</li>',
+			),
+		)
+	) . ', posting ' . mjb_theme_site_replace_in(
+		get_page_by_path( 'posting-and-managing-jobs', OBJECT, MJB_THEME_KB ),
+		array(
+			array(
+				'<strong>Location &amp; pay</strong>,',
+				'<strong>Location &amp; pay</strong> (a remote job can also name the cities, regions or countries candidates can work from),',
+			),
+		)
+	);
+}
+
+/**
  * License & Refund Policy: licenses renew automatically, and paid features
  * switch off when one expires, as set in Freemius and said in the docs.
  *

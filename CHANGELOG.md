@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.177] - 2026-12-23
+
+### Changed
+- Docs: how to say where candidates for a remote job can work from (one-time step `mjb_theme_remote_places_docs_v1`).
+
 ## [0.9.0-beta.176] - 2026-12-23
 
 ### Fixed
