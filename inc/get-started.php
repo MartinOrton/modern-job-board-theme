@@ -382,7 +382,7 @@ function mjb_theme_signup_follow_link() {
 	$key   = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
 	// phpcs:enable
 	$form  = home_url( '/get-started/' );
-	$valid = in_array( $what, array( 'plugin', 'stop' ), true ) && MJB_THEME_SIGNUP_CPT === get_post_type( $id ) && hash_equals( mjb_theme_signup_key( $what, $id, $until ), $key );
+	$valid = in_array( $what, array( 'plugin', 'stop', 'again' ), true ) && MJB_THEME_SIGNUP_CPT === get_post_type( $id ) && hash_equals( mjb_theme_signup_key( $what, $id, $until ), $key );
 
 	nocache_headers();
 
@@ -394,7 +394,20 @@ function mjb_theme_signup_follow_link() {
 	if ( 'stop' === $what ) {
 		delete_post_meta( $id, '_mjb_signup_updates' );
 		do_action( 'mjb_theme_signup_updates_off', $id );
-		wp_safe_redirect( add_query_arg( 'mjb_get', 'stopped', $form ) . '#get-started-form' );
+		$page = mjb_theme_updates_page( 'unsubscribed' );
+		wp_safe_redirect( $page ? add_query_arg( 'resubscribe_url', rawurlencode( mjb_theme_signup_link( 'again', $id ) ), $page ) : add_query_arg( 'mjb_get', 'stopped', $form ) . '#get-started-form' );
+		exit;
+	}
+
+	// "Subscribe Again" on the Unsubscribed page.
+	if ( 'again' === $what ) {
+		if ( ! get_post_meta( $id, '_mjb_signup_updates', true ) ) {
+			update_post_meta( $id, '_mjb_signup_updates', gmdate( 'c' ) );
+			do_action( 'mjb_theme_signup_updates_on', $id );
+		}
+
+		$page = mjb_theme_updates_page( 'subscribed' );
+		wp_safe_redirect( $page ? $page : $form );
 		exit;
 	}
 

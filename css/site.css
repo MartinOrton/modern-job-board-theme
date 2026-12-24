@@ -2090,3 +2090,12 @@ button .mjb-nav-spin {
     font-size: 0.9rem;
     text-align: left;
 }
+
+/* Unsubscribed and Subscribed: the hero is the whole page. */
+.mjb-page-message .site-main--content {
+    display: none;
+}
+
+.mjb-page-message .mjb-content-hero {
+    margin-bottom: 0;
+}

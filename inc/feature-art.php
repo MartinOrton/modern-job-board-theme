@@ -266,6 +266,22 @@ function mjb_theme_feature_arts() {
 <path d="M72 193h80M248 193h88" stroke="#e3efee" stroke-width="1.5"/><rect class="mjb-a-grow" style="--d:1.8s" x="72" y="204.5" width="46" height="7" rx="3.5" fill="#94a3b8"/><g class="mjb-a-pop" style="--d:2.3s"><circle cx="200" cy="208" r="10" fill="#0F766E"/><path d="m195.5 208 3.2 3.2 6-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="262" y="205" width="20" height="6" rx="3" fill="#cfe3e1"/><rect x="304" y="205" width="32" height="6" rx="3" fill="#cfe3e1"/>
 <g class="mjb-a-pop" style="--d:2.9s"><rect x="172" y="225" width="56" height="15" rx="7.5" fill="#F97316"/><rect x="184" y="230.5" width="32" height="4" rx="2" fill="#fff"/></g>',
 		),
+		'mail-off'  => array(
+			'label' => __( 'Email switched off', 'modern-job-board-theme' ),
+			'match' => array( 'unsubscribed' ),
+			'svg'   => '
+<g class="mjb-a-float"><rect x="92" y="62" width="216" height="142" rx="18" fill="#0F766E"/><path d="M92 176V80a18 18 0 0 1 18-18h180a18 18 0 0 1 18 18v96" fill="#0F766E"/><path d="M96 194l78-66M304 194l-78-66" fill="none" stroke="#5eead4" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><path d="M95 72l93 74a20 20 0 0 0 24 0l93-74a18 18 0 0 0-15-10H110a18 18 0 0 0-15 10z" fill="#14b8a6"/></g>
+<ellipse class="mjb-a-ring" style="--d:.9s" cx="302" cy="74" rx="26" ry="26" fill="none" stroke="#F97316" stroke-width="2"/><g class="mjb-a-pop" style="--d:.6s"><circle cx="302" cy="74" r="25" fill="#F97316" stroke="#fff" stroke-width="4"/><rect x="290" y="70.5" width="24" height="7" rx="3.5" fill="#fff"/></g>
+<g class="mjb-a-rowin" style="--d:1.1s"><rect x="72" y="212" width="256" height="50" rx="14" fill="#fff" stroke="#cfe3e1" stroke-width="1.5"/><rect x="86" y="224" width="26" height="26" rx="7" fill="#E0F2F1"/><path d="M92 232h14v11H92zM92 232l7 6 7-6" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="227" width="104" height="7" rx="3.5" fill="#1f2937"/><rect x="124" y="241" width="68" height="6" rx="3" fill="#a9d1cf"/><rect x="272" y="225" width="42" height="24" rx="12" fill="#cbd5e1"/><circle cx="284" cy="237" r="9" fill="#fff"/></g>',
+		),
+		'mail-on'  => array(
+			'label' => __( 'Email switched on', 'modern-job-board-theme' ),
+			'match' => array( 'subscribed' ),
+			'svg'   => '
+<g class="mjb-a-float"><rect x="92" y="62" width="216" height="142" rx="18" fill="#0F766E"/><path d="M92 176V80a18 18 0 0 1 18-18h180a18 18 0 0 1 18 18v96" fill="#0F766E"/><path d="M96 194l78-66M304 194l-78-66" fill="none" stroke="#5eead4" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><path d="M95 72l93 74a20 20 0 0 0 24 0l93-74a18 18 0 0 0-15-10H110a18 18 0 0 0-15 10z" fill="#14b8a6"/></g>
+<ellipse class="mjb-a-ring" style="--d:.9s" cx="302" cy="74" rx="26" ry="26" fill="none" stroke="#0F766E" stroke-width="2"/><g class="mjb-a-pop" style="--d:.6s"><circle cx="302" cy="74" r="25" fill="#0F766E" stroke="#fff" stroke-width="4"/><path class="mjb-a-draw" style="--d:1s" pathLength="1" d="m291 75 8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="mjb-a-rowin" style="--d:1.1s"><rect x="72" y="212" width="256" height="50" rx="14" fill="#fff" stroke="#cfe3e1" stroke-width="1.5"/><rect x="86" y="224" width="26" height="26" rx="7" fill="#E0F2F1"/><path d="M92 232h14v11H92zM92 232l7 6 7-6" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="227" width="104" height="7" rx="3.5" fill="#1f2937"/><rect x="124" y="241" width="68" height="6" rx="3" fill="#a9d1cf"/><rect x="272" y="225" width="42" height="24" rx="12" fill="#0F766E"/><circle cx="302" cy="237" r="9" fill="#fff"/></g>',
+		),
 		'board'     => array(
 			'label' => __( 'Job board', 'modern-job-board-theme' ),
 			'match' => array(),

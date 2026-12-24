@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.189] - 2026-12-24
+
+### Added
+- Unsubscribed and Subscribed pages (one-time step `mjb_theme_updates_pages_v1`), used by Sendy and by the unsubscribe link in the download email, with "Email switched off" and "Email switched on" illustrations.
+- "Subscribe Again" on the Unsubscribed page works with one click, and people who come back through Sendy get product updates here again.
+
 ## [0.9.0-beta.188] - 2026-12-24
 
 ### Fixed

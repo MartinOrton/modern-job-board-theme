@@ -187,6 +187,15 @@ function mjb_theme_site_pages() {
 			'title'   => __( 'License & Refund Policy', 'modern-job-board-theme' ),
 			'excerpt' => __( 'How Modern Job Board is licensed, what each plan includes, renewals, and when you can get a refund.', 'modern-job-board-theme' ),
 		),
+		// Where Sendy sends people (inc/sendy.php). The hero has the text, so no excerpt.
+		'unsubscribed'          => array(
+			'title'   => __( 'You’re unsubscribed', 'modern-job-board-theme' ),
+			'excerpt' => '',
+		),
+		'subscribed'            => array(
+			'title'   => __( 'You’re subscribed', 'modern-job-board-theme' ),
+			'excerpt' => '',
+		),
 		'account'               => array(
 			'title'   => __( 'Account', 'modern-job-board-theme' ),
 			'excerpt' => __( 'Sign in to manage your Modern Job Board licences, subscriptions, invoices and downloads.', 'modern-job-board-theme' ),
@@ -427,6 +436,12 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_compare_hosting_v1', 'mjb_theme_site_compare_hosting' );
 	mjb_theme_site_once( 'mjb_theme_plan_heroes_v1', 'mjb_theme_site_plan_heroes' );
 	mjb_theme_site_once( 'mjb_theme_privacy_updates_v1', 'mjb_theme_site_privacy_updates' );
+	mjb_theme_site_once(
+		'mjb_theme_updates_pages_v1',
+		static function () {
+			return mjb_theme_site_create_page( 'unsubscribed' ) . ',' . mjb_theme_site_create_page( 'subscribed' );
+		}
+	);
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -1906,6 +1921,8 @@ function mjb_theme_site_body_class( $classes ) {
 		$classes[] = 'mjb-page-legal';
 	} elseif ( is_page( array( 'contact', 'get-started' ) ) ) {
 		$classes[] = 'mjb-page-contact';
+	} elseif ( is_page( array( 'unsubscribed', 'subscribed' ) ) ) {
+		$classes[] = 'mjb-page-message';
 	}
 
 	return $classes;

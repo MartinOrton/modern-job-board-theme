@@ -11,8 +11,12 @@
  *   webhook) calls mjb_theme_sendy_webhook(), and everyone on the list is looked
  *   up once a day too; who left, bounced or complained there is taken off here.
  *
+ * - Sendy sends people to the Unsubscribed and Subscribed pages of this site
+ *   instead of its own. "Subscribe Again" there works for both kinds of link.
+ *
  * State of a sign-up (meta _mjb_signup_sendy): none = to add, "on" = on the
- * list, "stop" = to take off, "refused" = Sendy won't have the address.
+ * list, "stop" = to take off, "check" = perhaps back on the list, "refused" =
+ * Sendy won't have the address.
  *
  * @package ModernJobBoardTheme
  */
@@ -318,6 +322,21 @@ function mjb_theme_sendy_sync_now() {
 		}
 	}
 
+	// Subscribed again in Sendy: only its own answer puts them back.
+	foreach ( mjb_theme_sendy_signups( array( array( 'key' => '_mjb_signup_sendy', 'value' => 'check' ) ), 50 ) as $id ) {
+		$reply = mjb_theme_sendy_call( '/api/subscribers/subscription-status.php', array( 'email' => get_post_meta( $id, '_mjb_signup_email', true ), 'list_id' => $list ) );
+
+		if ( 'Subscribed' === $reply ) {
+			update_post_meta( $id, '_mjb_signup_updates', gmdate( 'c' ) );
+			update_post_meta( $id, '_mjb_signup_sendy', 'on' );
+			update_post_meta( $id, '_mjb_signup_sendy_checked', time() );
+		} elseif ( in_array( $reply, array( 'Unsubscribed', 'Unconfirmed', 'Bounced', 'Soft bounced', 'Complained', 'Email does not exist in list' ), true ) ) {
+			delete_post_meta( $id, '_mjb_signup_sendy' );
+		} else {
+			return;
+		}
+	}
+
 	$due = array(
 		array( 'key' => '_mjb_signup_sendy', 'value' => 'on' ),
 		array( 'key' => '_mjb_signup_sendy_checked', 'value' => time() - DAY_IN_SECONDS, 'compare' => '<', 'type' => 'NUMERIC' ),
@@ -363,7 +382,7 @@ function mjb_theme_sendy_remove( $id ) {
 add_action( 'mjb_theme_signup_updates_off', 'mjb_theme_sendy_remove' );
 
 /**
- * Sendy's "On unsubscribe" rule calls this address.
+ * Sendy's "On unsubscribe" and "On subscribe" rules call this address.
  */
 function mjb_theme_sendy_route() {
 	register_rest_route(
@@ -380,7 +399,7 @@ add_action( 'rest_api_init', 'mjb_theme_sendy_route' );
 
 /**
  * Look one address up in Sendy again, soon. Sendy doesn't sign its calls, so
- * nothing in them is believed: only Sendy's own answer takes someone off. The
+ * nothing in them is believed: only Sendy's own answer changes anything. The
  * reply is the same whether or not the address is known here.
  *
  * @param WP_REST_Request $request Request.
@@ -393,6 +412,9 @@ function mjb_theme_sendy_webhook( $request ) {
 
 	if ( $id && 'on' === get_post_meta( $id, '_mjb_signup_sendy', true ) ) {
 		update_post_meta( $id, '_mjb_signup_sendy_checked', 0 );
+		mjb_theme_sendy_soon();
+	} elseif ( $id && ! get_post_meta( $id, '_mjb_signup_updates', true ) && ! get_post_meta( $id, '_mjb_signup_sendy', true ) ) {
+		update_post_meta( $id, '_mjb_signup_sendy', 'check' );
 		mjb_theme_sendy_soon();
 	}
 
@@ -417,6 +439,102 @@ function mjb_theme_sendy_schedule() {
 	}
 }
 add_action( 'admin_init', 'mjb_theme_sendy_schedule', 30 );
+
+/* ---------- The Unsubscribed and Subscribed pages ---------- */
+
+/**
+ * Address of one of the two pages.
+ *
+ * @param string $slug unsubscribed|subscribed.
+ * @return string Empty when the page isn't published.
+ */
+function mjb_theme_updates_page( $slug ) {
+	$page = get_page_by_path( $slug );
+
+	return $page instanceof WP_Post && 'publish' === $page->post_status ? (string) get_permalink( $page ) : '';
+}
+
+/**
+ * The "subscribe again" link the visitor came with: Sendy's, or this site's own
+ * signed one. Anything else is ignored, so the button can't be pointed elsewhere.
+ *
+ * @return string
+ */
+function mjb_theme_resubscribe_url() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only, and checked below.
+	$url  = isset( $_GET['resubscribe_url'] ) ? esc_url_raw( trim( wp_unslash( $_GET['resubscribe_url'] ) ), array( 'https', 'http' ) ) : '';
+	$host = static function ( $address ) {
+		return preg_replace( '/^www\./', '', strtolower( (string) wp_parse_url( $address, PHP_URL_HOST ) ) );
+	};
+
+	if ( '' === $url || '' === $host( $url ) ) {
+		return '';
+	}
+
+	if ( $host( $url ) === $host( get_option( MJB_THEME_SENDY_URL, '' ) ) && 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) ) {
+		return $url;
+	}
+
+	return 0 === strpos( $url, home_url( '/?mjb_signup=again&' ) ) ? $url : '';
+}
+
+/**
+ * "Subscribe Again": a button that links to #subscribe-again gets the visitor's
+ * own link. Without one it leads to the Get Started form.
+ *
+ * @param string $html Rendered button block.
+ * @return string
+ */
+function mjb_theme_resubscribe_button( $html ) {
+	if ( false === strpos( $html, '#subscribe-again"' ) ) {
+		return $html;
+	}
+
+	$url  = mjb_theme_resubscribe_url();
+	$html = preg_replace( '/href="[^"]*#subscribe-again"/', 'href="' . str_replace( '$', '\\$', esc_url( $url ? $url : home_url( '/get-started/#get-started-form' ) ) ) . '"', $html );
+
+	return $url ? str_replace( '<a ', '<a rel="nofollow" ', $html ) : $html;
+}
+add_filter( 'render_block_core/button', 'mjb_theme_resubscribe_button' );
+
+/**
+ * Keep the two pages out of search results: they only make sense after a click
+ * in an email.
+ *
+ * @param array $robots Robots directives.
+ * @return array
+ */
+function mjb_theme_updates_robots( $robots ) {
+	if ( is_page( array( 'unsubscribed', 'subscribed' ) ) ) {
+		$robots['noindex'] = true;
+	}
+
+	return $robots;
+}
+add_filter( 'wp_robots', 'mjb_theme_updates_robots' );
+
+/**
+ * And out of the sitemap.
+ *
+ * @param array  $args      Query.
+ * @param string $post_type Post type.
+ * @return array
+ */
+function mjb_theme_updates_sitemap( $args, $post_type ) {
+	if ( 'page' === $post_type ) {
+		$ids = get_posts(
+			array(
+				'post_type'     => 'page',
+				'post_name__in' => array( 'unsubscribed', 'subscribed' ),
+				'fields'        => 'ids',
+			)
+		);
+		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $ids );
+	}
+
+	return $args;
+}
+add_filter( 'wp_sitemaps_posts_query_args', 'mjb_theme_updates_sitemap', 10, 2 );
 
 /**
  * The "Product updates" cell of the sign-ups list.
