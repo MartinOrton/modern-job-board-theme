@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.191] - 2026-12-24
+
+### Changed
+- Settings → Email → APIs shows Sendy's own logo, in teal like Mailchimp's.
+
 ## [0.9.0-beta.190] - 2026-12-24
 
 ### Fixed

@@ -42,7 +42,7 @@ const MJB_THEME_SENDY_KEY  = 'mjb_theme_sendy_key';
 function mjb_theme_sendy_provider( $providers ) {
 	$providers['sendy'] = array(
 		'label'       => 'Sendy',
-		'icon'        => 'send',
+		'icon'        => 'sendy',
 		'description' => __( 'Newsletter list for people who ask for product updates on Get Started.', 'modern-job-board-theme' ),
 		'status'      => 'mjb_theme_sendy_status',
 	);
@@ -50,6 +50,20 @@ function mjb_theme_sendy_provider( $providers ) {
 	return $providers;
 }
 add_filter( 'mjb_email_api_providers', 'mjb_theme_sendy_provider' );
+
+/**
+ * Sendy's logo in one colour, as Mailchimp's: the disc in MJB teal, with the
+ * envelope cut out so the light teal box shows through.
+ *
+ * @param array $logos Logos.
+ * @return array
+ */
+function mjb_theme_sendy_logo( $logos ) {
+	$logos['sendy'] = '<path fill-rule="evenodd" transform="translate(-1.777 -1.777) scale(.30617)" d="M45 5.806a39.194 39.194 0 1 0 0 78.388 39.194 39.194 0 0 0 0-78.388zM39.194 43.548h11.612l18.871 20.323H20.323zM17.42 24.677l17.419 18.146-17.42 18.145zM72.58 24.677L55.162 42.823l17.42 18.145z"/>';
+
+	return $logos;
+}
+add_filter( 'mjb_icon_logos', 'mjb_theme_sendy_logo' );
 
 /**
  * The three fields, on the plugin's settings form.
