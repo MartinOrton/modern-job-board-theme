@@ -2,6 +2,12 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.186] - 2026-12-24
+
+### Added
+- Get Started: people who tick the updates box join a Sendy list (`inc/sendy.php`). Set it up under Settings → Email → APIs → Sendy. Unsubscribing on either side stops the updates on both.
+- Privacy Policy: how product updates are sent (one-time step `mjb_theme_privacy_updates_v1`).
+
 ## [0.9.0-beta.185] - 2026-12-24
 
 ### Changed

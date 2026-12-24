@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/footer.php';
 require_once __DIR__ . '/contact.php';
 require_once __DIR__ . '/get-started.php';
+require_once __DIR__ . '/sendy.php';
 require_once __DIR__ . '/kb.php';
 
 /**
@@ -425,6 +426,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_compare_ticks_v1', 'mjb_theme_site_compare_ticks' );
 	mjb_theme_site_once( 'mjb_theme_compare_hosting_v1', 'mjb_theme_site_compare_hosting' );
 	mjb_theme_site_once( 'mjb_theme_plan_heroes_v1', 'mjb_theme_site_plan_heroes' );
+	mjb_theme_site_once( 'mjb_theme_privacy_updates_v1', 'mjb_theme_site_privacy_updates' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 

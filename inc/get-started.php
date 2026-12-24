@@ -8,7 +8,8 @@
  * - The visitor gets an email with a signed link that works for 7 days. The
  *   link downloads a zip of the plugin as it is installed on this site.
  * - Sign-ups are listed under "Plugin sign-ups" in wp-admin, with a CSV export
- *   of the people who asked for product updates. A second request from the same
+ *   of the people who asked for product updates, who also join the Sendy list
+ *   (inc/sendy.php). A second request from the same
  *   address updates its entry and sends a new link.
  * - Sign-ups without the updates box are deleted after 12 months. The others
  *   stay until they unsubscribe with the link in the email.
@@ -272,6 +273,7 @@ function mjb_theme_signup_save_and_send( $email, $updates ) {
 	// Leaving the box empty on a second visit doesn't unsubscribe: anyone could type the address.
 	if ( $updates && ! get_post_meta( $id, '_mjb_signup_updates', true ) ) {
 		update_post_meta( $id, '_mjb_signup_updates', gmdate( 'c' ) );
+		do_action( 'mjb_theme_signup_updates_on', $id );
 	}
 
 	$mailed = mjb_theme_signup_mail( $id, $email );
@@ -391,6 +393,7 @@ function mjb_theme_signup_follow_link() {
 
 	if ( 'stop' === $what ) {
 		delete_post_meta( $id, '_mjb_signup_updates' );
+		do_action( 'mjb_theme_signup_updates_off', $id );
 		wp_safe_redirect( add_query_arg( 'mjb_get', 'stopped', $form ) . '#get-started-form' );
 		exit;
 	}
@@ -521,7 +524,7 @@ add_filter( 'manage_' . MJB_THEME_SIGNUP_CPT . '_posts_columns', 'mjb_theme_sign
  */
 function mjb_theme_signup_column( $column, $post_id ) {
 	if ( 'mjb_updates' === $column ) {
-		echo get_post_meta( $post_id, '_mjb_signup_updates', true ) ? esc_html__( 'Yes', 'modern-job-board-theme' ) : '—';
+		echo get_post_meta( $post_id, '_mjb_signup_updates', true ) ? esc_html( mjb_theme_sendy_label( $post_id ) ) : '—';
 	} elseif ( 'mjb_mailed' === $column ) {
 		echo 'yes' === get_post_meta( $post_id, '_mjb_signup_mailed', true ) ? esc_html__( 'Yes', 'modern-job-board-theme' ) : '<strong>' . esc_html__( 'Failed', 'modern-job-board-theme' ) . '</strong>';
 	} elseif ( 'mjb_downloaded' === $column ) {
