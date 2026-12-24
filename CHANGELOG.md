@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.187] - 2026-12-24
+
+### Added
+- Sendy: an "On unsubscribe" rule there can call `/wp-json/mjb-theme/v1/sendy`, so people who unsubscribe in a newsletter come off here within minutes. The daily check stays for bounces and complaints.
+
 ## [0.9.0-beta.186] - 2026-12-24
 
 ### Added

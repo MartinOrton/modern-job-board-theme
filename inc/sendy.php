@@ -7,9 +7,9 @@
  *   plugin's own settings parts. Nothing is sent until all three are filled in.
  * - A sign-up never waits for Sendy: mjb_theme_sendy_sync() runs a moment later
  *   by WP-Cron, and every hour, so whatever failed is tried again.
- * - Unsubscribing here tells Sendy. Sendy has no call to tell us, so everyone on
- *   the list is looked up once a day; who left, bounced or complained there is
- *   taken off here too.
+ * - Unsubscribing here tells Sendy. A rule in Sendy (On unsubscribe → Trigger
+ *   webhook) calls mjb_theme_sendy_webhook(), and everyone on the list is looked
+ *   up once a day too; who left, bounced or complained there is taken off here.
  *
  * State of a sign-up (meta _mjb_signup_sendy): none = to add, "on" = on the
  * list, "stop" = to take off, "refused" = Sendy won't have the address.
@@ -355,6 +355,43 @@ function mjb_theme_sendy_remove( $id ) {
 	}
 }
 add_action( 'mjb_theme_signup_updates_off', 'mjb_theme_sendy_remove' );
+
+/**
+ * Sendy's "On unsubscribe" rule calls this address.
+ */
+function mjb_theme_sendy_route() {
+	register_rest_route(
+		'mjb-theme/v1',
+		'/sendy',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'mjb_theme_sendy_webhook',
+			'permission_callback' => '__return_true',
+		)
+	);
+}
+add_action( 'rest_api_init', 'mjb_theme_sendy_route' );
+
+/**
+ * Look one address up in Sendy again, soon. Sendy doesn't sign its calls, so
+ * nothing in them is believed: only Sendy's own answer takes someone off. The
+ * reply is the same whether or not the address is known here.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response
+ */
+function mjb_theme_sendy_webhook( $request ) {
+	$email = $request->get_param( 'email' );
+	$email = is_string( $email ) ? strtolower( sanitize_email( $email ) ) : '';
+	$id    = $email && mjb_theme_sendy_ready() ? mjb_theme_signup_find( $email ) : 0;
+
+	if ( $id && 'on' === get_post_meta( $id, '_mjb_signup_sendy', true ) ) {
+		update_post_meta( $id, '_mjb_signup_sendy_checked', 0 );
+		mjb_theme_sendy_soon();
+	}
+
+	return new WP_REST_Response( array( 'ok' => true ) );
+}
 
 /** Run the sync with the next WP-Cron pass (its own hook, so the hourly one stays single). */
 function mjb_theme_sendy_soon() {
