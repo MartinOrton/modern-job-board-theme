@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.190] - 2026-12-24
+
+### Fixed
+- People who subscribe again through Sendy's own link get their product updates back here within minutes. Sendy's rules don't run for that link, so the Subscribed page triggers a look-up, and there is a daily one.
+
 ## [0.9.0-beta.189] - 2026-12-24
 
 ### Added

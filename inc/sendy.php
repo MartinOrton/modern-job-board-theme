@@ -13,6 +13,8 @@
  *
  * - Sendy sends people to the Unsubscribed and Subscribed pages of this site
  *   instead of its own. "Subscribe Again" there works for both kinds of link.
+ *   Sendy's rules don't run for its own re-subscribe link, so a visit to the
+ *   Subscribed page (and once a day) looks up who left and may be back.
  *
  * State of a sign-up (meta _mjb_signup_sendy): none = to add, "on" = on the
  * list, "stop" = to take off, "check" = perhaps back on the list, "refused" =
@@ -248,7 +250,7 @@ function mjb_theme_sendy_signups( $meta_query, $limit ) {
 			'post_status' => 'private',
 			'numberposts' => $limit,
 			'orderby'     => 'ID',
-			'order'       => 'ASC',
+			'order'       => 'DESC',
 			'fields'      => 'ids',
 			'meta_query'  => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Background job.
 		)
@@ -285,6 +287,7 @@ function mjb_theme_sendy_sync_now() {
 		}
 
 		delete_post_meta( $id, '_mjb_signup_sendy' );
+		update_post_meta( $id, '_mjb_signup_sendy_off', time() );
 	}
 
 	$waiting = array(
@@ -322,6 +325,22 @@ function mjb_theme_sendy_sync_now() {
 		}
 	}
 
+	// Who left before: someone may have come back through Sendy.
+	if ( get_transient( 'mjb_theme_sendy_look' ) || ! get_transient( 'mjb_theme_sendy_looked' ) ) {
+		delete_transient( 'mjb_theme_sendy_look' );
+		set_transient( 'mjb_theme_sendy_looked', 1, DAY_IN_SECONDS );
+
+		$left = array(
+			array( 'key' => '_mjb_signup_sendy_off', 'compare' => 'EXISTS' ),
+			array( 'key' => '_mjb_signup_updates', 'compare' => 'NOT EXISTS' ),
+			array( 'key' => '_mjb_signup_sendy', 'compare' => 'NOT EXISTS' ),
+		);
+
+		foreach ( mjb_theme_sendy_signups( $left, 200 ) as $id ) {
+			update_post_meta( $id, '_mjb_signup_sendy', 'check' );
+		}
+	}
+
 	// Subscribed again in Sendy: only its own answer puts them back.
 	foreach ( mjb_theme_sendy_signups( array( array( 'key' => '_mjb_signup_sendy', 'value' => 'check' ) ), 50 ) as $id ) {
 		$reply = mjb_theme_sendy_call( '/api/subscribers/subscription-status.php', array( 'email' => get_post_meta( $id, '_mjb_signup_email', true ), 'list_id' => $list ) );
@@ -330,6 +349,7 @@ function mjb_theme_sendy_sync_now() {
 			update_post_meta( $id, '_mjb_signup_updates', gmdate( 'c' ) );
 			update_post_meta( $id, '_mjb_signup_sendy', 'on' );
 			update_post_meta( $id, '_mjb_signup_sendy_checked', time() );
+			delete_post_meta( $id, '_mjb_signup_sendy_off' );
 		} elseif ( in_array( $reply, array( 'Unsubscribed', 'Unconfirmed', 'Bounced', 'Soft bounced', 'Complained', 'Email does not exist in list' ), true ) ) {
 			delete_post_meta( $id, '_mjb_signup_sendy' );
 		} else {
@@ -349,6 +369,7 @@ function mjb_theme_sendy_sync_now() {
 			delete_post_meta( $id, '_mjb_signup_updates' );
 			delete_post_meta( $id, '_mjb_signup_sendy' );
 			delete_post_meta( $id, '_mjb_signup_sendy_checked' );
+			update_post_meta( $id, '_mjb_signup_sendy_off', time() );
 		} elseif ( in_array( $reply, array( 'Subscribed', 'Unconfirmed', 'Soft bounced' ), true ) ) {
 			update_post_meta( $id, '_mjb_signup_sendy_checked', time() );
 		} else {
@@ -496,6 +517,21 @@ function mjb_theme_resubscribe_button( $html ) {
 	return $url ? str_replace( '<a ', '<a rel="nofollow" ', $html ) : $html;
 }
 add_filter( 'render_block_core/button', 'mjb_theme_resubscribe_button' );
+
+/**
+ * Someone reached the Subscribed page: look up who is back. Visits within a
+ * minute of each other share one look-up.
+ */
+function mjb_theme_subscribed_visit() {
+	if ( ! is_page( 'subscribed' ) || ! mjb_theme_sendy_ready() ) {
+		return;
+	}
+
+	set_transient( 'mjb_theme_sendy_look', 1, DAY_IN_SECONDS );
+	wp_schedule_single_event( get_transient( 'mjb_theme_sendy_visit' ) ? time() + MINUTE_IN_SECONDS : time(), 'mjb_theme_sendy_soon' );
+	set_transient( 'mjb_theme_sendy_visit', 1, MINUTE_IN_SECONDS );
+}
+add_action( 'template_redirect', 'mjb_theme_subscribed_visit' );
 
 /**
  * Keep the two pages out of search results: they only make sense after a click
