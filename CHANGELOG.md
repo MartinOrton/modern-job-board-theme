@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.183] - 2026-12-24
+
+### Changed
+- Compare page: "You choose the host and when to update" replaces "You look after WordPress" (one-time step `mjb_theme_compare_hosting_v1`).
+
 ## [0.9.0-beta.182] - 2026-12-23
 
 ### Changed

@@ -311,6 +311,15 @@ function mjb_theme_site_compare_ticks() {
 }
 
 /**
+ * Compare page: the hosting answer says what you gain, not the work.
+ *
+ * @return string
+ */
+function mjb_theme_site_compare_hosting() {
+	return 'compare ' . mjb_theme_site_replace_in( get_page_by_path( 'compare' ), array( array( 'You look after WordPress', 'You choose the host and when to update' ) ) );
+}
+
+/**
  * Docs: a remote job names the places candidates can work from
  * (Modern Job Board 0.9.0-beta.296).
  *
