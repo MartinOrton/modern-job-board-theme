@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.185] - 2026-12-24
+
+### Changed
+- The call-to-action band ("Ready to run your own job board?", and the docs' "Can't find what you need?") uses the home page's plan band.
+
 ## [0.9.0-beta.184] - 2026-12-24
 
 ### Added

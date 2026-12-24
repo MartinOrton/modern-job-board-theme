@@ -360,6 +360,29 @@ function mjb_theme_cta_blocks() {
 }
 
 /**
+ * Shows a call-to-action band (group with the class mjb-feature-cta) as the home
+ * page's plan band: its class, and an icon in front of the words. The docs' "Can't
+ * find what you need?" gets a question mark, the rest the home page's briefcase.
+ *
+ * @param string $html  Rendered block.
+ * @param array  $block Parsed block.
+ * @return string
+ */
+function mjb_theme_cta_band( $html, $block ) {
+	$class = isset( $block['attrs']['className'] ) ? ' ' . $block['attrs']['className'] . ' ' : '';
+
+	if ( false === strpos( $class, ' mjb-feature-cta ' ) || false !== strpos( $html, 'mjb-fband__icon' ) ) {
+		return $html;
+	}
+
+	$icon = '<span class="mjb-fband__icon" aria-hidden="true">' . mjb_theme_home_icon( false !== strpos( $html, '/contact/' ) ? 'circle-help' : 'briefcase', 26 ) . '</span>';
+	$html = preg_replace( '/\bmjb-feature-cta(?=[\s"])/', 'mjb-feature-cta mjb-fband', $html, 1 );
+
+	return preg_replace( '/<h2\b/', $icon . '<h2', $html, 1 );
+}
+add_filter( 'render_block_core/group', 'mjb_theme_cta_band', 20, 2 );
+
+/**
  * The call-to-action band as a synced pattern, so there is one copy to edit and
  * every page that shows it updates together. The pattern is created on first
  * use (Appearance → Editor → Patterns, or click the band in any page and choose
