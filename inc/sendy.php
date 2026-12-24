@@ -212,6 +212,12 @@ function mjb_theme_sendy_check() {
 	}
 
 	$reply = mjb_theme_sendy_call( '/api/subscribers/active-subscriber-count.php', array( 'list_id' => get_option( MJB_THEME_SENDY_LIST, '' ) ) );
+
+	// Sendy 6 answers nothing at all, instead of 0, for a list without people. A wrong key or list has a message.
+	if ( '' === $reply ) {
+		$reply = '0';
+	}
+
 	$check = array(
 		'for'   => $settings,
 		'ok'    => null !== $reply && ctype_digit( $reply ),

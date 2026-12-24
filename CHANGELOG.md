@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.188] - 2026-12-24
+
+### Fixed
+- Sendy showed "Not connected" while the list was still empty.
+
 ## [0.9.0-beta.187] - 2026-12-24
 
 ### Added
