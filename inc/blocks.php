@@ -435,6 +435,16 @@ function mjb_theme_render_feature_art( $attributes ) {
 function mjb_theme_feature_hero_copy( $slug, $title = '', $description = '' ) {
 	$slug = mjb_theme_seo_page_slug( $slug );
 	$copy = array(
+		'compare'                          => array(
+			__( 'Run a job board that belongs to you', 'modern-job-board-theme' ),
+			__( 'Your jobs, CVs and employer payments stay on your own site. Start with the free plugin, and add a yearly plan only when you want the extras.', 'modern-job-board-theme' ),
+			'compare',
+		),
+		'pricing'                          => array(
+			__( 'One free board and two ways to grow it', 'modern-job-board-theme' ),
+			__( 'The free plugin has no limit on jobs, companies or recruiters. Pro lets you charge employers for listings, and Business connects your board to the systems you already use.', 'modern-job-board-theme' ),
+			'pricing',
+		),
 		'frontend-job-submission'          => array(
 			__( 'Let employers post jobs without touching wp-admin', 'modern-job-board-theme' ),
 			__( 'Give every employer a clean front-end form to post, edit and republish their own listings. You set the rules for expiry, featured spots and go-live dates, and the board keeps itself current.', 'modern-job-board-theme' ),

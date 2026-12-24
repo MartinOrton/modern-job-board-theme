@@ -320,6 +320,28 @@ function mjb_theme_site_compare_hosting() {
 }
 
 /**
+ * Compare and Pricing pages: the feature pages' hero, with its illustration.
+ *
+ * @return string
+ */
+function mjb_theme_site_plan_heroes() {
+	$done = array();
+
+	foreach ( array( 'compare', 'pricing' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+
+		if ( ! $page instanceof WP_Post || false !== strpos( $page->post_content, 'mjb-feature-hero' ) ) {
+			continue;
+		}
+
+		mjb_theme_site_save_content( $page->ID, mjb_theme_feature_hero_blocks( $slug, $page->post_title ) . "\n\n" . $page->post_content );
+		$done[] = $slug;
+	}
+
+	return 'heroes ' . implode( ',', $done );
+}
+
+/**
  * Docs: a remote job names the places candidates can work from
  * (Modern Job Board 0.9.0-beta.296).
  *

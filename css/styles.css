@@ -3768,6 +3768,13 @@ body:has(.mjb-cd-savebar) .back-to-top {
    On a Button block, add under Advanced → Additional CSS class(es):
    mjb-btn plus mjb-btn-primary or mjb-btn-outline; optionally mjb-btn-sm
    (smaller) and mjb-btn-arrow (arrow after the label). */
+/* The link is the button; its box must not take the plugin's .mjb-btn padding and border,
+   which pushed hero buttons right of the text above them. */
+.wp-block-button.mjb-btn {
+    padding: 0;
+    border: 0;
+}
+
 .wp-block-button.mjb-btn .wp-block-button__link {
     display: inline-flex;
     align-items: center;
@@ -4162,6 +4169,49 @@ body:not(.mjb-demo) a.btn:hover > svg:last-child,
     flex-basis: auto !important;
     min-width: 0;
     margin: 0;
+}
+
+/* Desktop: the illustration starts level with the intro under the title, beside
+   all the words. The intro, the words and the illustration share one grid, so
+   the two wrappers between them step aside. */
+@media (min-width: 900px) {
+    .mjb-content-hero__inner:has(> .mjb-content-hero__blocks) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: start;
+    }
+
+    .mjb-content-hero__inner:has(> .mjb-content-hero__blocks) > :is(.mjb-breadcrumbs, .mjb-content-hero__title) {
+        grid-column: 1 / -1;
+    }
+
+    .mjb-content-hero__blocks,
+    .mjb-content-hero__blocks > .wp-block-columns.mjb-feature-hero {
+        display: contents;
+    }
+
+    .mjb-content-hero__intro {
+        grid-column: 1;
+        grid-row: 3;
+        text-wrap: pretty;
+    }
+
+    .mjb-content-hero__blocks .wp-block-columns.mjb-feature-hero > .wp-block-column.mjb-feature-hero__text {
+        grid-column: 1;
+        grid-row: 4;
+        margin-top: calc(var(--mjb-hero-h2-gap) - 0.3375rem);
+    }
+
+    /* The drawing has 20 of its 360 units of air above it: lift it by that, so
+       its edge, not the air, is level with the first line. */
+    .mjb-content-hero__blocks .wp-block-columns.mjb-feature-hero > .wp-block-column.mjb-feature-hero__art {
+        grid-column: 2;
+        grid-row: 3 / span 2;
+        align-self: start;
+        margin-top: calc(-5.556% + 0.4rem);
+    }
 }
 
 .mjb-feature-hero .mjb-feature-hero__title,

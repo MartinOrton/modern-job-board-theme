@@ -2,6 +2,17 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.184] - 2026-12-24
+
+### Added
+- Compare and Pricing pages have the feature pages' hero (one-time step `mjb_theme_plan_heroes_v1`), with a new "Comparison" illustration.
+
+### Changed
+- Hero illustrations start level with the intro under the title, on every page with this hero.
+
+### Fixed
+- Block buttons no longer take the plugin's `.mjb-btn` padding, which pushed them right of the text above.
+
 ## [0.9.0-beta.183] - 2026-12-24
 
 ### Changed

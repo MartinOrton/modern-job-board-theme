@@ -424,6 +424,7 @@ function mjb_theme_site_setup() {
 	mjb_theme_site_once( 'mjb_theme_seo_page_slug_v1', 'mjb_theme_site_seo_page_slug' );
 	mjb_theme_site_once( 'mjb_theme_compare_ticks_v1', 'mjb_theme_site_compare_ticks' );
 	mjb_theme_site_once( 'mjb_theme_compare_hosting_v1', 'mjb_theme_site_compare_hosting' );
+	mjb_theme_site_once( 'mjb_theme_plan_heroes_v1', 'mjb_theme_site_plan_heroes' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 

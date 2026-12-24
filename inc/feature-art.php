@@ -254,6 +254,18 @@ function mjb_theme_feature_arts() {
 <g class="mjb-a-coin" style="--d:2.4s"><circle cx="366" cy="104" r="15" fill="#F97316"/><circle cx="366" cy="104" r="10" fill="none" stroke="#fff" stroke-width="2"/><rect x="363" y="98" width="6" height="12" rx="2" fill="#fff"/></g>
 <g class="mjb-a-coin" style="--d:2.9s"><circle cx="372" cy="146" r="12" fill="#14b8a6"/><circle cx="372" cy="146" r="7.5" fill="none" stroke="#fff" stroke-width="2"/></g>',
 		),
+		'compare'   => array(
+			'label' => __( 'Comparison', 'modern-job-board-theme' ),
+			'match' => array( 'compare', 'comparison', 'alternative' ),
+			'svg'   => $panel . '
+<g class="mjb-a-rise"><rect x="160" y="74" width="80" height="172" rx="12" fill="#E0F2F1" stroke="#14b8a6" stroke-width="1.5"/><path d="M160 98V86a12 12 0 0 1 12-12h56a12 12 0 0 1 12 12v12z" fill="#0F766E"/><rect x="178" y="83" width="44" height="7" rx="3.5" fill="#fff"/></g>
+<rect x="256" y="83" width="32" height="7" rx="3.5" fill="#a9d1cf"/><rect x="304" y="83" width="32" height="7" rx="3.5" fill="#a9d1cf"/>
+<rect class="mjb-a-grow" style="--d:0.3s" x="72" y="114.5" width="64" height="7" rx="3.5" fill="#94a3b8"/><g class="mjb-a-pop" style="--d:0.8s"><circle cx="200" cy="118" r="10" fill="#0F766E"/><path d="m195.5 118 3.2 3.2 6-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="257" y="115" width="30" height="6" rx="3" fill="#cfe3e1"/><rect x="303" y="115" width="34" height="6" rx="3" fill="#cfe3e1"/>
+<path d="M72 133h80M248 133h88" stroke="#e3efee" stroke-width="1.5"/><rect class="mjb-a-grow" style="--d:0.8s" x="72" y="144.5" width="50" height="7" rx="3.5" fill="#94a3b8"/><g class="mjb-a-pop" style="--d:1.3s"><circle cx="200" cy="148" r="10" fill="#0F766E"/><path d="m195.5 148 3.2 3.2 6-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="260" y="145" width="24" height="6" rx="3" fill="#cfe3e1"/><rect x="309" y="145" width="22" height="6" rx="3" fill="#cfe3e1"/>
+<path d="M72 163h80M248 163h88" stroke="#e3efee" stroke-width="1.5"/><rect class="mjb-a-grow" style="--d:1.3s" x="72" y="174.5" width="70" height="7" rx="3.5" fill="#94a3b8"/><g class="mjb-a-pop" style="--d:1.8s"><circle cx="200" cy="178" r="10" fill="#0F766E"/><path d="m195.5 178 3.2 3.2 6-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="255" y="175" width="34" height="6" rx="3" fill="#cfe3e1"/><rect x="306" y="175" width="28" height="6" rx="3" fill="#cfe3e1"/>
+<path d="M72 193h80M248 193h88" stroke="#e3efee" stroke-width="1.5"/><rect class="mjb-a-grow" style="--d:1.8s" x="72" y="204.5" width="46" height="7" rx="3.5" fill="#94a3b8"/><g class="mjb-a-pop" style="--d:2.3s"><circle cx="200" cy="208" r="10" fill="#0F766E"/><path d="m195.5 208 3.2 3.2 6-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="262" y="205" width="20" height="6" rx="3" fill="#cfe3e1"/><rect x="304" y="205" width="32" height="6" rx="3" fill="#cfe3e1"/>
+<g class="mjb-a-pop" style="--d:2.9s"><rect x="172" y="225" width="56" height="15" rx="7.5" fill="#F97316"/><rect x="184" y="230.5" width="32" height="4" rx="2" fill="#fff"/></g>',
+		),
 		'board'     => array(
 			'label' => __( 'Job board', 'modern-job-board-theme' ),
 			'match' => array(),
