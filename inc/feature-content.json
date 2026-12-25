@@ -1503,7 +1503,7 @@
    {
     "t": "code",
     "h": "What does the job search API return?",
-    "code": "GET /wp-json/mjb/v1/jobs?per_page=1\n\n[\n  {\n    \"id\": 290,\n    \"title\": \"Product Designer\",\n    \"link\": \"https://example.com/job/us/texas/austin/product-designer/\",\n    \"date\": \"2026-11-16 09:10:48\",\n    \"featured\": true,\n    \"company\": \"Summit Education\",\n    \"location\": \"Austin, Texas, United States\",\n    \"type\": \"Full Time\",\n    \"category\": \"Design\",\n    \"excerpt\": \"Summit Education is hiring a Product Designer …\",\n    \"custom_fields\": {\n      \"salary-band\": \"$90k–$110k\",\n      \"visa-sponsorship-available\": false\n    }\n  }\n]",
+    "code": "GET /wp-json/mjb/v1/jobs?per_page=1\n\n[\n  {\n    \"id\": 290,\n    \"title\": \"Product Designer\",\n    \"link\": \"https://example.com/job/united-states/texas/austin/product-designer/\",\n    \"date\": \"2026-11-16 09:10:48\",\n    \"featured\": true,\n    \"company\": \"Summit Education\",\n    \"location\": \"Austin, Texas, United States\",\n    \"type\": \"Full Time\",\n    \"category\": \"Design\",\n    \"excerpt\": \"Summit Education is hiring a Product Designer …\",\n    \"custom_fields\": {\n      \"salary-band\": \"$90k–$110k\",\n      \"visa-sponsorship-available\": false\n    }\n  }\n]",
     "cap": "One job from the public search API. The <code>X-WP-Total</code> and <code>X-WP-TotalPages</code> response headers carry the totals for paging."
    },
    {

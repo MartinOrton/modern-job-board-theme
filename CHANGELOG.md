@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.192] - 2026-12-25
+
+### Changed
+- The REST API example shows the new job link (`/job/united-states/texas/austin/…`).
+
 ## [0.9.0-beta.191] - 2026-12-24
 
 ### Changed

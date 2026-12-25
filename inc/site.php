@@ -442,8 +442,28 @@ function mjb_theme_site_setup() {
 			return mjb_theme_site_create_page( 'unsubscribed' ) . ',' . mjb_theme_site_create_page( 'subscribed' );
 		}
 	);
+	mjb_theme_site_once( 'mjb_theme_job_link_example_v1', 'mjb_theme_site_job_link_example' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
+
+/**
+ * Job links use full country names since plugin beta.304: update the REST API example.
+ *
+ * @return int Pages changed.
+ */
+function mjb_theme_site_job_link_example() {
+	global $wpdb;
+	$done = 0;
+	$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_content LIKE '%/job/us/texas/austin/%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $ids as $id ) {
+		$content = str_replace( '/job/us/texas/austin/', '/job/united-states/texas/austin/', get_post( $id )->post_content );
+		if ( wp_update_post( wp_slash( array( 'ID' => (int) $id, 'post_content' => $content ) ) ) ) {
+			++$done;
+		}
+	}
+
+	return $done;
+}
 
 /**
  * Copy of a menu item's fields, for wp_update_nav_menu_item().
