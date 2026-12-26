@@ -443,6 +443,7 @@ function mjb_theme_site_setup() {
 		}
 	);
 	mjb_theme_site_once( 'mjb_theme_job_link_example_v1', 'mjb_theme_site_job_link_example' );
+	mjb_theme_site_once( 'mjb_theme_legal_details_v1', 'mjb_theme_site_legal_details' );
 }
 add_action( 'init', 'mjb_theme_site_setup', 30 );
 
@@ -2927,4 +2928,46 @@ function mjb_theme_site_install_video() {
 ' ),
 		)
 	);
+}
+
+/**
+ * The company's details on the legal pages, where they still had blanks to
+ * fill in, without a telephone number. The privacy policy already has them.
+ *
+ * @return string
+ */
+function mjb_theme_site_legal_details() {
+	$home    = untrailingslashit( home_url() );
+	$results = array();
+
+	foreach ( array( 'terms-of-use', 'license-refund-policy' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+		$ours = file_get_contents( __DIR__ . '/pages/' . $slug . '.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file of this theme.
+		$find = '~<p><strong>4Mation Digital \(Pty\) Ltd</strong>, registration number .*?</p>~s';
+
+		if ( ! $page instanceof WP_Post || ! $ours || ! preg_match( $find, $ours, $details ) ) {
+			$results[] = $slug . ' no-page';
+			continue;
+		}
+
+		$details = str_replace( '{{home}}', $home, $details[0] );
+		$content = preg_replace_callback(
+			$find,
+			static function () use ( $details ) {
+				return $details;
+			},
+			$page->post_content,
+			1
+		);
+
+		if ( ! $content || $content === $page->post_content ) {
+			$results[] = $slug . ' unchanged';
+			continue;
+		}
+
+		mjb_theme_site_save_content( $page->ID, preg_replace( '/Last updated: \d{1,2} [A-Z][a-z]+ \d{4}/', 'Last updated: 26 December 2026', $content, 1 ) );
+		$results[] = $slug . ' updated';
+	}
+
+	return implode( ', ', $results );
 }

@@ -2,6 +2,11 @@
 
 Canonical version: `Version` in `style.css` and `MJB_THEME_VERSION` in `functions.php`.
 
+## [0.9.0-beta.193] - 2026-12-26
+
+### Fixed
+- Terms of Use and License & Refund Policy show the company's registration number, address and email instead of blanks. No telephone number.
+
 ## [0.9.0-beta.192] - 2026-12-25
 
 ### Changed
